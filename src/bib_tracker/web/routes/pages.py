@@ -590,7 +590,8 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
         """
         SELECT m.id, m.title, m.author, m.media_class,
                a.name AS account, d.eff_lend_date AS lend_date,
-               d.eff_return_date AS return_date, d.days_held AS duration_days
+               d.eff_return_date AS return_date, d.days_held AS duration_days,
+               r.review
         FROM v_loan_durations d
         JOIN media m ON m.id = d.media_id
         JOIN loans l ON l.id = d.id

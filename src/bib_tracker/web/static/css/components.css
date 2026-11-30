@@ -863,3 +863,56 @@ dialog.identify::backdrop {
 .identify-card__apply[data-applied] {
   opacity: 0.6;
 }
+
+/* Rate queue ------------------------------------------------------------- */
+
+.badge[data-tone="warn"] {
+  color: var(--warn-500);
+  background: var(--warn-bg);
+  border-color: color-mix(in oklab, var(--warn-500) 32%, transparent);
+}
+
+/* The card swap runs in a view transition (htmx `transition:true`), so the
+   outgoing and incoming cards have to name themselves for the browser to
+   cross-fade one into the other. One card is in the queue at a time, so the
+   name is unique. */
+#rate-card .card {
+  view-transition-name: rate-card;
+}
+
+::view-transition-old(rate-card),
+::view-transition-new(rate-card) {
+  animation-duration: var(--dur);
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(rate-card) {
+  animation-name: rate-out;
+}
+
+::view-transition-new(rate-card) {
+  animation-name: rate-in;
+}
+
+@keyframes rate-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--sp-4));
+  }
+}
+
+@keyframes rate-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--sp-4)));
+  }
+}
+
+/* The reduced-motion reset in base.css reaches DOM elements only; the
+   view-transition snapshot tree is separate, so quieten it here too. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(rate-card),
+  ::view-transition-new(rate-card) {
+    animation: none;
+  }
+}

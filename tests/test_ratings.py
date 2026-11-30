@@ -90,7 +90,7 @@ async def test_an_item_still_on_loan_is_not_in_the_queue(api: httpx.AsyncClient)
     await api.post("/api/accounts/remseck/poll")
 
     body = (await api.get("/rate")).text
-    assert "Alles bewertet" in body
+    assert "Alle Medien bewertet" in body
 
 
 @respx.mock
@@ -103,7 +103,7 @@ async def test_rating_removes_an_item_from_the_queue(api: httpx.AsyncClient) -> 
     returned = [loan for loan in (await api.get("/api/history")).json()["loans"] if loan["state"] == "returned"]
     await api.post(f"/api/media/{returned[0]['media_id']}/rating", data={"rating": "3"})
 
-    assert "Alles bewertet" in (await api.get("/rate")).text
+    assert "Alle Medien bewertet" in (await api.get("/rate")).text
 
 
 @respx.mock
@@ -118,6 +118,134 @@ async def test_dismissing_stops_the_prompt_without_inventing_a_rating(api: httpx
     media_id = returned[0]["media_id"]
     await api.post(f"/api/media/{media_id}/dismiss")
 
-    assert "Alles bewertet" in (await api.get("/rate")).text
+    assert "Alle Medien bewertet" in (await api.get("/rate")).text
     body = (await api.get(f"/media/{media_id}")).text
     assert "checked" not in body
+
+
+async def _returned_media(api: httpx.AsyncClient) -> list[dict]:
+    loans = (await api.get("/api/history")).json()["loans"]
+    return [loan for loan in loans if loan["state"] == "returned"]
+
+
+@respx.mock
+async def test_skipping_leaves_the_rest_of_the_queue_in_front(api: httpx.AsyncClient) -> None:
+    """Two returned works, one passed over: the other must be what comes back."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_two_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    assert len(returned) == 2
+    skipped, other = returned[0], returned[1]
+
+    body = (await api.get("/rate/next", params={"skip": str(skipped["media_id"])})).text
+    assert other["title"] in body
+    assert f'data-media-id="{skipped["media_id"]}"' not in body
+    assert "erneut" not in body
+
+
+@respx.mock
+async def test_a_skipped_item_comes_back_when_it_is_all_that_is_left(api: httpx.AsyncClient) -> None:
+    """Skipping is a requeue. With nothing unskipped remaining the queue must
+    show a skipped card, not claim that everything was rated."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_two_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    skip = ",".join(str(loan["media_id"]) for loan in returned)
+
+    body = (await api.get("/rate/next", params={"skip": skip})).text
+    assert "Alle Medien bewertet" not in body
+    assert "data-repeated" in body
+    assert any(loan["title"] in body for loan in returned)
+    assert "erneut" in body
+
+
+@respx.mock
+async def test_a_garbage_skip_list_is_no_skips(api: httpx.AsyncClient) -> None:
+    """?skip is user-editable; junk must not 500 or empty the queue."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_two_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    body = (await api.get("/rate/next", params={"skip": "all,%%"})).text
+    assert "card stack" in body
+    assert "data-repeated" not in body
+
+
+@respx.mock
+async def test_dismissing_honours_the_skip_list(api: httpx.AsyncClient) -> None:
+    """'Never ask again' answers the current card; the pass-overs must still
+    be pass-overs in the card that follows."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_two_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    gone, passed = returned[0], returned[1]
+
+    body = (await api.post(f"/api/media/{gone['media_id']}/dismiss", params={"skip": str(passed["media_id"])})).text
+    assert gone["title"] not in body
+    # Only the passed-over work is left, so it returns flagged as such.
+    assert passed["title"] in body
+    assert "data-repeated" in body
+
+
+@respx.mock
+async def test_rating_every_work_empties_the_queue(api: httpx.AsyncClient) -> None:
+    """The 'alle bewertet' state means rated or dismissed — not skipped."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_two_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    skip = ",".join(str(loan["media_id"]) for loan in returned)
+    assert "data-repeated" in (await api.get("/rate/next", params={"skip": skip})).text
+
+    for loan in returned:
+        await api.post(f"/api/media/{loan['media_id']}/rating", data={"rating": "4"})
+
+    body = (await api.get("/rate/next", params={"skip": skip})).text
+    assert "Alle Medien bewertet" in body
+    assert "data-repeated" not in body
+
+
+@respx.mock
+async def test_the_rate_card_carries_a_note_field(api: httpx.AsyncClient) -> None:
+    """Rating and noting are one visit: the card must offer the same note the
+    media page edits, not a second throwaway box."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    body = (await api.get("/rate/next")).text
+    assert f'hx-post="/api/media/{returned[0]["media_id"]}/notes"' in body
+    assert 'name="review"' in body
+
+
+@respx.mock
+async def test_a_note_saved_from_the_rate_card_is_shown_again(api: httpx.AsyncClient) -> None:
+    """A note without a rating must not answer the queue, and must come back
+    prefilled on the card."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    media_id = returned[0]["media_id"]
+    await api.post(f"/api/media/{media_id}/notes", data={"review": "Verschieben nach Band 2."})
+
+    # Still unrated, so still the card we get.
+    body = (await api.get("/rate/next")).text
+    assert f'data-media-id="{media_id}"' in body
+    assert "Verschieben nach Band 2." in body

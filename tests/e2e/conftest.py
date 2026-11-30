@@ -146,17 +146,12 @@ def _seed(path: Path) -> None:
     conn.close()
 
 
-@pytest.fixture(scope="module")
-def app_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
-    """A real uvicorn process on a free port, serving the seeded database.
+def _serve(db_file: Path) -> Iterator[str]:
+    """Run the app as a real uvicorn process on a free port.
 
-    Each module gets its own process and its own local fake shop: the
-    maintenance test's rebuild wipes the derived rows, so sharing one
-    database across modules would leak that destruction sideways.
+    Context-manager form so a module can serve its own seeded database
+    without repeating the launch, readiness probe and teardown.
     """
-    db_file = tmp_path_factory.mktemp("e2e") / "bib-tracker.db"
-    _seed(db_file)
-
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -229,6 +224,25 @@ def app_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
         log.close()
         shop.shutdown()
         shop.server_close()
+
+
+@pytest.fixture(scope="module")
+def app_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
+    """A real uvicorn process on a free port, serving the seeded database.
+
+    Each module gets its own process and its own local fake shop: the
+    maintenance test's rebuild wipes the derived rows, so sharing one
+    database across modules would leak that destruction sideways.
+    """
+    db_file = tmp_path_factory.mktemp("e2e") / "bib-tracker.db"
+    _seed(db_file)
+    yield from _serve(db_file)
+
+
+@pytest.fixture(scope="session")
+def serve():
+    """The uvicorn launcher, for modules that seed their own database."""
+    return _serve
 
 
 @pytest.fixture(scope="session")

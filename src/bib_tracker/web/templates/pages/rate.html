@@ -4,23 +4,108 @@
 {% block content %}
   <div class="page-head">
     <h1>Bewerten</h1>
-    <span class="muted">{{ remaining }} offen</span>
+    <span class="muted">Zurückgegebene Titel erscheinen hier.</span>
   </div>
 
   {#
     One card at a time with number-key shortcuts: rating a stack of returns is
     a repetitive job, and a list of twenty widgets invites rating none of them.
+
+    The queue lives here, not on the server: skipping is a decision about this
+    sitting, not about the work, so a skipped title stays in the queue and the
+    server never has to remember a session. Advancing happens after the rating
+    widget's own swap (see after-swap), and every card swap runs in a view
+    transition so the next one slides in.
   #}
   <div
     id="rate-card"
-    x-data="{ shortcuts: true }"
-    @keydown.window="
-      if (!shortcuts || ['INPUT','TEXTAREA'].includes($event.target.tagName)) return;
-      const n = parseInt($event.key, 10);
-      if (n >= 1 && n <= 5) { $refs.stars?.querySelector(`input[value='${n}']`)?.click(); }
-      if ($event.key === 'n') { $refs.skip?.click(); }
-    "
+    x-data="rateQueue('{{ media.id if media else '' }}')"
+    @keydown.window="keys($event, $el)"
+    @htmx:after-swap="afterSwap($event, $el)"
   >
     {% include "partials/rate_card.html" %}
   </div>
+
+  <script>
+    function rateQueue(current) {
+      return {
+        current: current || null,
+        skipped: [],
+        busy: false,
+
+        async load(url, verb) {
+          if (this.busy) return false;
+          this.busy = true;
+          try {
+            await htmx.ajax(verb, url, {
+              target: "#rate-card",
+              swap: "innerHTML transition:true",
+            });
+            return true;
+          } finally {
+            this.busy = false;
+          }
+        },
+
+        queueUrl() {
+          return "/rate/next" + (this.skipped.length ? "?skip=" + this.skipped.join(",") : "");
+        },
+
+        // Skipping is a requeue, not a removal: the title is recorded as
+        // passed and comes back once the rest of the queue is answered.
+        skip() {
+          if (this.current === null) return;
+          // Wrapping back onto skipped material starts a fresh pass, so the
+          // same card does not stick when you keep pressing N.
+          if (this.$el.querySelector(".card[data-repeated]")) this.skipped = [];
+          if (!this.skipped.includes(this.current)) this.skipped.push(this.current);
+          this.load(this.queueUrl(), "GET");
+        },
+
+        dismiss() {
+          if (this.current === null) return;
+          const url = "/api/media/" + this.current + "/dismiss" +
+            (this.skipped.length ? "?skip=" + this.skipped.join(",") : "");
+          this.load(url, "POST");
+        },
+
+        keys(event, el) {
+          if (this.busy || ["INPUT", "TEXTAREA"].includes(event.target.tagName)) return;
+          const n = parseInt(event.key, 10);
+          if (n >= 1 && n <= 5) {
+            el.querySelector(".rating input[value='" + n + "']")?.click();
+          }
+          if (event.key === "n") this.skip();
+        },
+
+        // Rating posts to the API and swaps the widget in place; that swap is
+        // the signal that the answer was accepted, so the card advances. Skip
+        // and dismiss already swap a fresh card, which only re-seeds `current`
+        // (a rated or dismissed work drops out of the queue server-side).
+        afterSwap(event, el) {
+          const path = event.detail?.requestConfig?.path || "";
+          if (path.includes("/rating") && event.detail?.successful !== false) {
+            this.current = null;
+            this.load(this.queueUrl(), "GET");
+            return;
+          }
+          if (path.includes("/rate/next") || path.includes("/dismiss")) {
+            const card = el.querySelector("[data-media-id]");
+            this.current = card ? card.dataset.mediaId : null;
+            // The sidebar badge is a page render; the card is the server's
+            // latest word on the queue, so it updates the badge as it swaps.
+            if (card?.dataset.remaining !== undefined) {
+              const link = document.querySelector(".nav__link[href='/rate']");
+              const badge = link?.querySelector(".nav__count");
+              if (Number(card.dataset.remaining) > 0) {
+                if (badge) badge.textContent = card.dataset.remaining;
+              } else {
+                badge?.remove();
+              }
+            }
+          }
+        },
+      };
+    }
+  </script>
 {% endblock %}

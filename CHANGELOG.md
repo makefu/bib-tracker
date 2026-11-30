@@ -22,7 +22,10 @@
   work is recorded client-side, keeps its place, and comes back once the rest
   of the queue is rated, flagged *erneut*. "Alle Medien bewertet" therefore
   means rated or dismissed, never "the last card was skipped". The counter
-  moved into the card so it swaps with it.
+  moved into the card so it swaps with it. The card also carries the media
+  page's own note box — one `ratings.review`, one endpoint, edited from
+  either place — so a thought about a returned work is written down while
+  the queue has it on screen, without leaving the page.
 
 ## v0.3.0 — 2026-10-06
 
