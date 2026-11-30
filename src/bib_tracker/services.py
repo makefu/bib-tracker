@@ -46,6 +46,10 @@ class PollService:
         self._client: httpx.AsyncClient | None = None
 
     @property
+    def db(self) -> Database:
+        return self._db
+
+    @property
     def accounts(self) -> list[AccountConfig]:
         return list(self._accounts.values())
 
@@ -346,10 +350,15 @@ class RenewalService:
     re-polls afterwards rather than guessing at the new due date.
     """
 
-    def __init__(self, db: Database, settings: Settings, polling: PollService) -> None:
+    def __init__(self, db: Database, settings: Settings, polling: PollService, notifier: Any | None = None) -> None:
         self._db = db
         self._settings = settings
         self._polling = polling
+        self._notifier = notifier
+
+    @property
+    def db(self) -> Database:
+        return self._db
 
     async def renew_loan(self, loan_key: str) -> RenewalOutcome:
         row = await self._db.fetch_one(
@@ -447,4 +456,126 @@ class RenewalService:
             item_id,
             bool(ok),
             None if ok else "Die Bibliothek hat die Verlängerung abgelehnt",
+        )
+
+    # -- automatic renewal ---------------------------------------------------
+
+    #: The unextendable predicate: loans the user could *not* extend through
+    #: the normal route. Auto-renew exists for the save-it-before-it-goes-late
+    #: case only; anything still renewable is left to the manual flow.
+    _UNEXTENDABLE = (
+        "l.state = 'open' AND (l.can_be_renewed = 0"
+        " OR (l.max_renewals IS NOT NULL AND l.times_renewed >= l.max_renewals))"
+    )
+
+    async def auto_renew_candidates(self, threshold_days: int) -> list[dict[str, Any]]:
+        """Unextendable open loans due within the threshold, all accounts."""
+        rows = await self._db.fetch_all(
+            f"""
+            SELECT l.loan_key, l.account_id, l.last_due_date, m.title, c.item_id, a.name AS account
+            FROM loans l
+            JOIN media m ON m.id = l.media_id
+            JOIN copies c ON c.id = l.copy_id
+            JOIN accounts a ON a.id = l.account_id
+            WHERE {self._UNEXTENDABLE}
+                  AND julianday(l.last_due_date) - julianday('now') <= ?
+            ORDER BY l.last_due_date
+            """,
+            (threshold_days,),
+        )
+        return [dict(row) for row in rows]
+
+    async def due_soon_candidates(self, days: int) -> list[dict[str, Any]]:
+        """Unextendable loans due within *days*, for the daily reminder."""
+        rows = await self._db.fetch_all(
+            f"""
+            SELECT l.loan_key, l.last_due_date, m.title, a.name AS account
+            FROM loans l
+            JOIN media m ON m.id = l.media_id
+            JOIN accounts a ON a.id = l.account_id
+            WHERE {self._UNEXTENDABLE}
+                  AND julianday(l.last_due_date) - julianday('now') <= ?
+            ORDER BY l.last_due_date
+            """,
+            (days,),
+        )
+        return [dict(row) for row in rows]
+
+    async def next_week_candidates(self) -> list[dict[str, Any]]:
+        """Unextendable loans due in the following week (+7..+13 days)."""
+        rows = await self._db.fetch_all(
+            f"""
+            SELECT l.loan_key, l.last_due_date, m.title, a.name AS account
+            FROM loans l
+            JOIN media m ON m.id = l.media_id
+            JOIN accounts a ON a.id = l.account_id
+            WHERE {self._UNEXTENDABLE}
+                  AND julianday(l.last_due_date) - julianday('now') BETWEEN 7 AND 13
+            ORDER BY l.last_due_date
+            """,
+            (),
+        )
+        return [dict(row) for row in rows]
+
+    async def auto_renew_pass(self, threshold_days: int | None = None) -> list[RenewalOutcome]:
+        """Attempt every unextendable due-soon loan not yet attempted at its
+        current due date. Returns one outcome per attempt made.
+
+        The (loan_key, due_date_before) uniqueness is the retry policy: a
+        refused renewal is not asked again until the due date actually moved,
+        which keeps the library traffic at one request per extension.
+        """
+        threshold = self._settings.renew_threshold_days if threshold_days is None else threshold_days
+        candidates = await self.auto_renew_candidates(threshold)
+        if not candidates:
+            return []
+
+        todo: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in candidates:
+            attempted = await self._db.fetch_one(
+                "SELECT 1 AS x FROM auto_renew_attempts WHERE loan_key = ? AND due_date_before = ?",
+                (row["loan_key"], row["last_due_date"]),
+            )
+            if attempted is None:
+                todo[str(row["account"])].append(row)
+
+        outcomes: list[RenewalOutcome] = []
+        for account_name, rows in todo.items():
+            entries = [dict(row) for row in rows]
+            batch = await self._renew(account_name, entries)
+            outcomes.extend(batch)
+            by_key = {outcome.loan_key: outcome for outcome in batch}
+            for row in rows:
+                outcome = by_key.get(row["loan_key"])
+                if outcome is None:  # pragma: no cover - _renew answers every entry
+                    continue
+                await self._record_attempt(row, outcome)
+                if outcome.success:
+                    await self._notify_renewed(row)
+        return outcomes
+
+    async def _record_attempt(self, row: dict[str, Any], outcome: RenewalOutcome) -> None:
+        async with self._db.write() as w:
+            await w.execute(
+                "INSERT OR IGNORE INTO auto_renew_attempts (loan_key, account_id, due_date_before, success, error)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (
+                    row["loan_key"],
+                    int(row["account_id"]),
+                    str(row["last_due_date"]),
+                    int(outcome.success),
+                    outcome.error,
+                ),
+            )
+
+    async def _notify_renewed(self, row: dict[str, Any]) -> None:
+        if self._notifier is None:
+            return
+        from .notifications import notify_if_new
+
+        title = "Autoverlängerung erfolgreich"
+        body = f"“{row['title']}” ({row['account']}) war nicht verlängbar und wurde automatisch verlängert."
+        # Dedup on the due date it had *before*: a later move is a new fact.
+        await notify_if_new(
+            self._db, self._notifier, "auto_renewed", str(row["loan_key"]), str(row["last_due_date"]), title, body
         )

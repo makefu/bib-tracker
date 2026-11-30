@@ -7,11 +7,15 @@ saved, per-class histograms) and an ORM would only obscure it.
 from __future__ import annotations
 
 import json
+import logging
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from .connection import Database, Writer
+
+_LOGGER = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -396,3 +400,79 @@ async def promote_suspect_runs(db: Database, account_id: int) -> int:
             pending,
         )
     return len(pending)
+
+
+#: -- operator overrides ----------------------------------------------------
+#
+# The `settings` KV table (0001) was dead until the /settings page: it holds
+# the handful of keys the operator may change at runtime, everything else
+# stays declarative. Only whitelisted keys are ever read or written, so a
+# stray row cannot shadow an unrelated setting.
+
+#: Keys the web settings form may override; must match the Settings fields.
+SETTING_KEYS = (
+    "auto_renew_enabled",
+    "auto_renew_time",
+    "renew_threshold_days",
+    "notify_due_days",
+    "notify_due_time",
+    "notify_weekly",
+    "notify_weekly_time",
+)
+
+_TIME_PATTERN = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
+
+
+def valid_time(value: str) -> bool:
+    """HH:MM as the settings form accepts it."""
+    return bool(_TIME_PATTERN.match(value.strip()))
+
+
+async def get_setting(db: Database, key: str) -> str | None:
+    row = await db.fetch_one("SELECT value FROM settings WHERE key = ?", (key,))
+    return None if row is None else str(row["value"])
+
+
+async def set_setting(db: Database, key: str, value: str | None) -> None:
+    """Store or clear one override; clearing falls back to the declared value."""
+    if key not in SETTING_KEYS:
+        raise ValueError(f"Not an overridable setting: {key!r}")
+    async with db.write() as w:
+        if value is None:
+            await w.execute("DELETE FROM settings WHERE key = ?", (key,))
+        else:
+            await w.execute(
+                "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                (key, value),
+            )
+
+
+def _as_bool(value: str) -> bool:
+    return value.strip().lower() in ("1", "true", "yes", "on")
+
+
+async def effective_bool(db: Database, settings: Any, key: str) -> bool:
+    """DB override, else the declared Settings field."""
+    raw = await get_setting(db, key)
+    if raw is not None:
+        return _as_bool(raw)
+    return bool(getattr(settings, key))
+
+
+async def effective_int(db: Database, settings: Any, key: str) -> int:
+    raw = await get_setting(db, key)
+    if raw is not None:
+        try:
+            return int(raw)
+        except ValueError:
+            _LOGGER.warning("Ignoring non-integer override %s=%r", key, raw)
+    return int(getattr(settings, key))
+
+
+async def effective_time(db: Database, settings: Any, key: str, default: str = "09:00") -> str:
+    """A HH:MM string: DB override if well-formed, else declared, else default."""
+    raw = await get_setting(db, key)
+    if raw is not None and valid_time(raw):
+        return raw.strip()
+    declared = str(getattr(settings, key, ""))
+    return declared if valid_time(declared) else default

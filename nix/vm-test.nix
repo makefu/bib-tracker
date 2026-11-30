@@ -64,9 +64,9 @@ pkgs.testers.nixosTest {
 
     with subtest("the service is healthy and the schema was migrated"):
         machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"status\":\"ok\"'")
-        # 4: the poll back-off columns and the detail ledger (0003), and the
-        # widened poll-run status CHECK (0004).
-        machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"schema_version\":4'")
+        # 5: the poll back-off columns and the detail ledger (0003), the
+        # widened poll-run status CHECK (0004) and the auto-renew tables (0005).
+        machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"schema_version\":5'")
         machine.succeed("curl -fsS localhost:8099/readyz")
 
     with subtest("vendored assets ship in the closure, so no CDN is needed"):
@@ -108,9 +108,24 @@ pkgs.testers.nixosTest {
                         " | grep -q 'von dir eingetragen'")
 
     with subtest("a rating can be given"):
-        machine.succeed("curl -fsS -X POST localhost:8099/api/media/1/rating -d 'rating=4' -o /dev/null")
+        machine.succeed("curl -fsS localhost:8099/api/media/1/rating -d 'rating=4' -o /dev/null")
         machine.succeed("curl -fsS -o /tmp/media localhost:8099/media/1")
         machine.succeed("grep -q 'checked' /tmp/media")
+
+    with subtest("the settings page carries the Automatik card and persists an override"):
+        machine.succeed("curl -fsS localhost:8099/settings | grep -q 'id=\"auto-renew-card\"'")
+        machine.succeed(
+            "curl -fsS -X POST localhost:8099/api/settings -d 'auto_renew_enabled=1' -d 'auto_renew_time=07:15'"
+            " | grep -q 'value=\"07:15\"'"
+        )
+        # A bad time must name itself and save nothing.
+        machine.succeed(
+            "curl -fsS -X POST localhost:8099/api/settings -d 'auto_renew_time=25:99' | grep -q 'Nicht gespeichert'"
+        )
+        # Without an apprise channel the test button reports that, not a crash.
+        machine.succeed(
+            "curl -fsS -X POST localhost:8099/api/notify/test | grep -q 'Kein Benachrichtigungs-Kanal'"
+        )
 
     with subtest("the pages render with the scraped data"):
         # Fetched to a file rather than piped: grep -q exits on the first

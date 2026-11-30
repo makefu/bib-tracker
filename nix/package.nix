@@ -37,6 +37,7 @@ python313Packages.buildPythonApplication {
     python-multipart
     pillow
     structlog
+    apprise
     ha-stadtbibliothek
   ];
 

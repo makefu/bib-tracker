@@ -450,7 +450,7 @@ async def settings_page(request: Request) -> HTMLResponse:
     a work added after the last maintenance run is reflected at once.
     """
     from ... import stats as stats_module
-    from .api import _providers_state, _status_dict
+    from .api import _auto_renew_context, _providers_state, _status_dict
 
     db = _db(request)
     settings = request.app.state.settings
@@ -479,6 +479,7 @@ async def settings_page(request: Request) -> HTMLResponse:
     )
 
     context = await _shell(request, "/settings")
+    context |= await _auto_renew_context(request)
     context |= {
         "money": money.as_dict(),
         "quality": quality,
@@ -563,17 +564,30 @@ async def media_detail(request: Request, media_id: int) -> HTMLResponse:
     return render(request, "pages/media.html", None, context)
 
 
-async def _unrated(db: Database, after: int | None = None) -> tuple[dict[str, Any] | None, int]:
-    """The next returned-but-unrated work, and how many are waiting.
+def _skip_set(raw: str | None) -> set[int]:
+    """Parse the client's skip list. `?skip` is user-editable: anything that
+    is not a list of ids means "no skips" rather than an error."""
+    if not raw:
+        return set()
+    try:
+        return {int(part) for part in raw.split(",") if part.strip()}
+    except ValueError:
+        return set()
+
+
+async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str, Any] | None, int, bool]:
+    """The next returned-but-unrated work, how many are waiting, and whether
+    the queue wrapped.
 
     Recent returns only: being asked about something taken back nine months
     ago is not a prompt anyone answers usefully.
-    """
-    exclude = "AND m.id != ?" if after is not None else ""
-    args: list[Any] = [after] if after is not None else []
 
+    The skip list is this session's pass-overs. A skipped title stays in the
+    queue and comes back once, so "alle bewertet" never means "the last card
+    was skipped" — it means genuinely rated or dismissed.
+    """
     rows = await db.fetch_all(
-        f"""
+        """
         SELECT m.id, m.title, m.author, m.media_class,
                a.name AS account, d.eff_lend_date AS lend_date,
                d.eff_return_date AS return_date, d.days_held AS duration_days
@@ -586,30 +600,38 @@ async def _unrated(db: Database, after: int | None = None) -> tuple[dict[str, An
           AND r.rating IS NULL
           AND (r.dismissed_at IS NULL)
           AND d.eff_return_date >= date('now', '-90 day')
-          {exclude}
         ORDER BY d.eff_return_date DESC
         """,
-        args,
+        [],
     )
     seen: dict[int, dict[str, Any]] = {}
     for row in rows:
         seen.setdefault(row["id"], dict(row))
     queue = list(seen.values())
-    return (queue[0] if queue else None), len(queue)
+
+    passed = skip or set()
+    waiting = [item for item in queue if item["id"] not in passed]
+    if waiting:
+        return waiting[0], len(waiting), False
+    if queue:
+        # Everything left has been skipped this session: show the first one
+        # again rather than claim the queue is done.
+        return queue[0], len(queue), True
+    return None, 0, False
 
 
 @router.get("/rate", response_class=HTMLResponse)
 async def rate(request: Request) -> HTMLResponse:
-    media, remaining = await _unrated(_db(request))
+    media, remaining, repeated = await _unrated(_db(request))
     context = await _shell(request, "/rate")
-    context |= {"media": media, "remaining": remaining}
+    context |= {"media": media, "remaining": remaining, "repeated": repeated}
     return render(request, "pages/rate.html", None, context)
 
 
 @router.get("/rate/next", response_class=HTMLResponse)
-async def rate_next(request: Request, after: int | None = None) -> HTMLResponse:
-    media, remaining = await _unrated(_db(request), after)
-    context = {"media": media, "remaining": remaining}
+async def rate_next(request: Request, skip: str | None = None) -> HTMLResponse:
+    media, remaining, repeated = await _unrated(_db(request), _skip_set(skip))
+    context = {"media": media, "remaining": remaining, "repeated": repeated}
     return render(request, "partials/rate_card.html", "partials/rate_card.html", context)
 
 

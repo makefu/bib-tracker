@@ -1,5 +1,29 @@
 # Changelog
 
+
+## Unreleased
+
+
+- The loan that cannot be extended is the one that quietly goes overdue. The
+  Automatik card on `/settings` renews those — loans the OPAC refuses outright
+  or whose renewal quota is exhausted — once they fall within the threshold,
+  and reminds through [apprise](https://github.com/caronc/apprise) (a daily
+  due-soon notice plus an optional Sunday digest for the following week). The
+  library is asked once per (loan, due date): the attempt row is the retry
+  token, so a refusal is not re-asked until the date actually moved, and a
+  success re-polls instead of guessing the new date. Reminders dedup the same
+  way, in a table rather than in scheduler memory, so a restart does not
+  re-announce yesterday. NixOS gains `services.bib-tracker.notify` with an
+  `appriseUrlFile` loaded as a systemd credential; *Test senden* on the card
+  proves the channel without editing config.
+- The rate page drives itself: rating a work loads the next card in a view
+  transition, so answering the queue is one keystroke per title and never
+  waits on a click. Skipping stays a pass-over, not an answer — a skipped
+  work is recorded client-side, keeps its place, and comes back once the rest
+  of the queue is rated, flagged *erneut*. "Alle Medien bewertet" therefore
+  means rated or dismissed, never "the last card was skipped". The counter
+  moved into the card so it swaps with it.
+
 ## v0.3.0 — 2026-10-06
 
 Prices and covers now come from the shops that actually stock the work, and

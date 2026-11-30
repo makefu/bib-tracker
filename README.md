@@ -212,12 +212,57 @@ services.bib-tracker.defaultPrices = {
 };
 ```
 
+### Automatic renewal and notifications
+
+Home Assistant does the routine renewing; what lives here is the case it
+cannot cover — a loan the user can *no longer* extend themselves, because the
+OPAC refuses it outright or the renewal quota is exhausted. Those loans are
+the ones that quietly go overdue.
+
+```yaml
+# config.yaml
+auto_renew_enabled: true
+auto_renew_time: "09:00"       # daily; the pass uses renew_threshold_days
+notify_due_days: 5             # daily reminder window
+notify_due_time: "10:00"
+notify_weekly: true            # Sunday digest of the following week
+notify_weekly_time: "09:30"
+```
+
+```yaml
+# .secrets.yml — the URL carries the webhook secret
+apprise_url: "jsons://hooks.example.test/…; tgbot://…"
+# or, under NixOS, a credential name/path: apprise_url_file
+```
+
+`apprise_url` takes any [apprise](https://github.com/caronc/apprise) target
+URL, semicolon-separated for several; without one, notifications stay off and
+nothing but the renewal pass runs. Auto-renew asks the library **once per
+(loan, due date)**: the `auto_renew_attempts` table is the retry token, so a
+refused renewal is not re-asked until the due date has actually moved, and a
+successful one re-polls rather than guessing the new date. Notifications
+dedup the same way — a reminder for *this* due date goes out once, however
+often the job runs, and it survives a restart because the ledger is a table,
+not scheduler memory.
+
+Every value above can be overridden without a restart on `/settings`
+(Automatik card); the DB override wins over the file, and *Test senden*
+sends one message through the configured channel.
+
+```nix
+services.bib-tracker.notify = {
+  autoRenew = true;
+  appriseUrlFile = "/run/secrets/bib-tracker-apprise"; # loaded as a systemd credential
+};
+```
+
 ### The settings page
 
 `/settings` is the operator's surface: database size and completeness, the
 HTTP cache, every configured provider marked by whether it can actually
 answer (a missing key or cookie is shown, not silently skipped), and the
-probe ledger summarised by outcome. Its Wartung card runs the backfills one
+probe ledger summarised by outcome. Its Automatik card sets the renewal and
+notification schedules; its Wartung card runs the backfills one
 task at a time — re-search prices or covers (with the choice to forget the
 probe table first), re-enrich works from scratch, reload every cover after a
 parser fix, rebuild the history, or VACUUM. A task in flight is visible in

@@ -95,6 +95,7 @@
               ps.python-multipart
               ps.pillow
               ps.structlog
+              ps.apprise
               ps.ha-stadtbibliothek
 
               ps.pytest
@@ -134,6 +135,7 @@
             ps.types-pyyaml
             ps.pillow
             ps.structlog
+            ps.apprise
             ps.ha-stadtbibliothek
             ps.pytest
           ]);

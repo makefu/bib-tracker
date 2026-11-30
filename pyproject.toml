@@ -19,6 +19,7 @@ dependencies = [
     "python-multipart",
     "pillow",
     "structlog",
+    "apprise",
     "ha-stadtbibliothek",
 ]
 

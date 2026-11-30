@@ -19,8 +19,9 @@ from .db.connection import Database, connect
 from .db.migrator import current_version, migrate
 from .maintenance import MaintenanceRunner
 from .metadata.worker import EnrichmentWorker
+from .notifications import Notifier
 from .scheduler import PollScheduler
-from .services import PollService
+from .services import PollService, RenewalService
 from .web import STATIC_DIR
 from .web.routes.api import router as api_router
 from .web.routes.pages import router as pages_router
@@ -65,12 +66,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         runner = MaintenanceRunner(db, settings, enrichment)
         app.state.maintenance = runner
 
-        scheduler = PollScheduler(service, settings, enrichment)
+        notifier = Notifier(settings)
+        app.state.notifier = notifier
+        renewal = RenewalService(db, settings, service, notifier)
+        app.state.renewal_service = renewal
+
+        scheduler = PollScheduler(service, settings, enrichment, renewal, notifier)
         app.state.scheduler = scheduler
 
         startup_poll: asyncio.Task[dict[str, int | None]] | None = None
         if accounts:
             scheduler.start()
+            # Layer the DB overrides over the declarative floor registered by start().
+            await scheduler.refresh()
             if settings.poll_on_startup:
                 # Detached on purpose: a slow or unreachable library must not
                 # delay binding the port. Held in a local so the task is not

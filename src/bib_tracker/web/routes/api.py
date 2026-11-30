@@ -10,6 +10,7 @@ import asyncio
 import json
 import logging
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -27,6 +28,7 @@ from ...metadata.base import ProviderConfig
 from ...metadata.http import CachedClient
 from ...metadata.pricing import all_found_prices, price_search_exhausted
 from ...metadata.shops import ShopBlocked
+from ...notifications import Notifier
 from ...services import PollInProgressError, PollService, RenewalService
 from ..filters import provider_label
 from ..render import render, render_fragment
@@ -264,8 +266,13 @@ async def set_notes(request: Request, media_id: int) -> HTMLResponse:
 
 
 @router.post("/media/{media_id}/dismiss", response_class=HTMLResponse)
-async def dismiss_media(request: Request, media_id: int) -> HTMLResponse:
-    """Stop asking about this one."""
+async def dismiss_media(request: Request, media_id: int, skip: str | None = None) -> HTMLResponse:
+    """Stop asking about this one, and show the next card.
+
+    The skip list round-trips so the card that follows respects this
+    session's pass-overs; the dismissed work itself needs no exclusion,
+    `dismissed_at` removes it from the queue server-side.
+    """
     db = _db(request)
     async with db.write() as w:
         await w.execute(
@@ -276,11 +283,14 @@ async def dismiss_media(request: Request, media_id: int) -> HTMLResponse:
             (media_id,),
         )
 
-    from .pages import _unrated
+    from .pages import _skip_set, _unrated
 
-    media, remaining = await _unrated(db)
+    media, remaining, repeated = await _unrated(db, _skip_set(skip))
     return render(
-        request, "partials/rate_card.html", "partials/rate_card.html", {"media": media, "remaining": remaining}
+        request,
+        "partials/rate_card.html",
+        "partials/rate_card.html",
+        {"media": media, "remaining": remaining, "repeated": repeated},
     )
 
 
@@ -506,6 +516,144 @@ def _providers_state(settings: Settings, names: list[str]) -> list[dict[str, Any
 @router.get("/maintenance/card")
 async def maintenance_card(request: Request) -> HTMLResponse:
     return _maintenance_card(request)
+
+
+#: -- automatic renewal and notifications ------------------------------------
+
+
+def _scheduler(request: Request) -> Any:
+    scheduler = getattr(request.app.state, "scheduler", None)
+    if scheduler is None:
+        raise HTTPException(status_code=503, detail="Scheduler is not available")
+    return scheduler
+
+
+#: Form field → (setting key, kind). Booleans come from checkboxes; times are
+#: HH:MM; ints carry their accepted range so a typo never reaches the DB.
+_SETTING_FIELDS: dict[str, tuple[str, str, tuple[int, int] | None]] = {
+    "auto_renew_enabled": ("auto_renew_enabled", "bool", None),
+    "auto_renew_time": ("auto_renew_time", "time", None),
+    "renew_threshold_days": ("renew_threshold_days", "int", (0, 30)),
+    "notify_due_days": ("notify_due_days", "int", (0, 30)),
+    "notify_due_time": ("notify_due_time", "time", None),
+    "notify_weekly": ("notify_weekly", "bool", None),
+    "notify_weekly_time": ("notify_weekly_time", "time", None),
+}
+
+
+async def _apply_settings_form(request: Request) -> list[str]:
+    """Validate and store the form's overrides. Returns error messages.
+
+    Nothing is stored when any field is bad: a half-saved form would leave the
+    operator believing a schedule took effect that did not. A checkbox is
+    posted only when checked, so its absence means off rather than "leave the
+    old value"; the card is the only writer of these keys.
+    """
+    db = _db(request)
+    form = await request.form()
+    errors: list[str] = []
+    pending: dict[str, str | None] = {}
+    for field, (key, kind, bounds) in _SETTING_FIELDS.items():
+        if kind == "bool":
+            raw = str(form[field] or "").strip() if field in form else ""
+            pending[key] = "1" if raw in ("1", "on", "true") else "0"
+            continue
+        if field not in form:
+            continue
+        raw = str(form[field] or "").strip()
+        if kind == "time":
+            if queries.valid_time(raw):
+                pending[key] = raw
+            else:
+                errors.append(f"{key}: “{raw}” ist keine Zeit im Format HH:MM")
+        else:
+            assert bounds is not None
+            low, high = bounds
+            try:
+                number = int(raw)
+            except ValueError:
+                errors.append(f"{key}: “{raw}” ist keine ganze Zahl")
+                continue
+            if not low <= number <= high:
+                errors.append(f"{key}: {number} ist außerhalb von {low}-{high}")
+                continue
+            pending[key] = str(number)
+    if errors:
+        return errors
+    for key, value in pending.items():
+        await queries.set_setting(db, key, value)
+    return []
+
+
+async def _auto_renew_context(request: Request) -> dict[str, Any]:
+    """Effective values for the card, plus why it may be inert."""
+    db = _db(request)
+    settings: Settings = request.app.state.settings
+    notifier: Any = getattr(request.app.state, "notifier", None)
+    last = await db.fetch_one(
+        "SELECT kind, outcome, sent_at, COUNT(*) AS n FROM notifications GROUP BY kind, outcome ORDER BY sent_at DESC"
+    )
+    attempts = await db.fetch_one(
+        "SELECT COUNT(*) AS n, MAX(attempted_at) AS at FROM auto_renew_attempts WHERE success = 1"
+    )
+    return {
+        "auto": {
+            "enabled": await queries.effective_bool(db, settings, "auto_renew_enabled"),
+            "auto_renew_time": await queries.effective_time(db, settings, "auto_renew_time", "09:00"),
+            "renew_threshold_days": await queries.effective_int(db, settings, "renew_threshold_days"),
+            "notify_due_days": await queries.effective_int(db, settings, "notify_due_days"),
+            "notify_due_time": await queries.effective_time(db, settings, "notify_due_time", "10:00"),
+            "notify_weekly": await queries.effective_bool(db, settings, "notify_weekly"),
+            "notify_weekly_time": await queries.effective_time(db, settings, "notify_weekly_time", "09:30"),
+        },
+        "apprise_configured": notifier is not None and notifier.configured,
+        "has_accounts": bool(_service(request).accounts),
+        "last_notification": dict(last) if last else None,
+        "auto_renew_summary": {"count": int(attempts["n"]), "at": attempts["at"]} if attempts else None,
+        "settings_errors": [],
+        "notify_result": None,
+    }
+
+
+async def _auto_renew_card(
+    request: Request, errors: list[str] | None = None, notify_result: str | None = None
+) -> HTMLResponse:
+    context = await _auto_renew_context(request)
+    context["settings_errors"] = errors or []
+    context["notify_result"] = notify_result
+    return render(request, "partials/auto_renew_card.html", "partials/auto_renew_card.html", context)
+
+
+@router.get("/settings/card", response_class=HTMLResponse)
+async def settings_card(request: Request) -> HTMLResponse:
+    return await _auto_renew_card(request)
+
+
+@router.post("/settings", response_class=HTMLResponse)
+async def save_settings(request: Request) -> HTMLResponse:
+    """Store the operator overrides and re-register the jobs from them."""
+    errors = await _apply_settings_form(request)
+    if not errors:
+        await _scheduler(request).refresh()
+    return await _auto_renew_card(request, errors)
+
+
+@router.post("/notify/test", response_class=HTMLResponse)
+async def notify_test(request: Request) -> HTMLResponse:
+    """Send one message through the configured channel, inline outcome."""
+    notifier: Notifier | None = getattr(request.app.state, "notifier", None)
+    if notifier is None or not notifier.configured:
+        return await _auto_renew_card(request, notify_result="Kein Benachrichtigungs-Kanal konfiguriert.")
+    ok = await notifier.send("bib-tracker: Test", "Diese Nachricht kommt von der Einstellungen-Seite.")
+    async with _db(request).write() as w:
+        await w.execute(
+            "INSERT INTO notifications (kind, loan_key, dedup_key, outcome, detail) VALUES (?, ?, ?, ?, ?)",
+            ("test", "", datetime.now(UTC).isoformat(), "sent" if ok else "failed", None),
+        )
+    return await _auto_renew_card(
+        request,
+        notify_result="Testnachricht gesendet." if ok else "Senden fehlgeschlagen; Kanal antwortete nicht.",
+    )
 
 
 @router.post("/media/{media_id}/crawl", response_class=HTMLResponse)

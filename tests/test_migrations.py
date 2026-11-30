@@ -22,8 +22,8 @@ def test_migrate_creates_the_schema_and_records_the_version(db_path: Path) -> No
     try:
         assert current_version(conn) == 0
         version = migrate(conn)
-        assert version == latest_version() == 4
-        assert current_version(conn) == 4
+        assert version == latest_version() == 5
+        assert current_version(conn) == 5
         assert {
             "accounts",
             "poll_runs",
@@ -32,6 +32,8 @@ def test_migrate_creates_the_schema_and_records_the_version(db_path: Path) -> No
             "media",
             "lookup_probes",
             "detail_lookups",
+            "auto_renew_attempts",
+            "notifications",
         } <= _tables(conn)
         # 0004: the rebuilt poll_runs accepts the rate-limit status and still
         # rejects a bogus one
@@ -114,7 +116,9 @@ def test_rebuilding_a_parent_table_keeps_its_children(db_path: Path) -> None:
             " VALUES (1, 'f', 'late fee', 150, 1, 1)"
         )
 
-        assert migrate(conn) == 4
+        assert migrate(conn) == 5
+        # 0005 rides along: the auto-renew bookkeeping exists on the rebuilt db.
+        assert conn.execute("SELECT COUNT(*) AS n FROM auto_renew_attempts").fetchone()["n"] == 0
 
         # The child kept its foreign key — and it is enforced afterwards.
         assert any(row["table"] == "poll_runs" for row in conn.execute("PRAGMA foreign_key_list(fees)"))

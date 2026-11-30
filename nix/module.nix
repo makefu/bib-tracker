@@ -37,6 +37,12 @@ let
       zero_result_confirmations = cfg.poll.zeroResultConfirmations;
       details_retry_days = cfg.metadata.detailsRetryDays;
       renew_threshold_days = cfg.renewThresholdDays;
+      auto_renew_enabled = cfg.notify.autoRenew;
+      auto_renew_time = cfg.notify.autoRenewTime;
+      notify_due_days = cfg.notify.dueDays;
+      notify_due_time = cfg.notify.dueTime;
+      notify_weekly = cfg.notify.weekly;
+      notify_weekly_time = cfg.notify.weeklyTime;
       metadata_enabled = cfg.metadata.enable;
       metadata_providers = cfg.metadata.providers;
       price_providers = cfg.metadata.priceProviders;
@@ -45,12 +51,17 @@ let
       metadata_base_urls = cfg.metadata.baseUrls;
       metadata_rate_limits = cfg.metadata.rateLimits;
       # Credential names, resolved against $CREDENTIALS_DIRECTORY at runtime.
-      metadata_api_key_files = lib.mapAttrs' (name: _: lib.nameValuePair name "provider-${name}-key") cfg.metadata.apiKeyFiles;
-      metadata_cookie_files = lib.mapAttrs' (name: _: lib.nameValuePair name "provider-${name}-cookie") cfg.metadata.cookieFiles;
+      metadata_api_key_files = lib.mapAttrs' (
+        name: _: lib.nameValuePair name "provider-${name}-key"
+      ) cfg.metadata.apiKeyFiles;
+      metadata_cookie_files = lib.mapAttrs' (
+        name: _: lib.nameValuePair name "provider-${name}-cookie"
+      ) cfg.metadata.cookieFiles;
       metadata_cookies = cfg.metadata.cookies;
       user_agent_contact = cfg.metadata.userAgentContact;
       default_prices = cfg.defaultPrices;
     }
+    // lib.optionalAttrs (cfg.notify.appriseUrlFile != null) { apprise_url_file = "apprise"; }
     // cfg.extraConfig
   );
 
@@ -185,6 +196,54 @@ in
       type = lib.types.ints.unsigned;
       default = 3;
       description = "\"Renew all due\" acts on loans due within this many days.";
+    };
+
+    notify = {
+      appriseUrlFile = lib.mkOption {
+        type = lib.types.nullOr lib.types.path;
+        default = null;
+        description = ''
+          File holding the apprise URL(s) (semicolon-separated) that
+          notifications are sent to. Loaded as the systemd credential
+          "apprise", so the URL — which carries the webhook secret — never
+          enters the store. Without it, notifications stay off.
+        '';
+        example = lib.literalExpression "/run/secrets/bib-tracker-apprise";
+      };
+      autoRenew = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Renew loans the user can no longer extend themselves, daily at
+          autoRenewTime, when due within renewThresholdDays. The floor;
+          /settings may override it at runtime.
+        '';
+      };
+      autoRenewTime = lib.mkOption {
+        type = lib.types.str;
+        default = "09:00";
+        description = "Daily HH:MM for the automatic renewal pass.";
+      };
+      dueDays = lib.mkOption {
+        type = lib.types.ints.unsigned;
+        default = 5;
+        description = "Remind daily about unextendable loans due within this many days.";
+      };
+      dueTime = lib.mkOption {
+        type = lib.types.str;
+        default = "10:00";
+        description = "Daily HH:MM for the due-soon reminder.";
+      };
+      weekly = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Sunday digest of unextendable loans due in the following week.";
+      };
+      weeklyTime = lib.mkOption {
+        type = lib.types.str;
+        default = "09:30";
+        description = "Sunday HH:MM for the weekly digest.";
+      };
     };
 
     accounts = lib.mkOption {
@@ -510,12 +569,13 @@ in
         # works with DynamicUser, whose uid is not known at evaluation time.
         LoadCredential =
           lib.mapAttrsToList (name: a: "${credentialName name}:${toString a.passwordFile}") enabledAccounts
-          ++ lib.mapAttrsToList (
-            name: file: "provider-${name}-key:${toString file}"
-          ) cfg.metadata.apiKeyFiles
+          ++ lib.mapAttrsToList (name: file: "provider-${name}-key:${toString file}") cfg.metadata.apiKeyFiles
           ++ lib.mapAttrsToList (
             name: file: "provider-${name}-cookie:${toString file}"
-          ) cfg.metadata.cookieFiles;
+          ) cfg.metadata.cookieFiles
+          ++ lib.optionals (cfg.notify.appriseUrlFile != null) [
+            "apprise:${toString cfg.notify.appriseUrlFile}"
+          ];
       }
       // (
         if cfg.user == null then

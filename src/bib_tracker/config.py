@@ -235,6 +235,24 @@ class Settings(BaseSettings):
 
     renew_threshold_days: int = 3
 
+    #: Automatic renewal of loans the user can no longer extend themselves.
+    #: The scheduler job runs daily at auto_renew_time; the threshold is the
+    #: shared renew_threshold_days above (overdue loans count as due).
+    auto_renew_enabled: bool = False
+    auto_renew_time: str = "09:00"
+    #: Daily reminder for unextendable loans due within this many days.
+    notify_due_days: int = 5
+    notify_due_time: str = "10:00"
+    #: Sunday digest of unextendable loans due in the following week.
+    notify_weekly: bool = True
+    notify_weekly_time: str = "09:30"
+    #: Apprise URL(s), semicolon-separated. Inline, for a YAML that is itself
+    #: the secrets file.
+    apprise_url: str | None = None
+    #: Credential name or path holding the same, resolved against
+    #: $CREDENTIALS_DIRECTORY like the provider keys.
+    apprise_url_file: Path | None = None
+
     metadata_enabled: bool = True
     #: Open Library and the DNB need no credentials. Google Books works
     #: anonymously only until its per-address quota runs out, and BoardGameGeek
@@ -369,6 +387,16 @@ class Settings(BaseSettings):
     def default_price_cents(self, media_class: str) -> int:
         euros = self.default_prices.get(media_class, DEFAULT_PRICES_EUR.get(media_class, 10.0))
         return round(euros * 100)
+
+    def resolve_apprise_url(self) -> str | None:
+        """The notification target, from file or inline, whichever has content."""
+        files: dict[str, Path] = {}
+        if self.apprise_url_file is not None:
+            files["apprise"] = self.apprise_url_file
+        inline: dict[str, str] = {}
+        if self.apprise_url:
+            inline["apprise"] = self.apprise_url
+        return self._read_secret("apprise", files, inline)
 
 
 def load_settings(config_files: Sequence[Path] | None = None) -> Settings:

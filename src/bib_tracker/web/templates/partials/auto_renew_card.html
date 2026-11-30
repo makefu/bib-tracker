@@ -1,0 +1,80 @@
+{#
+  Automatic renewal and notifications. The card is its own HTMX fragment: the
+  POST endpoints answer with exactly this markup, and a bad value is shown
+  inline rather than half-saved.
+#}
+<div class="card" id="auto-renew-card" style="margin-bottom: var(--sp-4)">
+  <div class="card__head">
+    <h2 class="card__title">Automatik</h2>
+    <span class="card__note">
+      {%- if not has_accounts %}keine Konten konfiguriert
+      {%- elif not apprise_configured %}kein Benachrichtigungs-Kanal
+      {%- elif auto.enabled %}Autoverlängerung aktiv
+      {%- else %}Autoverlängerung aus
+      {%- endif %}
+    </span>
+  </div>
+
+  {% if settings_errors %}
+    <div class="notice" data-tone="bad">
+      <span>Nicht gespeichert:</span>
+      <ul>{% for error in settings_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+  {% if notify_result %}
+    <div class="notice" data-tone="{% if 'fehlgeschlagen' in notify_result or 'Kein' in notify_result %}warn{% else %}ok{% endif %}">
+      <span>{{ notify_result }}</span>
+    </div>
+  {% endif %}
+  {% if auto_renew_summary and auto_renew_summary.count %}
+    <p class="faint">{{ auto_renew_summary.count }} erfolgreiche Autoverlängerung(en), letzte am {{ auto_renew_summary.at }}.</p>
+  {% endif %}
+  {% if last_notification %}
+    <p class="faint">Letzte Benachrichtigung: {{ last_notification.kind }} · {{ last_notification.outcome }} · {{ last_notification.sent_at }}</p>
+  {% endif %}
+
+  <form hx-post="/api/settings" hx-target="#auto-renew-card" hx-swap="outerHTML">
+    <div class="maint-action">
+      <label class="faint">
+        <input type="checkbox" name="auto_renew_enabled" value="1" {% if auto.enabled %}checked{% endif %} />
+        Nicht verlängbare Leihungen automatisch verlängern
+      </label>
+      <span class="faint">Betrifft nur Leihungen ohne verbleibende Verlängerungen, fällig innerhalb von</span>
+      <input class="field" type="number" name="renew_threshold_days" value="{{ auto.renew_threshold_days }}" min="0" max="30" style="width: 5em" />
+      <span class="faint">Tagen (überfällige eingeschlossen).</span>
+    </div>
+    <div class="maint-action">
+      <span class="maint-action__label">Tägliche Uhrzeit</span>
+      <input class="field" type="time" name="auto_renew_time" value="{{ auto.auto_renew_time }}" />
+    </div>
+
+    <div class="card__head"><h3 class="card__title">Erinnerungen</h3></div>
+    <div class="maint-action">
+      <span class="faint">Täglich um</span>
+      <input class="field" type="time" name="notify_due_time" value="{{ auto.notify_due_time }}" />
+      <span class="faint">auf nicht verlängbare Leihungen hinweisen, die innerhalb von</span>
+      <input class="field" type="number" name="notify_due_days" value="{{ auto.notify_due_days }}" min="0" max="30" style="width: 5em" />
+      <span class="faint">Tagen fällig sind.</span>
+    </div>
+    <div class="maint-action">
+      <label class="faint">
+        <input type="checkbox" name="notify_weekly" value="1" {% if auto.notify_weekly %}checked{% endif %} />
+        Wöchentliche Zusammenfassung (sonntags, um
+      </label>
+      <input class="field" type="time" name="notify_weekly_time" value="{{ auto.notify_weekly_time }}" />
+      <span class="faint">für die Folgewoche)</span>
+    </div>
+    <div class="maint-action">
+      <button class="btn btn--primary btn--sm" type="submit">Speichern</button>
+      <span class="faint">Die Zeitpläne werden nach dem Speichern sofort neu eingetragen.</span>
+    </div>
+  </form>
+
+  <form class="maint-action" hx-post="/api/notify/test" hx-target="#auto-renew-card" hx-swap="outerHTML">
+    <span class="maint-action__label">Benachrichtigung</span>
+    <button class="btn btn--ghost btn--sm" type="submit">Test senden</button>
+    {% if not apprise_configured %}
+      <span class="faint">apprise_url / apprise_url_file ist nicht gesetzt.</span>
+    {% endif %}
+  </form>
+</div>
