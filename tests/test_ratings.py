@@ -249,3 +249,32 @@ async def test_a_note_saved_from_the_rate_card_is_shown_again(api: httpx.AsyncCl
     body = (await api.get("/rate/next")).text
     assert f'data-media-id="{media_id}"' in body
     assert "Verschieben nach Band 2." in body
+
+
+@respx.mock
+async def test_the_rate_card_shows_the_cover(api: httpx.AsyncClient) -> None:
+    """Identifying a work at a glance is the cover's job; asking the operator
+    to read the title of every returned book is not."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    body = (await api.get("/rate/next")).text
+    assert f'src="/media/{returned[0]["media_id"]}/cover/md.webp' in body
+
+
+@respx.mock
+async def test_a_coverless_work_still_gets_an_img(api: httpx.AsyncClient) -> None:
+    """The cover route answers a stand-in for a work with nothing stored, so
+    the card must not branch on it and leave a gap."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    body = (await api.get("/rate/next")).text
+    assert 'alt="Cover von' in body
+    assert f"/media/{returned[0]['media_id']}/cover/md.webp" in body

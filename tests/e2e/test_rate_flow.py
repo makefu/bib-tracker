@@ -224,3 +224,53 @@ def test_a_note_saved_from_the_card_does_not_advance_it(rate_server: str, page: 
     page.reload()
     assert title_of(page) == first  # a note is not a rating: still queued
     assert card(page).locator("textarea").input_value() == "Als Hörbuch besser."
+
+
+def test_the_card_shows_the_cover(rate_server: str, page: Page) -> None:
+    """The cover is how you recognise a book at a glance; a card without it
+    makes the operator read every title."""
+    page.goto(f"{rate_server}/rate")
+    first = title_of(page)
+    media_id = 1 if first == FIRST else 2
+
+    cover = card(page).locator("img.cover")
+    cover.wait_for()
+    assert cover.get_attribute("src").startswith(f"/media/{media_id}/cover/md.webp")
+    assert first in cover.get_attribute("alt")
+    # A stand-in is served for a work with nothing stored, so the image must
+    # actually load rather than sit broken.
+    assert page.evaluate(
+        """() => {
+            const img = document.querySelector('#rate-card .card img.cover');
+            return img.complete && img.naturalWidth > 0;
+        }"""
+    )
+
+
+def test_skipped_items_do_not_come_back_after_a_reload(rate_server: str, page: Page) -> None:
+    """The pass-overs belong to this sitting, not to the page load: refreshing
+    must not hand back the book that was just skipped."""
+    page.goto(f"{rate_server}/rate")
+    first = title_of(page)
+
+    page.keyboard.press("n")
+    page.wait_for_function(
+        """(first) => {
+            const a = document.querySelector('#rate-card .card h2 a');
+            return a && a.textContent.trim() !== first;
+        }""",
+        arg=first,
+    )
+    assert title_of(page) != first
+
+    page.reload()
+    # The server still opens on the skipped title (it knows nothing of the
+    # list), so the component has to move on its own before it is seen.
+    page.wait_for_function(
+        """(first) => {
+            const a = document.querySelector('#rate-card .card h2 a');
+            return a && a.textContent.trim() !== first;
+        }""",
+        arg=first,
+    )
+    assert title_of(page) != first

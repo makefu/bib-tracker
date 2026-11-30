@@ -18,14 +18,17 @@
   proves the channel without editing config.
 - The rate page drives itself: rating a work loads the next card in a view
   transition, so answering the queue is one keystroke per title and never
-  waits on a click. Skipping stays a pass-over, not an answer — a skipped
-  work is recorded client-side, keeps its place, and comes back once the rest
-  of the queue is rated, flagged *erneut*. "Alle Medien bewertet" therefore
-  means rated or dismissed, never "the last card was skipped". The counter
-  moved into the card so it swaps with it. The card also carries the media
-  page's own note box — one `ratings.review`, one endpoint, edited from
-  either place — so a thought about a returned work is written down while
-  the queue has it on screen, without leaving the page.
+  waits on a click. The card shows the cover beside the title, as the detail
+  view does — recognising a book by its spine is the whole point of being
+  asked about it. Skipping stays a pass-over, not an answer: a skipped work
+  keeps its place, comes back once the rest of the queue is rated, flagged
+  *erneut*, and — held in session storage now — stays skipped across a page
+  reload instead of landing in front of you again. "Alle Medien bewertet"
+  therefore means rated or dismissed, never "the last card was skipped". The
+  counter moved into the card so it swaps with it. The card also carries the
+  media page's own note box — one `ratings.review`, one endpoint, edited from
+  either place — so a thought about a returned work is written down while the
+  queue has it on screen, without leaving the page.
 
 ## v0.3.0 — 2026-10-06
 

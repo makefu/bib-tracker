@@ -13,15 +13,24 @@
       <span class="muted" style="margin-left: auto">{{ remaining }} offen</span>
     </div>
 
-    <div>
-      <h2><a href="/media/{{ media.id }}">{{ media.title }}</a></h2>
-      {% if media.author %}<p class="muted" style="margin: 0">{{ media.author }}</p>{% endif %}
+    <div class="rate-card__body">
+      <img
+        class="cover"
+        src="/media/{{ media.id }}/cover/md.webp{% if media.cover_sha256 %}?v={{ media.cover_sha256[:8] }}{% endif %}"
+        width="140"
+        height="210"
+        alt="Cover von {{ media.title }}"
+        loading="lazy"
+      />
+      <div class="stack">
+        <h2><a href="/media/{{ media.id }}">{{ media.title }}</a></h2>
+        {% if media.author %}<p class="muted" style="margin: 0">{{ media.author }}</p>{% endif %}
+        <p class="muted" style="margin: 0">
+          {{ media.lend_date | de_date_short }} - {{ media.return_date | de_date_short }}
+          · {{ media.duration_days | duration_de }}
+        </p>
+      </div>
     </div>
-
-    <p class="muted" style="margin: 0">
-      {{ media.lend_date | de_date_short }} - {{ media.return_date | de_date_short }}
-      · {{ media.duration_days | duration_de }}
-    </p>
 
     <div class="rating--lg">{% include "partials/rating.html" %}</div>
 

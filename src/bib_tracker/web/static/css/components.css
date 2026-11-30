@@ -872,6 +872,27 @@ dialog.identify::backdrop {
   border-color: color-mix(in oklab, var(--warn-500) 32%, transparent);
 }
 
+/* Cover beside the title, like the detail view. The card caps at 34rem, so
+   the column is fixed and the text takes what is left; under a phone width
+   the cover shrinks rather than stacking, keeping the card one screenful. */
+.rate-card__body {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+@media (max-width: 599px) {
+  .rate-card__body {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .rate-card__body .cover {
+    width: 100px;
+    height: auto;
+  }
+}
+
 /* The card swap runs in a view transition (htmx `transition:true`), so the
    outgoing and incoming cards have to name themselves for the browser to
    cross-fade one into the other. One card is in the queue at a time, so the

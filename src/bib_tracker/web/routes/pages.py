@@ -588,7 +588,7 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
     """
     rows = await db.fetch_all(
         """
-        SELECT m.id, m.title, m.author, m.media_class,
+        SELECT m.id, m.title, m.author, m.media_class, m.cover_sha256,
                a.name AS account, d.eff_lend_date AS lend_date,
                d.eff_return_date AS return_date, d.days_held AS duration_days,
                r.review

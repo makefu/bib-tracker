@@ -27,12 +27,36 @@
   </div>
 
   <script>
+    {# The pass-overs outlive a reload: they are this sitting's decisions, and
+       a page refresh must not hand back the book you just skipped. #}
+    const SKIPPED_KEY = "bib-tracker.rate-skipped";
+
+    function storedSkips() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(SKIPPED_KEY) || "[]");
+        return Array.isArray(raw) ? raw.map(String) : [];
+      } catch {
+        return [];
+      }
+    }
+
     function rateQueue(current) {
       return {
         current: current || null,
-        skipped: [],
+        skipped: storedSkips(),
         busy: false,
 
+        // The page render does not know about the pass-overs, so when it
+        // opened on a skipped title the component immediately asks again.
+        init() {
+          if (this.current && this.skipped.includes(this.current)) {
+            this.load(this.queueUrl(), "GET");
+          }
+        },
+
+        remember() {
+          sessionStorage.setItem(SKIPPED_KEY, JSON.stringify(this.skipped));
+        },
         async load(url, verb) {
           if (this.busy) return false;
           this.busy = true;
@@ -59,6 +83,7 @@
           // same card does not stick when you keep pressing N.
           if (this.$el.querySelector(".card[data-repeated]")) this.skipped = [];
           if (!this.skipped.includes(this.current)) this.skipped.push(this.current);
+          this.remember();
           this.load(this.queueUrl(), "GET");
         },
 
@@ -92,6 +117,12 @@
           if (path.includes("/rate/next") || path.includes("/dismiss")) {
             const card = el.querySelector("[data-media-id]");
             this.current = card ? card.dataset.mediaId : null;
+            // Nothing left to answer: the pass-overs of this sitting are
+            // settled, so a later visit starts with a clean list.
+            if (this.current === "") {
+              this.skipped = [];
+              this.remember();
+            }
             // The sidebar badge is a page render; the card is the server's
             // latest word on the queue, so it updates the badge as it swaps.
             if (card?.dataset.remaining !== undefined) {
