@@ -47,7 +47,13 @@ class Notifier:
         ap = self._apprise_factory() if self._apprise_factory is not None else _default_apprise()
         for target in url.split(";"):
             if target.strip():
-                ap.add_url(target.strip())
+                ap.add(target.strip())
+        if len(ap) == 0:
+            # Nothing parsed: a typo or an unknown scheme. A channel that
+            # never learned to speak must read as failed, not as "sent".
+            # The url stays out of the log; it carries the topic token.
+            _LOGGER.error("no apprise target parsed from the configured url")
+            return False
         return bool(ap.notify(title=title, body=body))
 
 

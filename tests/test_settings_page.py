@@ -15,24 +15,9 @@ import pytest
 
 from bib_tracker.db import queries
 
+from .test_notifications import FakeApprise
+
 CARD = 'id="auto-renew-card"'
-
-
-class FakeApprise:
-    """The apprise surface Notifier uses."""
-
-    def __init__(self, accept: bool = True) -> None:
-        self.accept = accept
-        self.urls: list[str] = []
-        self.sent: list[dict[str, str]] = []
-
-    def add_url(self, url: str) -> bool:
-        self.urls.append(url)
-        return True
-
-    def notify(self, title: str, body: str) -> bool:
-        self.sent.append({"title": title, "body": body})
-        return self.accept
 
 
 @pytest.fixture

@@ -14,16 +14,21 @@ from bib_tracker.notifications import Notifier, notify_if_new
 
 
 class FakeApprise:
-    """The apprise surface Notifier uses: add_url + notify."""
+    """The apprise surface Notifier uses: add + notify + len. Mirrors the
+    real Apprise signatures so a rename in the library fails here, not in the
+    field; test_the_real_apprise_object_is_compatible checks the mirror."""
 
     def __init__(self, accept: bool = True) -> None:
         self.accept = accept
         self.urls: list[str] = []
         self.sent: list[dict[str, str]] = []
 
-    def add_url(self, url: str) -> bool:
-        self.urls.append(url)
+    def add(self, servers: str, tag: str | None = None) -> bool:
+        self.urls.append(servers)
         return True
+
+    def __len__(self) -> int:
+        return len(self.urls)
 
     def notify(self, title: str, body: str) -> bool:
         self.sent.append({"title": title, "body": body})
@@ -90,8 +95,38 @@ async def test_a_broken_channel_is_swallowed(tmp_path) -> None:
 
     fake = Exploding()
     notifier = Notifier(_settings(tmp_path, apprise_url="jsons://a.test/x"), apprise_factory=lambda: fake)
-
     assert await notifier.send("a", "b") is False
+
+
+async def test_the_real_apprise_object_is_compatible(tmp_path, monkeypatch) -> None:
+    """FakeApprise is a hand-written mirror of the library. When apprise
+    renamed add() the mirror drifted unnoticed and the operator found out
+    in production, so pin the notifier to the real object. add() parses a
+    url without connecting; notify is patched before it could."""
+    from apprise import Apprise
+
+    calls: list[dict[str, object]] = []
+
+    def spy(self: Apprise, **kwargs: object) -> bool:
+        calls.append(kwargs)
+        return True
+
+    monkeypatch.setattr(Apprise, "notify", spy)
+    notifier = Notifier(_settings(tmp_path, apprise_url="jsons://a.test/x; jsons://b.test/y"))
+
+    assert await notifier.send("T", "B") is True
+    assert calls == [{"title": "T", "body": "B"}]
+
+
+async def test_an_unparsable_url_reports_failure_not_success(tmp_path, monkeypatch) -> None:
+    """A typo in the credential must not land as 'sent': nothing was added,
+    so notify must not even run."""
+    from apprise import Apprise
+
+    monkeypatch.setattr(Apprise, "notify", lambda self, **kw: True)
+    notifier = Notifier(_settings(tmp_path, apprise_url="not-a-url"))
+
+    assert await notifier.send("T", "B") is False
 
 
 async def test_notify_if_new_announces_once_per_dedup_key(db: Database) -> None:
