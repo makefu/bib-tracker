@@ -4,6 +4,16 @@
 ## Unreleased
 
 
+- Being asked about a magazine returned last spring is not a prompt anyone
+  answers. The rate queue now honours two operator settings — how far back a
+  return may still come up, and which media classes appear at all — on a
+  Bewertung card beside the Automatik card on `/settings`, each form owning
+  its keys so one save cannot zero the other's checkboxes. The sidebar badge
+  and the queue read the same effective values, an unknown class or an
+  out-of-range window is refused without storing anything, and nothing ticked
+  means every class rather than none. NixOS declares them as
+  `services.bib-tracker.rating.{backlogDays,classes}`; the DB override wins
+  over the file, as everywhere else.
 - The loan that cannot be extended is the one that quietly goes overdue. The
   Automatik card on `/settings` renews those — loans the OPAC refuses outright
   or whose renewal quota is exhausted — once they fall within the threshold,

@@ -17,7 +17,10 @@ bib-tracker polls each account on a schedule and derives the history from those
 snapshots — an item appearing means borrowed, an item disappearing means
 returned — then enriches each work from external sources and lets you rate it.
 The rate queue shows each returned work with its cover beside the title, and
-carries the price box, so a figure you remember goes in while you answer.
+carries the price box, so a figure you remember goes in while you answer. It
+asks only about recent returns — the window and the media classes it may
+answer are operator settings on `/settings`, declarable from NixOS as
+`services.bib-tracker.rating.{backlogDays,classes}`.
 
 ## What it is careful about
 
@@ -264,13 +267,15 @@ services.bib-tracker.notify = {
 HTTP cache, every configured provider marked by whether it can actually
 answer (a missing key or cookie is shown, not silently skipped), and the
 probe ledger summarised by outcome. Its Automatik card sets the renewal and
-notification schedules; its Wartung card runs the backfills one
-task at a time — re-search prices or covers (with the choice to forget the
-probe table first), re-enrich works from scratch, reload every cover after a
-parser fix, rebuild the history, or VACUUM. A task in flight is visible in
-the card, and a second press is refused rather than doubling the requests.
-Each work's page carries the same idea at one-work scope: *Preis neu suchen*
-/ *Cover neu laden* beside the price field.
+notification schedules; its Bewertung card sets the rate queue — how far back
+a return may still be asked about, and which media classes appear at all
+(nothing ticked means every class, not none). Its Wartung card runs the
+backfills one task at a time — re-search prices or covers (with the choice to
+forget the probe table first), re-enrich works from scratch, reload every
+cover after a parser fix, rebuild the history, or VACUUM. A task in flight is
+visible in the card, and a second press is refused rather than doubling the
+requests. Each work's page carries the same idea at one-work scope:
+*Preis neu suchen* / *Cover neu laden* beside the price field.
 
 ## Commands
 
