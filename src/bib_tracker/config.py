@@ -246,6 +246,13 @@ class Settings(BaseSettings):
     #: Sunday digest of unextendable loans due in the following week.
     notify_weekly: bool = True
     notify_weekly_time: str = "09:30"
+    #: The rating queue asks about returns no older than this. Nine months is
+    #: the horizon on which a return is still remembered well enough to rate.
+    rating_backlog_days: int = 90
+    #: Which media classes may appear in the rating queue; empty asks about
+    #: every class. A household that never rates magazines stops being asked.
+    rating_media_classes: list[str] = Field(default_factory=list)
+
     #: Apprise URL(s), semicolon-separated. Inline, for a YAML that is itself
     #: the secrets file.
     apprise_url: str | None = None
@@ -340,8 +347,8 @@ class Settings(BaseSettings):
         "metadata_cookies",
         "metadata_cookie_files",
         "metadata_rate_limits",
-        "default_prices",
         "media_class_map",
+        "rating_media_classes",
         mode="before",
     )
     @classmethod

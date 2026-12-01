@@ -37,6 +37,8 @@ let
       zero_result_confirmations = cfg.poll.zeroResultConfirmations;
       details_retry_days = cfg.metadata.detailsRetryDays;
       renew_threshold_days = cfg.renewThresholdDays;
+      rating_backlog_days = cfg.rating.backlogDays;
+      rating_media_classes = cfg.rating.classes;
       auto_renew_enabled = cfg.notify.autoRenew;
       auto_renew_time = cfg.notify.autoRenewTime;
       notify_due_days = cfg.notify.dueDays;
@@ -196,6 +198,29 @@ in
       type = lib.types.ints.unsigned;
       default = 3;
       description = "\"Renew all due\" acts on loans due within this many days.";
+    };
+
+    rating = {
+      backlogDays = lib.mkOption {
+        type = lib.types.ints.unsigned;
+        default = 90;
+        description = "The rating queue asks about returns no older than this many days.";
+      };
+      classes = lib.mkOption {
+        type =
+          with lib.types;
+          listOf (enum [
+            "book"
+            "audiobook"
+            "music"
+            "movie"
+            "game"
+            "magazine"
+            "other"
+          ]);
+        default = [ ];
+        description = "Which media classes may appear in the rating queue; the empty list asks about every class.";
+      };
     };
 
     notify = {

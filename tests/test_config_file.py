@@ -117,6 +117,27 @@ def test_accounts_accept_a_list_and_a_mapping(tmp_path: Path) -> None:
     assert account.name == "remseck"
 
 
+def test_rating_settings_come_from_a_file(tmp_path: Path) -> None:
+    """The rating queue's horizon and class filter are declarable like every
+    other key — and a bare comma list is accepted as it is for the provider
+    lists, since that is what a Nix list renders to."""
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        """
+rating_backlog_days: 150
+rating_media_classes: [book, game]
+""".strip(),
+        encoding="utf-8",
+    )
+    settings = load_settings(config_files=[path])
+    assert settings.rating_backlog_days == 150
+    assert settings.rating_media_classes == ["book", "game"]
+
+    comma = tmp_path / "comma.yaml"
+    comma.write_text("rating_media_classes: book,game\n", encoding="utf-8")
+    assert load_settings(config_files=[comma]).rating_media_classes == ["book", "game"]
+
+
 def test_a_non_mapping_file_is_an_error(tmp_path: Path) -> None:
     path = tmp_path / "broken.yaml"
     path.write_text("- just\n- a list\n", encoding="utf-8")

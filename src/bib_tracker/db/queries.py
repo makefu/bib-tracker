@@ -418,6 +418,8 @@ SETTING_KEYS = (
     "notify_due_time",
     "notify_weekly",
     "notify_weekly_time",
+    "rating_backlog_days",
+    "rating_media_classes",
 )
 
 _TIME_PATTERN = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
@@ -476,3 +478,22 @@ async def effective_time(db: Database, settings: Any, key: str, default: str = "
         return raw.strip()
     declared = str(getattr(settings, key, ""))
     return declared if valid_time(declared) else default
+
+
+async def effective_list(db: Database, settings: Any, key: str, allowed: set[str]) -> list[str]:
+    """A class list: DB override if every entry is known, else declared.
+
+    Empty means no filter, both as an override and as a declaration, so a
+    household that ticks nothing keeps every class rather than losing the
+    queue. Unknown entries drop the override instead of half-filtering: a
+    renamed class must not silently stop the queue from asking about the
+    classes that still exist.
+    """
+    raw = await get_setting(db, key)
+    if raw is not None:
+        parts = [part.strip() for part in raw.split(",") if part.strip()]
+        if all(part in allowed for part in parts):
+            return parts
+        _LOGGER.warning("Ignoring override %s=%r: unknown entries", key, raw)
+    declared = getattr(settings, key, None) or []
+    return [part for part in declared if part in allowed]
