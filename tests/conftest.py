@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from datetime import UTC
 from pathlib import Path
 
 import pytest
@@ -110,7 +111,13 @@ def recorded_fixture(name: str) -> str:
     return (FIXTURES / "library" / "recorded" / name).read_text(encoding="utf-8")
 
 
-def seed_chain(db_file: Path, media_id: int, title: str, spans: list[tuple[int, int | None]]) -> None:
+def seed_chain(
+    db_file: Path,
+    media_id: int,
+    title: str,
+    spans: list[tuple[int, int | None]],
+    media_class: str = "book",
+) -> None:
     """Derived loans rows for one work, as ``(days-ago-lent, days-ago-returned)``.
 
     A ``None`` return leaves the loan open. Seeded straight into the derived
@@ -119,16 +126,20 @@ def seed_chain(db_file: Path, media_id: int, title: str, spans: list[tuple[int, 
     spans reproduce the row-splitting a missed poll causes in production.
     """
     import sqlite3
-    from datetime import date, timedelta
+    from datetime import datetime, timedelta
 
     def iso(days_ago: int) -> str:
-        return (date.today() - timedelta(days=days_ago)).isoformat()
+        # The view computes with date('now'), which is UTC. Seeding on the
+        # local calendar drifts a day either way of UTC midnight, so both
+        # sides of the fixtures must count the same "today".
+        today = datetime.now(UTC).date()
+        return (today - timedelta(days=days_ago)).isoformat()
 
     conn = sqlite3.connect(db_file)
     conn.executescript(
         f"""
         INSERT OR IGNORE INTO media (id, media_key, media_class, title, first_seen_at, last_seen_at)
-            VALUES ({media_id}, 'chain{media_id}', 'book', '{title}', datetime('now'), datetime('now'));
+            VALUES ({media_id}, 'chain{media_id}', '{media_class}', '{title}', datetime('now'), datetime('now'));
         INSERT OR IGNORE INTO accounts (id, name, library_type, username, base_url)
             VALUES (9, 'chain', 'koha', '9', 'http://opac.invalid');
         INSERT OR IGNORE INTO poll_runs (id, account_id, trigger, status, started_at, reconciled)

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import date, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -169,7 +169,9 @@ def test_duplicate_versions_are_rejected() -> None:
 
 
 def _ago(days: int) -> str:
-    return (date.today() - timedelta(days=days)).isoformat()
+    # The view closes open loans with date('now'), which is UTC; seeding on
+    # the local calendar drifts a day either way of UTC midnight.
+    return (datetime.now(UTC).date() - timedelta(days=days)).isoformat()
 
 
 async def _seed_loan(db: Database, media_id: int, loan_key: str, state: str, lend: str, ret: str | None) -> None:
