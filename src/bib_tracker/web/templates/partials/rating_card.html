@@ -1,0 +1,53 @@
+{#
+  What the rating queue asks about. Its own fragment like the Automatik card:
+  the POST answers with exactly this markup and a bad value shows inline
+  rather than half-saved. Own form group (_form=rating), so it never zeroes
+  the Automatik card's checkboxes and vice versa.
+#}
+<div class="card" id="rating-card" style="margin-bottom: var(--sp-4)">
+  <div class="card__head">
+    <h2 class="card__title">Bewertung</h2>
+    <span class="card__note">
+      {%- if rating.classes %}{{ rating.classes | length }} Medienart(en) ausgewählt
+      {%- else %}alle Medienarten
+      {%- endif %}
+    </span>
+  </div>
+
+  {% if rating_errors %}
+    <div class="notice" data-tone="bad">
+      <span>Nicht gespeichert:</span>
+      <ul>{% for error in rating_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  <form hx-post="/api/settings/rating" hx-target="#rating-card" hx-swap="outerHTML">
+    <input type="hidden" name="_form" value="rating" />
+    <div class="form-grid">
+      <label class="form-grid__label" for="rating_backlog_days">Rückgabe-Fenster</label>
+      <div class="form-grid__control form-grid__control--inline">
+        <span class="faint">Titel fragen, die innerhalb der letzten</span>
+        <input class="field" id="rating_backlog_days" type="number" name="rating_backlog_days"
+               value="{{ rating.backlog_days }}" min="1" max="3650" style="width: 5.5em" />
+        <span class="faint">Tagen zurückgegeben wurden.</span>
+      </div>
+
+      <span class="form-grid__label">Medienarten</span>
+      <div class="form-grid__control">
+        <div class="chips">
+          {% for value, label in media_classes %}
+            <label class="chip">
+              <input type="checkbox" name="rating_media_classes" value="{{ value }}" {% if value in rating.classes %}checked{% endif %} />
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        <p class="faint">Nichts angehakt heißt: alle Medienarten.</p>
+      </div>
+    </div>
+    <div class="maint-action">
+      <button class="btn btn--primary btn--sm" type="submit">Speichern</button>
+      <span class="faint">Die Bewertungsschlange liest die Werte ab dem nächsten Aufruf.</span>
+    </div>
+  </form>
+</div>

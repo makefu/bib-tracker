@@ -29,7 +29,7 @@ from ...metadata.http import CachedClient
 from ...metadata.shops import ShopBlocked
 from ...notifications import Notifier
 from ...services import PollInProgressError, PollService, RenewalService
-from ..filters import provider_label
+from ..filters import MEDIA_CLASS_LABELS, provider_label
 from ..render import render, render_fragment
 
 _LOGGER = logging.getLogger(__name__)
@@ -284,7 +284,7 @@ async def dismiss_media(request: Request, media_id: int, skip: str | None = None
 
     from .pages import _rate_card_context, _skip_set, _unrated
 
-    media, remaining, repeated = await _unrated(db, _skip_set(skip))
+    media, remaining, repeated = await _unrated(db, request.app.state.settings, _skip_set(skip))
     context = await _rate_card_context(request, media, remaining, repeated)
     return render(
         request,
@@ -518,8 +518,11 @@ def _scheduler(request: Request) -> Any:
     return scheduler
 
 
-#: Form field → (setting key, kind). Booleans come from checkboxes; times are
-#: HH:MM; ints carry their accepted range so a typo never reaches the DB.
+#: Form field → (setting key, kind, accepted int range). Booleans come from
+#: checkboxes; times are HH:MM; ints carry their bounds so a typo never
+#: reaches the DB; `classes` is a multi-checkbox group validated against
+#: MediaClass. A field is processed only when its `_form` group was posted,
+#: so each card owns its keys and one form cannot zero another's checkboxes.
 _SETTING_FIELDS: dict[str, tuple[str, str, tuple[int, int] | None]] = {
     "auto_renew_enabled": ("auto_renew_enabled", "bool", None),
     "auto_renew_time": ("auto_renew_time", "time", None),
@@ -528,11 +531,13 @@ _SETTING_FIELDS: dict[str, tuple[str, str, tuple[int, int] | None]] = {
     "notify_due_time": ("notify_due_time", "time", None),
     "notify_weekly": ("notify_weekly", "bool", None),
     "notify_weekly_time": ("notify_weekly_time", "time", None),
+    "rating_backlog_days": ("rating_backlog_days", "int", (1, 3650)),
+    "rating_media_classes": ("rating_media_classes", "classes", None),
 }
 
 
-async def _apply_settings_form(request: Request) -> list[str]:
-    """Validate and store the form's overrides. Returns error messages.
+async def _apply_settings_form(request: Request, group: str) -> list[str]:
+    """Validate and store one card's overrides. Returns error messages.
 
     Nothing is stored when any field is bad: a half-saved form would leave the
     operator believing a schedule took effect that did not. A checkbox is
@@ -544,6 +549,9 @@ async def _apply_settings_form(request: Request) -> list[str]:
     errors: list[str] = []
     pending: dict[str, str | None] = {}
     for field, (key, kind, bounds) in _SETTING_FIELDS.items():
+        posted = str(form.get("_form", "") or "")
+        if posted and posted != group:
+            continue
         if kind == "bool":
             raw = str(form[field] or "").strip() if field in form else ""
             pending[key] = "1" if raw in ("1", "on", "true") else "0"
@@ -556,6 +564,18 @@ async def _apply_settings_form(request: Request) -> list[str]:
                 pending[key] = raw
             else:
                 errors.append(f"{key}: “{raw}” ist keine Zeit im Format HH:MM")
+        elif kind == "classes":
+            # Ticked boxes post the same field name once each; a comma list
+            # is what the setting stores, so accept either transport.
+            values = form.getlist(field) if hasattr(form, "getlist") else [form[field]]
+            parts = [part.strip() for value in values for part in str(value).split(",") if part.strip()]
+            unknown = [part for part in parts if part not in set(MediaClass)]
+            if unknown:
+                errors.append(f"{key}: “{', '.join(unknown)}” ist keine bekannte Medienart")
+                continue
+            # No box ticked is no filter, not "rate nothing": the override is
+            # cleared so every class is admitted again.
+            pending[key] = ",".join(parts) if parts else None
         else:
             assert bounds is not None
             low, high = bounds
@@ -605,6 +625,28 @@ async def _auto_renew_context(request: Request) -> dict[str, Any]:
     }
 
 
+async def _rating_context(request: Request) -> dict[str, Any]:
+    """Effective values for the rating card: every class is offered as a
+    chip, the ones the queue would admit come back checked. Its own error
+    key, so the two cards coexist in the page context."""
+    db = _db(request)
+    settings: Settings = request.app.state.settings
+    return {
+        "rating": {
+            "backlog_days": await queries.effective_int(db, settings, "rating_backlog_days"),
+            "classes": await queries.effective_list(db, settings, "rating_media_classes", set(MediaClass)),
+        },
+        "media_classes": [(str(cls), MEDIA_CLASS_LABELS.get(str(cls), str(cls))) for cls in MediaClass],
+        "rating_errors": [],
+    }
+
+
+async def _rating_card(request: Request, errors: list[str] | None = None) -> HTMLResponse:
+    context = await _rating_context(request)
+    context["rating_errors"] = errors or []
+    return render(request, "partials/rating_card.html", "partials/rating_card.html", context)
+
+
 async def _auto_renew_card(
     request: Request, errors: list[str] | None = None, notify_result: str | None = None
 ) -> HTMLResponse:
@@ -619,13 +661,25 @@ async def settings_card(request: Request) -> HTMLResponse:
     return await _auto_renew_card(request)
 
 
+@router.get("/settings/rating/card", response_class=HTMLResponse)
+async def settings_rating_card(request: Request) -> HTMLResponse:
+    return await _rating_card(request)
+
+
 @router.post("/settings", response_class=HTMLResponse)
 async def save_settings(request: Request) -> HTMLResponse:
     """Store the operator overrides and re-register the jobs from them."""
-    errors = await _apply_settings_form(request)
+    errors = await _apply_settings_form(request, "auto")
     if not errors:
         await _scheduler(request).refresh()
     return await _auto_renew_card(request, errors)
+
+
+@router.post("/settings/rating", response_class=HTMLResponse)
+async def save_rating_settings(request: Request) -> HTMLResponse:
+    """Store the rating queue's overrides; nothing schedules them, so no refresh."""
+    errors = await _apply_settings_form(request, "rating")
+    return await _rating_card(request, errors)
 
 
 @router.post("/notify/test", response_class=HTMLResponse)

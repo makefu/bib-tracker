@@ -696,6 +696,40 @@
   margin-left: auto;
 }
 
+/* Operator forms on /settings: a label column and a control column, so a
+ * number input never floats in running text. Rows share one grid, which is
+ * what keeps the two cards' baselines aligned without per-field widths. */
+.form-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--sp-3) var(--sp-4);
+  align-items: baseline;
+  padding: var(--sp-3) 0;
+}
+
+.form-grid__label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.form-grid__control {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.form-grid__control--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+@media (max-width: 40em) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .provider-list__item[data-tone="ok"] {
   color: var(--text-muted);
 }

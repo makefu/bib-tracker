@@ -104,3 +104,62 @@ async def test_an_unconfigured_channel_is_reported_as_such(wired) -> None:
     assert wired.app.state.notifier.configured is False
     response = await wired.client.post("/api/notify/test")
     assert "Kein Benachrichtigungs-Kanal konfiguriert." in response.text
+
+
+async def test_the_settings_page_carries_the_rating_card(wired) -> None:
+    body = (await wired.client.get("/settings")).text
+    assert 'id="rating-card"' in body
+    assert "Bewertung" in body
+    # The known classes appear as chips the operator can tick.
+    assert 'name="rating_media_classes"' in body
+    assert "Hörbuch" in body
+
+
+async def test_saving_the_rating_form_sticks(wired, db) -> None:
+    response = await wired.client.post(
+        "/api/settings/rating",
+        data={"_form": "rating", "rating_backlog_days": "150", "rating_media_classes": "book,audiobook"},
+    )
+    assert response.status_code == 200
+    assert 'id="rating-card"' in response.text
+    assert await queries.get_setting(db, "rating_backlog_days") == "150"
+    assert await queries.get_setting(db, "rating_media_classes") == "book,audiobook"
+
+
+async def test_an_empty_class_selection_means_no_filter(wired, db) -> None:
+    """No checkbox ticked is not "rate nothing": the override is cleared, so
+    the queue admits every class again."""
+    await queries.set_setting(db, "rating_media_classes", "book")
+    response = await wired.client.post(
+        "/api/settings/rating", data={"_form": "rating", "rating_media_classes": "", "rating_backlog_days": "90"}
+    )
+    assert response.status_code == 200
+    assert await queries.get_setting(db, "rating_media_classes") is None
+
+
+async def test_an_unknown_class_is_refused_and_nothing_is_stored(wired, db) -> None:
+    """Atomic like the schedule fields: a typo in a chip must not save the
+    valid window beside it."""
+    response = await wired.client.post(
+        "/api/settings/rating",
+        data={"_form": "rating", "rating_backlog_days": "120", "rating_media_classes": "book,zeitschrift"},
+    )
+    assert "zeitschrift" in response.text
+    assert "außerhalb" not in response.text
+    assert await queries.get_setting(db, "rating_backlog_days") is None
+    assert await queries.get_setting(db, "rating_media_classes") is None
+
+
+async def test_an_out_of_range_backlog_is_refused(wired, db) -> None:
+    response = await wired.client.post("/api/settings/rating", data={"_form": "rating", "rating_backlog_days": "5000"})
+    assert "5000" in response.text and "außerhalb" in response.text
+    assert await queries.get_setting(db, "rating_backlog_days") is None
+
+
+async def test_the_chips_reflect_the_stored_override(wired, db) -> None:
+    await queries.set_setting(db, "rating_media_classes", "book,magazine")
+    body = (await wired.client.get("/settings")).text
+    assert 'name="rating_media_classes" value="book" checked' in body
+    assert 'name="rating_media_classes" value="magazine" checked' in body
+    assert 'name="rating_media_classes" value="game"' in body
+    assert 'value="game" checked' not in body

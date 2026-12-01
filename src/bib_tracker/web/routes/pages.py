@@ -16,6 +16,8 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from ... import __version__
+from ...config import Settings
+from ...db import queries
 from ...db.connection import Database
 from ...library.media_class import MediaClass
 from ...metadata import identify
@@ -75,19 +77,36 @@ async def _accounts(db: Database) -> list[dict[str, Any]]:
     return [dict(row) for row in rows]
 
 
-async def _counts(db: Database) -> dict[str, int]:
+async def _rating_filter(db: Database, settings: Settings) -> tuple[str, str, list[str]]:
+    """The rate queue's horizon and class filter, as a SQL tail and its params.
+
+    Both the queue and the sidebar badge read this, so "how many are waiting"
+    counts exactly what /rate would show. Returns the date modifier, the
+    class clause, and the class params.
+    """
+    window = await queries.effective_int(db, settings, "rating_backlog_days")
+    classes = await queries.effective_list(db, settings, "rating_media_classes", set(MediaClass))
+    clause = "" if not classes else f" AND m.media_class IN ({','.join('?' * len(classes))})"
+    return f"-{window} day", clause, classes
+
+
+async def _counts(db: Database, settings: Settings) -> dict[str, int]:
     open_loans = await db.fetch_one("SELECT COUNT(*) AS n FROM loans WHERE state = 'open'")
     failed = await db.fetch_one(
         "SELECT COUNT(*) AS n FROM poll_runs WHERE status NOT IN ('success', 'running')"
         " AND started_at >= datetime('now', '-7 day')"
     )
+    window, clause, classes = await _rating_filter(db, settings)
     unrated = await db.fetch_one(
-        """
+        f"""
         SELECT COUNT(DISTINCT l.media_id) AS n
-        FROM loans l LEFT JOIN ratings r ON r.media_id = l.media_id
+        FROM loans l
+        JOIN media m ON m.id = l.media_id
+        LEFT JOIN ratings r ON r.media_id = l.media_id
         WHERE l.state = 'returned' AND r.rating IS NULL AND r.dismissed_at IS NULL
-              AND l.return_date >= date('now', '-90 day')
-        """
+              AND l.return_date >= date('now', ?){clause}
+        """,
+        [window, *classes],
     )
     return {
         "open_loans": int(open_loans["n"]) if open_loans else 0,
@@ -101,7 +120,7 @@ async def _shell(request: Request, active: str) -> dict[str, Any]:
     return {
         "active": active,
         "accounts": await _accounts(db),
-        "counts": await _counts(db),
+        "counts": await _counts(db, request.app.state.settings),
         "version": __version__,
         "schema_version": getattr(request.app.state, "schema_version", None),
     }
@@ -450,7 +469,7 @@ async def settings_page(request: Request) -> HTMLResponse:
     a work added after the last maintenance run is reflected at once.
     """
     from ... import stats as stats_module
-    from .api import _auto_renew_context, _providers_state, _status_dict
+    from .api import _auto_renew_context, _providers_state, _rating_context, _status_dict
 
     db = _db(request)
     settings = request.app.state.settings
@@ -480,6 +499,7 @@ async def settings_page(request: Request) -> HTMLResponse:
 
     context = await _shell(request, "/settings")
     context |= await _auto_renew_context(request)
+    context |= await _rating_context(request)
     context |= {
         "money": money.as_dict(),
         "quality": quality,
@@ -584,19 +604,24 @@ def _skip_set(raw: str | None) -> set[int]:
         return set()
 
 
-async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str, Any] | None, int, bool]:
+async def _unrated(
+    db: Database, settings: Settings, skip: set[int] | None = None
+) -> tuple[dict[str, Any] | None, int, bool]:
     """The next returned-but-unrated work, how many are waiting, and whether
     the queue wrapped.
 
-    Recent returns only: being asked about something taken back nine months
-    ago is not a prompt anyone answers usefully.
+    Recent returns only, and only the classes the operator rates: being
+    asked about a magazine taken back nine months ago is not a prompt anyone
+    answers usefully. The horizon and the class list come from _rating_filter
+    so the sidebar badge counts this same queue.
 
     The skip list is this session's pass-overs. A skipped title stays in the
     queue and comes back once, so "alle bewertet" never means "the last card
     was skipped" — it means genuinely rated or dismissed.
     """
+    window, clause, classes = await _rating_filter(db, settings)
     rows = await db.fetch_all(
-        """
+        f"""
         SELECT m.id, m.title, m.author, m.media_class, m.cover_sha256,
                m.effective_price_cents, m.price_basis, m.price_provider,
                a.name AS account, d.eff_lend_date AS lend_date,
@@ -612,10 +637,10 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
         WHERE d.state = 'returned'
           AND r.rating IS NULL
           AND (r.dismissed_at IS NULL)
-          AND d.eff_return_date >= date('now', '-90 day')
+          AND d.eff_return_date >= date('now', ?){clause}
         ORDER BY d.eff_return_date DESC
         """,
-        [],
+        [window, *classes],
     )
     seen: dict[int, dict[str, Any]] = {}
     for row in rows:
@@ -635,7 +660,8 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
 
 @router.get("/rate", response_class=HTMLResponse)
 async def rate(request: Request) -> HTMLResponse:
-    media, remaining, repeated = await _unrated(_db(request))
+    settings = request.app.state.settings
+    media, remaining, repeated = await _unrated(_db(request), settings)
     context = await _shell(request, "/rate")
     context |= await _rate_card_context(request, media, remaining, repeated)
     return render(request, "pages/rate.html", None, context)
@@ -643,7 +669,7 @@ async def rate(request: Request) -> HTMLResponse:
 
 @router.get("/rate/next", response_class=HTMLResponse)
 async def rate_next(request: Request, skip: str | None = None) -> HTMLResponse:
-    media, remaining, repeated = await _unrated(_db(request), _skip_set(skip))
+    media, remaining, repeated = await _unrated(_db(request), request.app.state.settings, _skip_set(skip))
     context = await _rate_card_context(request, media, remaining, repeated)
     return render(request, "partials/rate_card.html", "partials/rate_card.html", context)
 

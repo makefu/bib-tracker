@@ -34,36 +34,49 @@
   {% endif %}
 
   <form hx-post="/api/settings" hx-target="#auto-renew-card" hx-swap="outerHTML">
-    <div class="maint-action">
-      <label class="faint">
-        <input type="checkbox" name="auto_renew_enabled" value="1" {% if auto.enabled %}checked{% endif %} />
-        Nicht verlängbare Leihungen automatisch verlängern
-      </label>
-      <span class="faint">Betrifft nur Leihungen ohne verbleibende Verlängerungen, fällig innerhalb von</span>
-      <input class="field" type="number" name="renew_threshold_days" value="{{ auto.renew_threshold_days }}" min="0" max="30" style="width: 5em" />
-      <span class="faint">Tagen (überfällige eingeschlossen).</span>
-    </div>
-    <div class="maint-action">
-      <span class="maint-action__label">Tägliche Uhrzeit</span>
-      <input class="field" type="time" name="auto_renew_time" value="{{ auto.auto_renew_time }}" />
+    <input type="hidden" name="_form" value="auto" />
+    <div class="form-grid">
+      <label class="form-grid__label" for="auto_renew_enabled">Autoverlängerung</label>
+      <div class="form-grid__control">
+        <label class="faint">
+          <input type="checkbox" id="auto_renew_enabled" name="auto_renew_enabled" value="1" {% if auto.enabled %}checked{% endif %} />
+          Nicht verlängbare Leihungen automatisch verlängern
+        </label>
+        <div class="form-grid__control--inline">
+          <span class="faint">Betrifft nur Leihungen ohne verbleibende Verlängerungen, fällig innerhalb von</span>
+          <input class="field" type="number" name="renew_threshold_days" value="{{ auto.renew_threshold_days }}" min="0" max="30" style="width: 5em" />
+          <span class="faint">Tagen (überfällige eingeschlossen).</span>
+        </div>
+      </div>
+
+      <label class="form-grid__label" for="auto_renew_time">Tägliche Uhrzeit</label>
+      <div class="form-grid__control form-grid__control--inline">
+        <input class="field" id="auto_renew_time" type="time" name="auto_renew_time" value="{{ auto.auto_renew_time }}" />
+      </div>
     </div>
 
     <div class="card__head"><h3 class="card__title">Erinnerungen</h3></div>
-    <div class="maint-action">
-      <span class="faint">Täglich um</span>
-      <input class="field" type="time" name="notify_due_time" value="{{ auto.notify_due_time }}" />
-      <span class="faint">auf nicht verlängbare Leihungen hinweisen, die innerhalb von</span>
-      <input class="field" type="number" name="notify_due_days" value="{{ auto.notify_due_days }}" min="0" max="30" style="width: 5em" />
-      <span class="faint">Tagen fällig sind.</span>
+    <div class="form-grid">
+      <label class="form-grid__label" for="notify_due_time">Tägliche Frist</label>
+      <div class="form-grid__control form-grid__control--inline">
+        <span class="faint">Um</span>
+        <input class="field" id="notify_due_time" type="time" name="notify_due_time" value="{{ auto.notify_due_time }}" />
+        <span class="faint">auf nicht verlängbare Leihungen hinweisen, die innerhalb von</span>
+        <input class="field" type="number" name="notify_due_days" value="{{ auto.notify_due_days }}" min="0" max="30" style="width: 5em" />
+        <span class="faint">Tagen fällig sind.</span>
+      </div>
+
+      <label class="form-grid__label" for="notify_weekly">Wöchentlich</label>
+      <div class="form-grid__control form-grid__control--inline">
+        <label class="faint">
+          <input type="checkbox" id="notify_weekly" name="notify_weekly" value="1" {% if auto.notify_weekly %}checked{% endif %} />
+          Zusammenfassung (sonntags, um
+        </label>
+        <input class="field" type="time" name="notify_weekly_time" value="{{ auto.notify_weekly_time }}" />
+        <span class="faint">für die Folgewoche)</span>
+      </div>
     </div>
-    <div class="maint-action">
-      <label class="faint">
-        <input type="checkbox" name="notify_weekly" value="1" {% if auto.notify_weekly %}checked{% endif %} />
-        Wöchentliche Zusammenfassung (sonntags, um
-      </label>
-      <input class="field" type="time" name="notify_weekly_time" value="{{ auto.notify_weekly_time }}" />
-      <span class="faint">für die Folgewoche)</span>
-    </div>
+
     <div class="maint-action">
       <button class="btn btn--primary btn--sm" type="submit">Speichern</button>
       <span class="faint">Die Zeitpläne werden nach dem Speichern sofort neu eingetragen.</span>

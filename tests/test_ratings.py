@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import UTC
+
 import httpx
 import respx
 
+from bib_tracker.db import queries
 from tests.conftest import library_fixture, seed_chain
 
 BASE_URL = "http://opac.test"
@@ -319,11 +322,12 @@ async def test_a_coverless_work_still_gets_an_img(api: httpx.AsyncClient) -> Non
 
 
 def _de(days_ago: int) -> str:
-    """Mirror filters.de_date_short: no year inside the current year."""
-    from datetime import date, timedelta
+    """Mirror filters.de_date_short against the UTC 'today' the view uses."""
+    from datetime import datetime, timedelta
 
-    d = date.today() - timedelta(days=days_ago)
-    return d.strftime("%d.%m." if d.year == date.today().year else "%d.%m.%y")
+    now = datetime.now(UTC)
+    d = now.date() - timedelta(days=days_ago)
+    return d.strftime("%d.%m." if d.year == now.year else "%d.%m.%y")
 
 
 @respx.mock
@@ -346,3 +350,68 @@ async def test_the_card_sums_separate_episodes(api: httpx.AsyncClient, settings)
     body = (await api.get("/rate/next")).text
     assert f"{_de(20)} \u2013 {_de(1)} · 9 Tage gesamt" in body
     assert "(2 Episoden)" in body
+
+
+@respx.mock
+async def test_the_backlog_window_comes_from_the_settings(api: httpx.AsyncClient, settings, db) -> None:
+    """The 90-day horizon is a default, not a law: widening it from the
+    settings table must let an older return back into the queue."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    seed_chain(settings.db_path, 60, "Die unendliche Geschichte", [(120, 100)], "book")
+
+    body = (await api.get("/rate/next")).text
+    assert "Die unendliche Geschichte" not in body
+    assert "Alle Medien bewertet" in body
+
+    await queries.set_setting(db, "rating_backlog_days", "150")
+    body = (await api.get("/rate/next")).text
+    assert "Die unendliche Geschichte" in body
+
+
+@respx.mock
+async def test_the_window_is_configurable_from_the_config_file(api: httpx.AsyncClient, settings) -> None:
+    """Same horizon without a DB row: a declared Settings field must feed the
+    queue too, which is how NixOS declares it."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    seed_chain(settings.db_path, 61, "Krabat", [(120, 100)], "book")
+    settings.rating_backlog_days = 150
+
+    body = (await api.get("/rate/next")).text
+    assert "Krabat" in body
+
+
+@respx.mock
+async def test_the_class_filter_keeps_works_out_of_the_queue(api: httpx.AsyncClient, settings, db) -> None:
+    """Which media classes the queue may ask about. Unchecked classes stay
+    in the library of things never rated; a later check re-admits them.
+    Only one card renders per request, so queue membership is proven by the
+    remaining count, not by whether the name appears."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    seed_chain(settings.db_path, 62, "Titeuf", [(9, 4)], "game")
+    seed_chain(settings.db_path, 63, "Krabat", [(10, 5)], "book")
+
+    body = (await api.get("/rate/next")).text
+    assert "Titeuf" in body and 'data-remaining="2"' in body
+
+    await queries.set_setting(db, "rating_media_classes", "book")
+    body = (await api.get("/rate/next")).text
+    assert "Krabat" in body and "Titeuf" not in body
+    assert 'data-remaining="1"' in body  # Titeuf left the queue, not just the card
+
+    await queries.set_setting(db, "rating_media_classes", "book,game")
+    assert 'data-remaining="2"' in (await api.get("/rate/next")).text
+
+    # An empty override means no filter at all, not "nothing qualifies".
+    await queries.set_setting(db, "rating_media_classes", "")
+    assert 'data-remaining="2"' in (await api.get("/rate/next")).text
+
+
+@respx.mock
+async def test_a_junk_window_override_falls_back_to_the_declared_one(api: httpx.AsyncClient, settings, db) -> None:
+    """A hand-edited row must not 500 the queue or silently widen it."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    seed_chain(settings.db_path, 64, "Krabat", [(120, 100)], "book")
+    await queries.set_setting(db, "rating_backlog_days", "abc")
+
+    body = (await api.get("/rate/next")).text
+    assert "Krabat" not in body
