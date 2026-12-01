@@ -19,7 +19,7 @@ from ... import __version__
 from ...db.connection import Database
 from ...library.media_class import MediaClass
 from ...metadata import identify
-from ...metadata.covers import VARIANTS, placeholder_svg, read_cover
+from ...metadata.covers import SERVED_VARIANTS, placeholder_svg, resolve_cover
 from ...metadata.lookup import lookup_isbn
 from ...metadata.pricing import all_found_prices, price_search_exhausted
 from ..filters import MEDIA_CLASS_LABELS, provider_label
@@ -531,20 +531,10 @@ async def media_detail(request: Request, media_id: int) -> HTMLResponse:
         (media_id,),
     )
     context = await _shell(request, "/history")
-    price_options = [
-        {"provider": name, "cents": price.cents}
-        for name, price in await all_found_prices(db, request.app.state.settings, media_id)
-    ]
-    basis = str(media["price_basis"])
+    context |= await _price_context(db, request, media_id, str(media["price_basis"]))
     context |= {
         "media": dict(media),
         "loans": [dict(row) for row in rows],
-        "price_options": price_options,
-        "exhausted": (
-            await price_search_exhausted(db, request.app.state.settings, media_id)
-            if basis in ("unknown", "default_by_class")
-            else False
-        ),
         "external_ratings": [
             {
                 "provider": row["provider"],
@@ -562,6 +552,22 @@ async def media_detail(request: Request, media_id: int) -> HTMLResponse:
         ],
     }
     return render(request, "pages/media.html", None, context)
+
+
+async def _price_context(db: Database, request: Request, media_id: int, basis: str) -> dict[str, Any]:
+    """What partials/price.html needs: every found figure, and whether the
+    ladder ran dry. Shared by the detail page and the rate card."""
+    return {
+        "price_options": [
+            {"provider": name, "cents": price.cents}
+            for name, price in await all_found_prices(db, request.app.state.settings, media_id)
+        ],
+        "exhausted": (
+            await price_search_exhausted(db, request.app.state.settings, media_id)
+            if basis in ("unknown", "default_by_class")
+            else False
+        ),
+    }
 
 
 def _skip_set(raw: str | None) -> set[int]:
@@ -589,6 +595,7 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
     rows = await db.fetch_all(
         """
         SELECT m.id, m.title, m.author, m.media_class, m.cover_sha256,
+               m.effective_price_cents, m.price_basis, m.price_provider,
                a.name AS account, d.eff_lend_date AS lend_date,
                d.eff_return_date AS return_date, d.days_held AS duration_days,
                r.review
@@ -625,15 +632,29 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
 async def rate(request: Request) -> HTMLResponse:
     media, remaining, repeated = await _unrated(_db(request))
     context = await _shell(request, "/rate")
-    context |= {"media": media, "remaining": remaining, "repeated": repeated}
+    context |= await _rate_card_context(request, media, remaining, repeated)
     return render(request, "pages/rate.html", None, context)
 
 
 @router.get("/rate/next", response_class=HTMLResponse)
 async def rate_next(request: Request, skip: str | None = None) -> HTMLResponse:
     media, remaining, repeated = await _unrated(_db(request), _skip_set(skip))
-    context = {"media": media, "remaining": remaining, "repeated": repeated}
+    context = await _rate_card_context(request, media, remaining, repeated)
     return render(request, "partials/rate_card.html", "partials/rate_card.html", context)
+
+
+async def _rate_card_context(
+    request: Request, media: dict[str, Any] | None, remaining: int, repeated: bool
+) -> dict[str, Any]:
+    """Card context, shared by /rate, /rate/next and the dismiss re-render.
+
+    The card carries the price box, so it needs the price fragment's own
+    context: one card per request, two extra queries per swap.
+    """
+    context: dict[str, Any] = {"media": media, "remaining": remaining, "repeated": repeated}
+    if media is not None:
+        context |= await _price_context(_db(request), request, int(media["id"]), str(media["price_basis"]))
+    return context
 
 
 @router.get("/media/{media_id}/cover/{variant}.webp")
@@ -643,11 +664,11 @@ async def cover(request: Request, media_id: int, variant: str) -> Response:
     Never a 404: a missing cover should look like a plain book, not a broken
     image, and a wall of placeholders should still read as a shelf.
     """
-    if variant not in VARIANTS:
+    if variant not in SERVED_VARIANTS:
         raise HTTPException(status_code=404, detail="Unknown variant")
 
     db = _db(request)
-    stored = await read_cover(db, media_id, variant)
+    stored = await resolve_cover(db, media_id, variant)
     if stored is None:
         row = await db.fetch_one("SELECT title, media_class FROM media WHERE id = ?", (media_id,))
         title = row["title"] if row else "?"

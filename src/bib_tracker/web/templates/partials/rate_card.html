@@ -13,15 +13,19 @@
       <span class="muted" style="margin-left: auto">{{ remaining }} offen</span>
     </div>
 
-    <div class="rate-card__body">
-      <img
-        class="cover"
-        src="/media/{{ media.id }}/cover/md.webp{% if media.cover_sha256 %}?v={{ media.cover_sha256[:8] }}{% endif %}"
-        width="140"
-        height="210"
-        alt="Cover von {{ media.title }}"
-        loading="lazy"
-      />
+    {# Same grid as the detail view. The cover column stretches to the height
+       of the text column instead of setting it: see .rate-card__detail. #}
+    <div class="media-detail rate-card__detail">
+      <div class="cover-wrap">
+        <img
+          class="cover cover--lg"
+          src="/media/{{ media.id }}/cover/orig.webp{% if media.cover_sha256 %}?v={{ media.cover_sha256[:8] }}{% endif %}"
+          width="200"
+          height="300"
+          alt="Cover von {{ media.title }}"
+          loading="lazy"
+        />
+      </div>
       <div class="stack">
         <h2><a href="/media/{{ media.id }}">{{ media.title }}</a></h2>
         {% if media.author %}<p class="muted" style="margin: 0">{{ media.author }}</p>{% endif %}
@@ -29,19 +33,20 @@
           {{ media.lend_date | de_date_short }} - {{ media.return_date | de_date_short }}
           · {{ media.duration_days | duration_de }}
         </p>
+
+        <div class="rating--lg">{% include "partials/rating.html" %}</div>
+
+        {% include "partials/price.html" %}
+        {% include "partials/notes.html" %}
+
+        <div class="row">
+          <button class="btn" @click="skip()">
+            Überspringen <span class="faint">(N)</span>
+          </button>
+          <button class="btn btn--ghost" @click="dismiss()">Nie fragen</button>
+          <span class="faint" style="margin-left: auto">Tasten 1-5</span>
+        </div>
       </div>
-    </div>
-
-    <div class="rating--lg">{% include "partials/rating.html" %}</div>
-
-    {% include "partials/notes.html" %}
-
-    <div class="row">
-      <button class="btn" @click="skip()">
-        Überspringen <span class="faint">(N)</span>
-      </button>
-      <button class="btn btn--ghost" @click="dismiss()">Nie fragen</button>
-      <span class="faint" style="margin-left: auto">Tasten 1-5</span>
     </div>
   </div>
 {% else %}

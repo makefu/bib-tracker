@@ -19,16 +19,24 @@
 - The rate page drives itself: rating a work loads the next card in a view
   transition, so answering the queue is one keystroke per title and never
   waits on a click. The card shows the cover beside the title, as the detail
-  view does — recognising a book by its spine is the whole point of being
-  asked about it. Skipping stays a pass-over, not an answer: a skipped work
-  keeps its place, comes back once the rest of the queue is rated, flagged
+  view does — at its width, and served as the uncompressed original bytes (a
+  new `orig` image variant; covers stored earlier fall back to the largest
+  WebP until *Cover neu laden* backfills) — capped at the height of the text
+  beside it so the queue stays one screenful, while small screens keep the
+  narrow fixed cover column — recognising a book by its spine is the whole
+  point of being asked about it. Skipping stays a pass-over, not an answer: a
+  skipped work keeps its place, comes back once the rest of the queue is
+  rated, flagged
   *erneut*, and — held in session storage now — stays skipped across a page
   reload instead of landing in front of you again. "Alle Medien bewertet"
   therefore means rated or dismissed, never "the last card was skipped". The
   counter moved into the card so it swaps with it. The card also carries the
   media page's own note box — one `ratings.review`, one endpoint, edited from
   either place — so a thought about a returned work is written down while the
-  queue has it on screen, without leaving the page.
+  queue has it on screen, without leaving the page. It carries the price box
+  too — the media page's own form, so a figure you remember while rating the
+  book goes in there and then; saving it swaps the box in place and does not
+  answer the queue.
 
 ## v0.3.0 — 2026-10-06
 

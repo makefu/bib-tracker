@@ -95,7 +95,11 @@
         },
 
         keys(event, el) {
+          // Typing into the note or the price box must not rate or skip: the
+          // keys belong to the form, not to the queue, while a form field has
+          // focus (Enter in the price form means "save", not "next").
           if (this.busy || ["INPUT", "TEXTAREA"].includes(event.target.tagName)) return;
+          if (event.target.closest("form")) return;
           const n = parseInt(event.key, 10);
           if (n >= 1 && n <= 5) {
             el.querySelector(".rating input[value='" + n + "']")?.click();

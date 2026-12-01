@@ -57,6 +57,7 @@ class CachedResponse:
     status: int
     body: bytes
     from_cache: bool = False
+    content_type: str | None = None
 
     def json(self) -> Any:
         return json.loads(self.body)
@@ -168,7 +169,11 @@ class CachedClient:
                 return CachedResponse(status=response.status_code, body=response.content)
 
             if attempt == self._max_attempts:
-                return CachedResponse(status=response.status_code, body=response.content)
+                return CachedResponse(
+                    status=response.status_code,
+                    body=response.content,
+                    content_type=response.headers.get("content-type"),
+                )
 
             wait = _retry_after(response) or _jittered(delay)
             _LOGGER.info("%s: POST %s %s, retrying in %.1fs", provider, response.status_code, url, wait)
@@ -199,10 +204,18 @@ class CachedClient:
                 continue
 
             if response.status_code not in RETRY_STATUSES and response.status_code != QUEUED_STATUS:
-                return CachedResponse(status=response.status_code, body=response.content)
+                return CachedResponse(
+                    status=response.status_code,
+                    body=response.content,
+                    content_type=response.headers.get("content-type"),
+                )
 
             if attempt == self._max_attempts:
-                return CachedResponse(status=response.status_code, body=response.content)
+                return CachedResponse(
+                    status=response.status_code,
+                    body=response.content,
+                    content_type=response.headers.get("content-type"),
+                )
 
             wait = _retry_after(response) or _jittered(delay)
             _LOGGER.info("%s: %s, retrying in %.1fs", provider, response.status_code, wait)
@@ -217,6 +230,8 @@ class CachedClient:
             return None
         if row["expires_at"] and datetime.fromisoformat(row["expires_at"]) < datetime.now(UTC):
             return None
+        # No content-type column: a cached image's type is sniffed from its
+        # bytes instead (covers.py), which is authoritative for stored data.
         return CachedResponse(status=row["status"], body=row["body"] or b"", from_cache=True)
 
     async def _write_cache(

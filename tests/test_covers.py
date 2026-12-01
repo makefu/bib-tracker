@@ -9,7 +9,14 @@ import pytest
 import respx
 from PIL import Image
 
-from bib_tracker.metadata.covers import VARIANTS, placeholder_svg, read_cover, render_variants, store_cover
+from bib_tracker.metadata.covers import (
+    VARIANTS,
+    placeholder_svg,
+    read_cover,
+    render_variants,
+    resolve_cover,
+    store_cover,
+)
 from bib_tracker.metadata.http import CachedClient
 
 
@@ -37,12 +44,18 @@ async def media_id(db):
 
 
 def test_variants_preserve_the_aspect_ratio() -> None:
-    rendered = render_variants(png(800, 1200))
+    image = png(800, 1200)
+    rendered = render_variants(image)
 
-    assert set(rendered) == set(VARIANTS)
-    for _variant, (data, size) in rendered.items():
-        assert data.startswith(b"RIFF")  # WebP
+    assert set(rendered) == set(VARIANTS) | {"orig"}
+    for variant, (data, size, mime) in rendered.items():
         assert abs(size[0] / size[1] - 800 / 1200) < 0.02
+        if variant == "orig":
+            assert data == image
+            assert mime == "image/png"
+        else:
+            assert data.startswith(b"RIFF")  # WebP
+            assert mime == "image/webp"
 
 
 def test_a_tiny_image_is_rejected() -> None:
@@ -57,17 +70,44 @@ async def test_storing_a_cover_makes_every_variant_available(db, http, media_id)
 
     assert await store_cover(db, http, media_id, "http://covers.test/x.jpg") is True
 
-    for variant in VARIANTS:
+    for variant in (*VARIANTS, "orig"):
         stored = await read_cover(db, media_id, variant)
         assert stored is not None
         data, mime, etag = stored
-        assert mime == "image/webp"
         assert len(data) > 0
         assert len(etag) == 64
+        if variant == "orig":
+            # The raw bytes, with the source's real type, not a re-encode.
+            assert data == png(600, 900)
+            assert mime == "image/png"
+        else:
+            assert mime == "image/webp"
 
     row = await db.fetch_one("SELECT cover_sha256, cover_aspect FROM media WHERE id = ?", (media_id,))
     assert row["cover_sha256"]
     assert "/" in row["cover_aspect"]
+
+
+@respx.mock
+async def test_resolve_cover_falls_back_to_lg_when_orig_is_missing(db, http, media_id) -> None:
+    """Covers stored before the raw-bytes variant existed have no `orig` row;
+    asking for the original must still serve real art, not a placeholder."""
+    respx.get("http://covers.test/x.jpg").mock(return_value=httpx.Response(200, content=png(600, 900)))
+    assert await store_cover(db, http, media_id, "http://covers.test/x.jpg") is True
+
+    async with db.write() as w:
+        await w.execute(
+            "DELETE FROM images WHERE sha256 = (SELECT cover_sha256 FROM media WHERE id = ?) AND variant = 'orig'",
+            (media_id,),
+        )
+
+    assert await resolve_cover(db, media_id, "orig") == await read_cover(db, media_id, "lg")
+
+
+async def test_resolve_cover_returns_none_when_nothing_is_stored(db, media_id) -> None:
+    """The route serves a stand-in exactly when the chain is empty."""
+    assert await resolve_cover(db, media_id, "orig") is None
+    assert await resolve_cover(db, media_id, "md") is None
 
 
 @respx.mock

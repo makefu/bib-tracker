@@ -16,6 +16,8 @@ no ratings, no prices: once an item goes back it vanishes without a trace. So
 bib-tracker polls each account on a schedule and derives the history from those
 snapshots — an item appearing means borrowed, an item disappearing means
 returned — then enriches each work from external sources and lets you rate it.
+The rate queue shows each returned work with its cover beside the title, and
+carries the price box, so a figure you remember goes in while you answer.
 
 ## What it is careful about
 

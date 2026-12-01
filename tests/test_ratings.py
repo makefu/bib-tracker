@@ -254,7 +254,8 @@ async def test_a_note_saved_from_the_rate_card_is_shown_again(api: httpx.AsyncCl
 @respx.mock
 async def test_the_rate_card_shows_the_cover(api: httpx.AsyncClient) -> None:
     """Identifying a work at a glance is the cover's job; asking the operator
-    to read the title of every returned book is not."""
+    to read the title of every returned book is not. The card asks for the
+    uncompressed original, like the detail view's big cover."""
     _mock(library_fixture("remseck_checkouts.html"))
     await api.post("/api/accounts/remseck/poll")
     _mock(library_fixture("remseck_checkouts_returned.html"))
@@ -262,7 +263,44 @@ async def test_the_rate_card_shows_the_cover(api: httpx.AsyncClient) -> None:
 
     returned = await _returned_media(api)
     body = (await api.get("/rate/next")).text
-    assert f'src="/media/{returned[0]["media_id"]}/cover/md.webp' in body
+    assert f'src="/media/{returned[0]["media_id"]}/cover/orig.webp' in body
+
+
+@respx.mock
+async def test_the_rate_card_offers_the_price_box(api: httpx.AsyncClient) -> None:
+    """Price is the other thing you remember at the moment you rate: the card
+    must offer the media page's own price form, not send you away."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    body = (await api.get("/rate/next")).text
+    assert f'hx-post="/api/media/{returned[0]["media_id"]}/price"' in body
+    assert 'name="price"' in body
+
+
+@respx.mock
+async def test_saving_a_price_from_the_card_does_not_answer_the_queue(api: httpx.AsyncClient) -> None:
+    """The price form swaps itself in place: it must persist the figure,
+    return the price fragment, and leave the card in front of you unrated."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    _mock(library_fixture("remseck_checkouts_returned.html"))
+    await api.post("/api/accounts/remseck/poll")
+
+    returned = await _returned_media(api)
+    media_id = returned[0]["media_id"]
+    saved = await api.post(
+        f"/api/media/{media_id}/price",
+        data={"price": "12,50", "fragment": "partials/price.html"},
+    )
+    assert saved.status_code == 200
+    assert "12,50" in saved.text
+
+    body = (await api.get("/rate/next")).text
+    assert f'data-media-id="{media_id}"' in body
 
 
 @respx.mock
@@ -277,4 +315,4 @@ async def test_a_coverless_work_still_gets_an_img(api: httpx.AsyncClient) -> Non
     returned = await _returned_media(api)
     body = (await api.get("/rate/next")).text
     assert 'alt="Cover von' in body
-    assert f"/media/{returned[0]['media_id']}/cover/md.webp" in body
+    assert f"/media/{returned[0]['media_id']}/cover/orig.webp" in body

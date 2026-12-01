@@ -235,7 +235,7 @@ def test_the_card_shows_the_cover(rate_server: str, page: Page) -> None:
 
     cover = card(page).locator("img.cover")
     cover.wait_for()
-    assert cover.get_attribute("src").startswith(f"/media/{media_id}/cover/md.webp")
+    assert cover.get_attribute("src").startswith(f"/media/{media_id}/cover/orig.webp")
     assert first in cover.get_attribute("alt")
     # A stand-in is served for a work with nothing stored, so the image must
     # actually load rather than sit broken.
@@ -245,6 +245,79 @@ def test_the_card_shows_the_cover(rate_server: str, page: Page) -> None:
             return img.complete && img.naturalWidth > 0;
         }"""
     )
+
+
+def test_the_cover_is_capped_at_the_height_of_the_text(rate_server: str, page: Page) -> None:
+    """Big screens get the detail-view grid, but the cover must never make the
+    card taller than the words beside it — the queue is one screenful."""
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(f"{rate_server}/rate")
+
+    geometry = page.evaluate(
+        """() => {
+            const card = document.querySelector('#rate-card .card');
+            const img = card.querySelector('img.cover');
+            const text = card.querySelector('.rate-card__detail > :last-child');
+            const title = card.querySelector('h2');
+            const grid = getComputedStyle(card.querySelector('.rate-card__detail'));
+            return {
+                img: img.getBoundingClientRect().toJSON(),
+                text: text.getBoundingClientRect().toJSON(),
+                title: title.getBoundingClientRect().toJSON(),
+                columns: grid.gridTemplateColumns,
+            };
+        }"""
+    )
+    img, text, title = geometry["img"], geometry["text"], geometry["title"]
+    assert img["x"] < title["x"], "cover and title are not side by side"
+    assert img["height"] <= text["height"] + 1, "the cover is taller than the text column"
+    assert img["width"] <= 200 + 1
+    assert geometry["columns"].split()[0] == "200px"
+
+
+def test_the_cover_stacks_on_a_phone(rate_server: str, page: Page) -> None:
+    """Small screens keep the shipped layout: a narrow left column, cover
+    sized by its own width rather than stretched to the text."""
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(f"{rate_server}/rate")
+
+    geometry = page.evaluate(
+        """() => {
+            const card = document.querySelector('#rate-card .card');
+            const img = card.querySelector('img.cover');
+            const title = card.querySelector('h2');
+            return {
+                img: img.getBoundingClientRect().toJSON(),
+                title: title.getBoundingClientRect().toJSON(),
+            };
+        }"""
+    )
+    img, title = geometry["img"], geometry["title"]
+    assert img["x"] < title["x"], "the cover no longer sits in the left column"
+    assert img["width"] <= 100 + 1
+
+
+def test_typing_a_price_does_not_rate_or_advance(rate_server: str, page: Page) -> None:
+    """The number keys rate the card; the price box is a text input you type
+    figures into. The two must not interfere, and saving a price is not an
+    answer to the queue."""
+    page.goto(f"{rate_server}/rate")
+    first = title_of(page)
+    media_id = 1 if first == FIRST else 2
+
+    price = card(page).locator(f"input#price-{media_id}")
+    price.click()
+    page.keyboard.type("15", delay=20)
+    assert title_of(page) == first, "typing in the price box advanced the queue"
+    assert card(page).locator(".rating input:checked").count() == 0, "typing rated the work"
+
+    with page.expect_response(lambda r: f"/api/media/{media_id}/price" in r.url and r.status == 200):
+        card(page).locator("#price button[type=submit]").click()
+
+    assert title_of(page) == first
+    assert card(page).locator(f"input#price-{media_id}").input_value() == "15,00"
+    page.reload()
+    assert title_of(page) == first, "a price must not answer the queue"
 
 
 def test_skipped_items_do_not_come_back_after_a_reload(rate_server: str, page: Page) -> None:

@@ -26,7 +26,6 @@ from ...maintenance import KIND_LABELS, MaintenanceBusy, MaintenanceRunner
 from ...metadata import PROVIDER_FACTORIES, identify
 from ...metadata.base import ProviderConfig
 from ...metadata.http import CachedClient
-from ...metadata.pricing import all_found_prices, price_search_exhausted
 from ...metadata.shops import ShopBlocked
 from ...notifications import Notifier
 from ...services import PollInProgressError, PollService, RenewalService
@@ -283,14 +282,15 @@ async def dismiss_media(request: Request, media_id: int, skip: str | None = None
             (media_id,),
         )
 
-    from .pages import _skip_set, _unrated
+    from .pages import _rate_card_context, _skip_set, _unrated
 
     media, remaining, repeated = await _unrated(db, _skip_set(skip))
+    context = await _rate_card_context(request, media, remaining, repeated)
     return render(
         request,
         "partials/rate_card.html",
         "partials/rate_card.html",
-        {"media": media, "remaining": remaining, "repeated": repeated},
+        context,
     )
 
 
@@ -332,19 +332,9 @@ async def set_price(request: Request, media_id: int) -> HTMLResponse:
     fragment = str(form.get("fragment") or "partials/price.html")
     if fragment not in ("partials/price.html", "partials/price_cell.html"):
         fragment = "partials/price.html"
-    basis = str(updated["price_basis"])
-    context = {
-        "media": dict(updated),
-        "price_options": [
-            {"provider": name, "cents": price.cents}
-            for name, price in await all_found_prices(db, request.app.state.settings, media_id)
-        ],
-        "exhausted": (
-            await price_search_exhausted(db, request.app.state.settings, media_id)
-            if basis in ("unknown", "default_by_class")
-            else False
-        ),
-    }
+    from .pages import _price_context
+
+    context = {"media": dict(updated)} | await _price_context(db, request, media_id, str(updated["price_basis"]))
     return render(request, fragment, fragment, context)
 
 

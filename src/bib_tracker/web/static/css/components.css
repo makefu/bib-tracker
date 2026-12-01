@@ -872,22 +872,41 @@ dialog.identify::backdrop {
   border-color: color-mix(in oklab, var(--warn-500) 32%, transparent);
 }
 
-/* Cover beside the title, like the detail view. The card caps at 34rem, so
-   the column is fixed and the text takes what is left; under a phone width
-   the cover shrinks rather than stacking, keeping the card one screenful. */
-.rate-card__body {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: var(--sp-4);
-  align-items: start;
+/* The rate card reuses the detail view's grid (.media-detail: 200px 1fr).
+   Here the cover must not dictate the card's height — the queue is one
+   screenful — so the image is taken out of flow and stretched to whatever
+   the text column makes of itself; `contain` keeps it uncropped. */
+
+.rate-card__detail .cover-wrap {
+  position: relative;
+  min-height: 0;
+  /* .media-detail aligns items to start; without a stretch the wrapper has
+     no height of its own and the absolutely-filled image would collapse. */
+  align-self: stretch;
 }
 
+.rate-card__detail .cover-wrap .cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Small screens keep the shipped look: a narrow fixed column, the cover
+   sized by its own width rather than stretched to the text. */
 @media (max-width: 599px) {
-  .rate-card__body {
+  .rate-card__detail {
     grid-template-columns: 100px 1fr;
+    gap: var(--sp-4);
   }
 
-  .rate-card__body .cover {
+  .rate-card__detail .cover-wrap {
+    position: static;
+  }
+
+  .rate-card__detail .cover-wrap .cover {
+    position: static;
     width: 100px;
     height: auto;
   }
