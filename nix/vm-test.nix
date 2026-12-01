@@ -10,6 +10,14 @@ let
     inherit pkgs;
     fixtures = ../tests/fixtures/library;
   };
+  # Asserted below; reading it from the tree means a new migration cannot
+  # silently rot the gate the way a hard-coded number did.
+  migrationFiles = builtins.filter (n: pkgs.lib.strings.hasSuffix ".sql" n) (
+    builtins.attrNames (builtins.readDir ../src/bib_tracker/db/migrations)
+  );
+  schemaVersion = pkgs.lib.foldl' (
+    acc: n: pkgs.lib.max acc (pkgs.lib.toInt (builtins.head (builtins.match "0*([0-9]+)_.*" n)))
+  ) 0 migrationFiles;
 in
 pkgs.testers.nixosTest {
   name = "bib-tracker";
@@ -64,9 +72,9 @@ pkgs.testers.nixosTest {
 
     with subtest("the service is healthy and the schema was migrated"):
         machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"status\":\"ok\"'")
-        # 5: the poll back-off columns and the detail ledger (0003), the
-        # widened poll-run status CHECK (0004) and the auto-renew tables (0005).
-        machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"schema_version\":5'")
+        # The highest numbered migration in the tree; 0006 added the
+        # work-level borrowing totals view.
+        machine.succeed("curl -fsS localhost:8099/healthz | grep -q '\"schema_version\":${toString schemaVersion}'")
         machine.succeed("curl -fsS localhost:8099/readyz")
 
     with subtest("vendored assets ship in the closure, so no CDN is needed"):
