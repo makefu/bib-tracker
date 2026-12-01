@@ -91,6 +91,14 @@
       <h2 class="card__title">Ausgeliehen</h2>
       <span class="card__note">{{ loans | length }}×</span>
     </div>
+    {# Row durations are per loan; how long the work has been in hand is the
+       union of its intervals — the reconciler splits one possession into
+       several rows when a poll misses the item. #}
+    {% if borrow_totals %}
+      <p class="muted" style="margin: var(--sp-2) var(--sp-4) 0">
+        Insgesamt {{ borrow_totals.episodes }} {{ 'Ausleihe' if borrow_totals.episodes == 1 else 'Ausleihen' }}, {{ borrow_totals.total_days | duration_de }}
+      </p>
+    {% endif %}
     {# Renewal lives here, not in the history table: this is the view where
        you look one work up before deciding. #}
     <div id="renew-outcome"></div>
@@ -120,7 +128,9 @@
                               loan.return_date_latest, none) }}
               </td>
               <td class="nums">
-                {{ loan.duration_days | duration_de }}
+                {# An open row's generated duration_days is NULL; days_held
+                   counts to today. #}
+                {{ (loan.days_held if loan.state == 'open' else loan.duration_days) | duration_de }}
                 {%- if loan.duration_uncertainty_days %}
                   <span class="faint" title="Unsicherheit aus geschätzten Daten">
                     ±{{ loan.duration_uncertainty_days }}

@@ -6,7 +6,7 @@ import httpx
 import pytest
 import respx
 
-from tests.conftest import library_fixture
+from tests.conftest import library_fixture, seed_chain
 
 BASE_URL = "http://opac.test"
 
@@ -186,3 +186,48 @@ async def test_the_media_page_lists_every_borrow_of_a_work(api: httpx.AsyncClien
 
 async def test_an_unknown_work_is_a_404(client: httpx.AsyncClient) -> None:
     assert (await client.get("/media/9999")).status_code == 404
+
+
+@respx.mock
+async def test_the_media_page_answers_how_long_the_work_is_borrowed(api: httpx.AsyncClient, settings) -> None:
+    """The loans table is per row; the page must also state the union of the
+    work's intervals, because the reconciler splits one continuous possession
+    into several rows whenever a poll misses the item."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    seed_chain(settings.db_path, 60, "tiptoi Puzzle", [(57, 45), (45, 30), (30, 10), (10, 1), (1, None)])
+
+    body = (await api.get("/media/60")).text
+    assert "Insgesamt 1 Ausleihe, 57 Tage" in body
+
+
+@respx.mock
+async def test_the_media_page_counts_separate_episodes(api: httpx.AsyncClient, settings) -> None:
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    seed_chain(settings.db_path, 61, "Krabat", [(20, 15), (5, 1)])
+
+    body = (await api.get("/media/61")).text
+    assert "Insgesamt 2 Ausleihen, 9 Tage" in body
+
+
+@respx.mock
+async def test_an_open_loan_row_renders_its_duration(api: httpx.AsyncClient, settings) -> None:
+    """The generated duration_days is NULL while a loan runs; the row must
+    still say how long it has been held instead of rendering an em dash."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    seed_chain(settings.db_path, 62, "Momo", [(7, None)])
+
+    body = (await api.get("/media/62")).text
+    assert "Verl\u00e4ngern" in body  # the row is open
+    assert "7 Tage" in body
+
+
+async def test_a_work_without_loans_hides_the_borrow_summary(client: httpx.AsyncClient, settings) -> None:
+    """No loans means no totals row; the page must not render a bare label."""
+    seed_chain(settings.db_path, 63, "Ohne Ausleihe", [])
+
+    body = (await client.get("/media/63")).text
+    assert "Ohne Ausleihe" in body
+    assert "Insgesamt" not in body

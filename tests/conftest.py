@@ -110,6 +110,62 @@ def recorded_fixture(name: str) -> str:
     return (FIXTURES / "library" / "recorded" / name).read_text(encoding="utf-8")
 
 
+def seed_chain(db_file: Path, media_id: int, title: str, spans: list[tuple[int, int | None]]) -> None:
+    """Derived loans rows for one work, as ``(days-ago-lent, days-ago-returned)``.
+
+    A ``None`` return leaves the loan open. Seeded straight into the derived
+    table — this is about what the pages render from the rows, not about how
+    the reconciler produced them (test_reconcile covers that). Contiguous
+    spans reproduce the row-splitting a missed poll causes in production.
+    """
+    import sqlite3
+    from datetime import date, timedelta
+
+    def iso(days_ago: int) -> str:
+        return (date.today() - timedelta(days=days_ago)).isoformat()
+
+    conn = sqlite3.connect(db_file)
+    conn.executescript(
+        f"""
+        INSERT OR IGNORE INTO media (id, media_key, media_class, title, first_seen_at, last_seen_at)
+            VALUES ({media_id}, 'chain{media_id}', 'book', '{title}', datetime('now'), datetime('now'));
+        INSERT OR IGNORE INTO accounts (id, name, library_type, username, base_url)
+            VALUES (9, 'chain', 'koha', '9', 'http://opac.invalid');
+        INSERT OR IGNORE INTO poll_runs (id, account_id, trigger, status, started_at, reconciled)
+            VALUES (90, 9, 'manual', 'success', datetime('now'), 1);
+        INSERT OR IGNORE INTO copies (id, account_id, copy_key, media_id, library_type,
+                                      first_seen_at, last_seen_at)
+            VALUES ({media_id}, 9, 'chain-copy-{media_id}', {media_id}, 'koha',
+                    datetime('now'), datetime('now'));
+        """
+    )
+    for n, (lent, ret) in enumerate(spans):
+        conn.execute(
+            """
+            INSERT INTO loans (loan_key, account_id, copy_id, media_id, state,
+                               lend_date, lend_date_source, return_date, return_date_source,
+                               first_seen_run_id, last_seen_run_id, closing_run_id,
+                               first_seen_at, last_seen_at, first_due_date, last_due_date, derived_at)
+            VALUES (?, 9, ?, ?, ?, ?, 'exact', ?, ?, 90, 90, ?,
+                    datetime('now'), datetime('now'), ?, ?, datetime('now'))
+            """,
+            (
+                f"chain{media_id}.{n}@90",
+                media_id,
+                media_id,
+                "open" if ret is None else "returned",
+                iso(lent),
+                None if ret is None else iso(ret),
+                None if ret is None else "exact",
+                None if ret is None else 90,
+                iso(ret if ret is not None else lent),
+                iso(ret if ret is not None else lent),
+            ),
+        )
+    conn.commit()
+    conn.close()
+
+
 @pytest.fixture
 async def api(settings, account_config, tmp_path):
     """An app with one account, pointed at a respx-mocked OPAC."""

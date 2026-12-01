@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import sqlite3
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
 from bib_tracker.db import migrator
-from bib_tracker.db.connection import connect
+from bib_tracker.db.connection import Database, connect
 from bib_tracker.db.migrator import SchemaTooNewError, current_version, latest_version, migrate
 
 
@@ -22,8 +23,8 @@ def test_migrate_creates_the_schema_and_records_the_version(db_path: Path) -> No
     try:
         assert current_version(conn) == 0
         version = migrate(conn)
-        assert version == latest_version() == 5
-        assert current_version(conn) == 5
+        assert version == latest_version() == 6
+        assert current_version(conn) == 6
         assert {
             "accounts",
             "poll_runs",
@@ -116,8 +117,8 @@ def test_rebuilding_a_parent_table_keeps_its_children(db_path: Path) -> None:
             " VALUES (1, 'f', 'late fee', 150, 1, 1)"
         )
 
-        assert migrate(conn) == 5
-        # 0005 rides along: the auto-renew bookkeeping exists on the rebuilt db.
+        assert migrate(conn) == 6
+        # 0005/0006 ride along: the auto-renew bookkeeping exists on the rebuilt db.
         assert conn.execute("SELECT COUNT(*) AS n FROM auto_renew_attempts").fetchone()["n"] == 0
 
         # The child kept its foreign key — and it is enforced afterwards.
@@ -158,3 +159,115 @@ def test_duplicate_versions_are_rejected() -> None:
     dupes = [(1, "0001_a.sql", ""), (1, "0001_b.sql", "")]
     with pytest.raises(RuntimeError, match="Duplicate migration version 1"):
         migrator._reject_duplicates(dupes)
+
+
+# -- v_media_borrow_totals ---------------------------------------------------
+# The reconciler splits one continuous possession into several loans rows
+# whenever a poll misses the item, so "how long is this borrowed" must be the
+# union of the work's intervals, not any single row's duration. These seed
+# the real observation/derived tables and read the view back.
+
+
+def _ago(days: int) -> str:
+    return (date.today() - timedelta(days=days)).isoformat()
+
+
+async def _seed_loan(db: Database, media_id: int, loan_key: str, state: str, lend: str, ret: str | None) -> None:
+    """One derived loan row with its account, run, copy and (once) media."""
+    async with db.write() as w:
+        await w.execute(
+            "INSERT OR IGNORE INTO media (id, media_key, media_class, title, first_seen_at, last_seen_at)"
+            " VALUES (?, ?, 'book', ?, datetime('now'), datetime('now'))",
+            (media_id, f"m{media_id}", f"Werk {media_id}"),
+        )
+        account_id = await w.execute(
+            "INSERT INTO accounts (name, library_type, username) VALUES (?, 'koha', ?)",
+            (loan_key, loan_key),
+        )
+        run_id = await w.execute(
+            "INSERT INTO poll_runs (account_id, trigger, status, started_at)"
+            " VALUES (?, 'manual', 'success', datetime('now'))",
+            (account_id,),
+        )
+        copy_id = await w.execute(
+            "INSERT INTO copies (account_id, copy_key, media_id, library_type, first_seen_at, last_seen_at)"
+            " VALUES (?, ?, ?, 'koha', datetime('now'), datetime('now'))",
+            (account_id, f"copy-{loan_key}", media_id),
+        )
+        await w.execute(
+            """
+            INSERT INTO loans (loan_key, account_id, copy_id, media_id, state,
+                               lend_date, lend_date_source, return_date, return_date_source,
+                               first_seen_run_id, last_seen_run_id, closing_run_id,
+                               first_seen_at, last_seen_at, first_due_date, last_due_date, derived_at)
+            VALUES (?, ?, ?, ?, ?, ?, 'exact', ?, ?, ?, ?, ?, datetime('now'), datetime('now'), ?, ?, datetime('now'))
+            """,
+            (
+                loan_key,
+                account_id,
+                copy_id,
+                media_id,
+                state,
+                lend,
+                ret,
+                "exact" if ret else None,
+                run_id,
+                run_id,
+                run_id if ret else None,
+                ret or lend,
+                ret or lend,
+            ),
+        )
+
+
+async def _totals(db: Database, media_id: int) -> sqlite3.Row:
+    row = db.fetch_one_sync("SELECT * FROM v_media_borrow_totals WHERE media_id = ?", (media_id,))
+    assert row is not None
+    return row
+
+
+async def test_a_split_contiguous_chain_merges_into_one_episode(db: Database) -> None:
+    """The live tiptoi story: five rows, contiguous dates, open tail."""
+    for n, (lend, ret) in enumerate(
+        [(_ago(57), _ago(45)), (_ago(45), _ago(33)), (_ago(33), _ago(20)), (_ago(20), _ago(10))]
+    ):
+        await _seed_loan(db, 1, f"l1.{n}", "returned", lend, ret)
+    await _seed_loan(db, 1, "l1.open", "open", _ago(10), None)
+
+    row = await _totals(db, 1)
+    assert row["episodes"] == 1
+    assert row["total_days"] == 57
+    assert row["first_lend_date"] == _ago(57)
+    assert row["has_open"] == 1
+
+
+async def test_two_periods_with_a_gap_are_summed(db: Database) -> None:
+    await _seed_loan(db, 2, "l2.a", "returned", _ago(30), _ago(25))
+    await _seed_loan(db, 2, "l2.b", "returned", _ago(10), _ago(4))
+
+    row = await _totals(db, 2)
+    assert row["episodes"] == 2
+    assert row["total_days"] == 5 + 6
+    assert row["first_lend_date"] == _ago(30)
+    assert row["last_end_date"] == _ago(4)
+    assert row["has_open"] == 0
+
+
+async def test_an_overlapping_open_and_returned_loan_merge(db: Database) -> None:
+    await _seed_loan(db, 3, "l3.r", "returned", _ago(20), _ago(15))
+    await _seed_loan(db, 3, "l3.o", "open", _ago(17), None)
+
+    row = await _totals(db, 3)
+    assert row["episodes"] == 1
+    assert row["total_days"] == 20
+    assert row["has_open"] == 1
+
+
+async def test_a_plain_open_loan_counts_to_today(db: Database) -> None:
+    await _seed_loan(db, 4, "l4.o", "open", _ago(7), None)
+
+    row = await _totals(db, 4)
+    assert row["episodes"] == 1
+    assert row["total_days"] == 7
+    assert row["first_lend_date"] == _ago(7)
+    assert row["has_open"] == 1

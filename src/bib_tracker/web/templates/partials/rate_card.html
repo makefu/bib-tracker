@@ -29,9 +29,19 @@
       <div class="stack">
         <h2><a href="/media/{{ media.id }}">{{ media.title }}</a></h2>
         {% if media.author %}<p class="muted" style="margin: 0">{{ media.author }}</p>{% endif %}
+        {# The work-level truth, not the selected row's span: the reconciler
+           splits one continuous possession into several loans rows whenever a
+           poll misses the item, so only the union of its intervals answers
+           "how long was this borrowed". #}
         <p class="muted" style="margin: 0">
-          {{ media.lend_date | de_date_short }} - {{ media.return_date | de_date_short }}
-          · {{ media.duration_days | duration_de }}
+          {%- if media.has_open %}
+            Seit {{ media.first_lend_date | de_date_short }} · {{ media.total_days | duration_de }} ausgeliehen
+          {%- else %}
+            {{ media.first_lend_date | de_date_short }} – {{ media.last_end_date | de_date_short }} · {{ media.total_days | duration_de }} gesamt
+          {%- endif %}
+          {%- if media.episodes and media.episodes > 1 %}
+            <span class="faint">({{ media.episodes }} Episoden)</span>
+          {%- endif %}
         </p>
 
         <div class="rating--lg">{% include "partials/rating.html" %}</div>

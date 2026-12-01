@@ -512,12 +512,14 @@ async def media_detail(request: Request, media_id: int) -> HTMLResponse:
 
     rows = await db.fetch_all(
         """
-        SELECT l.*, a.name AS account FROM loans l
+        SELECT l.*, a.name AS account, d.days_held FROM loans l
         JOIN accounts a ON a.id = l.account_id
+        JOIN v_loan_durations d ON d.id = l.id
         WHERE l.media_id = ? ORDER BY l.lend_date DESC
         """,
         (media_id,),
     )
+    borrow_totals = await db.fetch_one("SELECT * FROM v_media_borrow_totals WHERE media_id = ?", (media_id,))
 
     provider_rows = await db.fetch_all(
         "SELECT provider, rating_value, rating_scale, rating_count FROM metadata_records"
@@ -535,6 +537,7 @@ async def media_detail(request: Request, media_id: int) -> HTMLResponse:
     context |= {
         "media": dict(media),
         "loans": [dict(row) for row in rows],
+        "borrow_totals": dict(borrow_totals) if borrow_totals else None,
         "external_ratings": [
             {
                 "provider": row["provider"],
@@ -598,12 +601,14 @@ async def _unrated(db: Database, skip: set[int] | None = None) -> tuple[dict[str
                m.effective_price_cents, m.price_basis, m.price_provider,
                a.name AS account, d.eff_lend_date AS lend_date,
                d.eff_return_date AS return_date, d.days_held AS duration_days,
+               t.total_days, t.first_lend_date, t.last_end_date, t.episodes, t.has_open,
                r.review
         FROM v_loan_durations d
         JOIN media m ON m.id = d.media_id
         JOIN loans l ON l.id = d.id
         JOIN accounts a ON a.id = l.account_id
         LEFT JOIN ratings r ON r.media_id = m.id
+        LEFT JOIN v_media_borrow_totals t ON t.media_id = m.id
         WHERE d.state = 'returned'
           AND r.rating IS NULL
           AND (r.dismissed_at IS NULL)

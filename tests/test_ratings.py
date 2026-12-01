@@ -5,7 +5,7 @@ from __future__ import annotations
 import httpx
 import respx
 
-from tests.conftest import library_fixture
+from tests.conftest import library_fixture, seed_chain
 
 BASE_URL = "http://opac.test"
 
@@ -316,3 +316,33 @@ async def test_a_coverless_work_still_gets_an_img(api: httpx.AsyncClient) -> Non
     body = (await api.get("/rate/next")).text
     assert 'alt="Cover von' in body
     assert f"/media/{returned[0]['media_id']}/cover/orig.webp" in body
+
+
+def _de(days_ago: int) -> str:
+    """Mirror filters.de_date_short: no year inside the current year."""
+    from datetime import date, timedelta
+
+    d = date.today() - timedelta(days=days_ago)
+    return d.strftime("%d.%m." if d.year == date.today().year else "%d.%m.%y")
+
+
+@respx.mock
+async def test_the_card_reports_the_union_of_a_split_chain(api: httpx.AsyncClient, settings) -> None:
+    """The reconciler splits one possession into several rows when a poll misses
+    the item; the card must answer "how long is this borrowed" across all of
+    them, not off the row it was selected by."""
+    _mock(library_fixture("remseck_checkouts.html"))
+    seed_chain(settings.db_path, 50, "tiptoi Puzzle", [(57, 45), (45, 30), (30, 10), (10, 1), (1, None)])
+
+    body = (await api.get("/rate/next")).text
+    assert f"Seit {_de(57)} · 57 Tage ausgeliehen" in body
+
+
+@respx.mock
+async def test_the_card_sums_separate_episodes(api: httpx.AsyncClient, settings) -> None:
+    _mock(library_fixture("remseck_checkouts.html"))
+    await api.post("/api/accounts/remseck/poll")
+    seed_chain(settings.db_path, 51, "Krabat", [(20, 15), (5, 1)])
+    body = (await api.get("/rate/next")).text
+    assert f"{_de(20)} \u2013 {_de(1)} · 9 Tage gesamt" in body
+    assert "(2 Episoden)" in body
