@@ -37,6 +37,15 @@
   too — the media page's own form, so a figure you remember while rating the
   book goes in there and then; saving it swaps the box in place and does not
   answer the queue.
+- "How long is this borrowed" is now the whole story, not the last row of
+  it. A missed poll splits one continuous possession into several loans rows,
+  and every duration on screen was computed per row — a copy kept since
+  October reported eleven days. The rate card and the media page answer from
+  `v_media_borrow_totals`, the union of a work's intervals: touching or
+  overlapping periods merge into one episode, real gaps are summed separately
+  and counted as *(n Episoden)*. Open loans count to today, per-loan tables
+  keep their row-local figures — there a row is one loan, and the dashboard
+  return feed reports single return events.
 
 ## v0.3.0 — 2026-10-06
 
