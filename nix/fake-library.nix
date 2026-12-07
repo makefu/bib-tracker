@@ -96,8 +96,10 @@ pkgs.writers.writePython3Bin "fake-library" {
 
           if path == "/cgi-bin/koha/opac-user.pl":
               fields = parse_qs(body)
-              user = (fields.get("userid") or [""])[0]
-              password = (fields.get("password") or [""])[0]
+              # Koha 25.11 renamed the credential fields; the backend replays
+              # whatever field names the login page's form carries.
+              user = (fields.get("login_userid") or fields.get("userid") or [""])[0]
+              password = (fields.get("login_password") or fields.get("password") or [""])[0]
               if state["scenario"] == 3 or not user or not password:
                   self._send(fixture("remseck_login.html"))
                   return
@@ -106,7 +108,20 @@ pkgs.writers.writePython3Bin "fake-library" {
               return
 
           if path == "/cgi-bin/koha/opac-renew.pl":
-              self._send(b"<html><body>renewed</body></html>")
+              # Koha answers a renewal with a redirect carrying renewed=<ids>.
+              # 25.11 posts issue=<issue_id> + op=cud-renew, older installs
+              # post item=<itemnumber>; the backend treats a non-empty
+              # renewed= as success, so echo whichever id was posted.
+              fields = parse_qs(body)
+              posted = (fields.get("issue") or fields.get("item") or [""])[0]
+              op = (fields.get("op") or [""])[0]
+              agreed = op in ("", "cud-renew")
+              location = "/cgi-bin/koha/opac-user.pl"
+              if agreed and posted:
+                  location += f"?renewed={posted}&renew_error="
+              else:
+                  location += "?renewed=&renew_error=NotRenewable"
+              self._send(b"", status=302, headers=[("Location", location)])
               return
 
           self._send(b"not found", status=404)
