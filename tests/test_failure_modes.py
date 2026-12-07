@@ -113,6 +113,7 @@ async def test_an_expired_session_records_no_snapshot(poll_service: PollService,
 
 @respx.mock
 async def test_a_network_failure_records_no_snapshot(poll_service: PollService, db: Database) -> None:
+    respx.get(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(side_effect=httpx.ConnectError("no route"))
     respx.post(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(side_effect=httpx.ConnectError("no route"))
 
     run_id = await poll_service.poll("remseck")

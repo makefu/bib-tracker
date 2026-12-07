@@ -29,7 +29,8 @@ def _mock(*, renew_ok: bool = True, fixture: str = "remseck_checkouts.html") -> 
     def renew(request: httpx.Request) -> httpx.Response:
         if not renew_ok:
             return httpx.Response(302, headers={"Location": f"{OPAC}/cgi-bin/koha/opac-user.pl"})
-        item = parse_qs(request.content.decode()).get("item", [""])[0]
+        posted = parse_qs(request.content.decode())
+        item = (posted.get("issue") or posted.get("item", [""]))[0]
         return httpx.Response(302, headers={"Location": f"{OPAC}/cgi-bin/koha/opac-user.pl?renewed={item}"})
 
     respx.post(f"{OPAC}/cgi-bin/koha/opac-renew.pl").mock(side_effect=renew)

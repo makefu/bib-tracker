@@ -74,9 +74,9 @@ async def test_successful_poll_serialises_loans_for_storage(account: AccountConf
 async def test_bad_credentials_are_reported_as_an_auth_error(account: AccountConfig) -> None:
     """The single most important distinction in the whole application: this
     must never be recorded as "the account is empty"."""
-    respx.post(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(
-        return_value=httpx.Response(200, html=_fixture("remseck_login.html"))
-    )
+    page = _fixture("remseck_login.html")
+    respx.get(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(return_value=httpx.Response(200, html=page))
+    respx.post(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(return_value=httpx.Response(200, html=page))
 
     result = await poll_account(account, "wrong")
 
@@ -108,6 +108,7 @@ async def test_an_empty_account_is_a_success_with_no_loans(account: AccountConfi
 
 @respx.mock
 async def test_a_connection_failure_is_a_network_error(account: AccountConfig) -> None:
+    respx.get(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(side_effect=httpx.ConnectError("no route"))
     respx.post(f"{BASE_URL}/cgi-bin/koha/opac-user.pl").mock(side_effect=httpx.ConnectError("no route"))
 
     result = await poll_account(account, "hunter2")

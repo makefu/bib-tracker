@@ -68,12 +68,14 @@ def _mock(
         respx.get(f"{OPAC}/cgi-bin/koha/opac-user.pl").mock(return_value=httpx.Response(200, html=html))
     else:
         # First read: the original page. Every re-poll after that sees the
-        # moved due date, as a real extension would produce.
+        # moved due date, as a real extension would produce. Koha 25.11 logins
+        # begin with a GET of the same page, so the original has to survive
+        # the login fetch as well as the poll's own.
         reads = {"n": 0}
 
         def serve(_request: httpx.Request) -> httpx.Response:
             reads["n"] += 1
-            body = html if reads["n"] == 1 else later_checkouts
+            body = html if reads["n"] <= 2 else later_checkouts
             return httpx.Response(200, html=body)
 
         respx.get(f"{OPAC}/cgi-bin/koha/opac-user.pl").mock(side_effect=serve)
@@ -81,7 +83,8 @@ def _mock(
     def renew(request: httpx.Request) -> httpx.Response:
         if not renew_ok:
             return httpx.Response(302, headers={"Location": f"{OPAC}/cgi-bin/koha/opac-user.pl"})
-        item = parse_qs(request.content.decode()).get("item", [""])[0]
+        posted = parse_qs(request.content.decode())
+        item = (posted.get("issue") or posted.get("item", [""]))[0]
         return httpx.Response(302, headers={"Location": f"{OPAC}/cgi-bin/koha/opac-user.pl?renewed={item}"})
 
     respx.post(f"{OPAC}/cgi-bin/koha/opac-renew.pl").mock(side_effect=renew)
