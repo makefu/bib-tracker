@@ -12,7 +12,10 @@
 
 
 
- <!-- 1 => OPAC -->
+
+<!-- 1 => OPAC -->
+
+
 
 <!DOCTYPE html>
 <!-- TEMPLATE FILE: opac-user.tt -->
@@ -28,18 +31,21 @@
 <html lang="de-DE" class="no-js">
 <head>
 
-<title>Benutzerkonto &rsaquo; Mediathek Remseck - Katalog</title>
+<title>Ihre Zusammenfassung &rsaquo; Mediathek Remseck-Katalog</title>
+
 
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="Koha" /> <!-- leave this for stats -->
+<meta name="generator" content="Koha" />
+<!-- leave this for stats -->
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="/opac-tmpl/bootstrap/lib/jquery/responsive.dataTables.min_22.1132006.css" rel="stylesheet" type="text/css">
+<meta name="csrf-token" content="0000000000000000" />
+
 
 <link rel="shortcut icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 <link rel="apple-touch-icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 
- <link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.css">
+ <link href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.css" rel="stylesheet" type="text/css">
 
 
  
@@ -47,14 +53,15 @@
  
 
 
- <link href="/opac-tmpl/bootstrap/css/opac_22.1132006.css" rel="stylesheet" type="text/css">
+ <link rel="stylesheet" href="/opac-tmpl/bootstrap/css/opac_25.1111000.css" type="text/css">
 
 
 
 
- <link href="/opac-tmpl/bootstrap/css/print_22.1132006.css" media="print" rel="stylesheet" type="text/css">
+ <link href="/opac-tmpl/bootstrap/css/print_25.1111000.css" rel="stylesheet" type="text/css" media="print">
 
 
+ <!-- prettier-ignore-start -->
  <style>#logo {
     background: transparent url(/webcustom/images/LMSCloud-Logo-white.svg) no-repeat scroll 0;
     padding-top: 15px;
@@ -220,10 +227,12 @@ body {
     margin-left: auto;
     margin-right: auto;
 }</style>
+ <!-- prettier-ignore-end -->
 
 
 
- <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml">
+
+ <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml" />
  <link rel="unapi-server" type="application/xml" title="unAPI" href="https://mt-remseck.lmscloud.net/cgi-bin/koha/unapi" />
 
 
@@ -233,15 +242,98 @@ body {
     const is_logged_in = true
 </script>
 
- <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_22.1132006.js"></script>
+ <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_25.1111000.js"></script>
 
-<script src="/opac-tmpl/bootstrap/js/Gettext_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/i18n_22.1132006.js"></script>
+<script src="/opac-tmpl/bootstrap/js/Gettext_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/i18n_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/stores_25.1111000.js"></script>
 
-<link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/lib/font-awesome/css/font-awesome.min_22.1132006.css">
+<link rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/fontawesome.min_25.1111000.css" type="text/css">
+<link type="text/css" href="/opac-tmpl/lib/fontawesome/css/brands.min_25.1111000.css" rel="stylesheet">
+<link href="/opac-tmpl/lib/fontawesome/css/solid.min_25.1111000.css" rel="stylesheet" type="text/css">
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -253,7 +345,7 @@ body {
 
 <script type="module" src="/api/v1/contrib/eventmanagement/static/dist/opac-widget.js"></script>
 
-<link href="/opac-tmpl/bootstrap/css/overdrive_22.1132006.css" rel="stylesheet" type="text/css">
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/overdrive_25.1111000.css">
 
 </head>
 
@@ -280,7 +372,112 @@ body {
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -297,105 +494,133 @@ body {
 
 
 <button id="scrolltocontent">Zum Hauptinhalt springen</button>
+<!-- prettier-ignore-start -->
+<!-- closed in opac-bottom.inc -->
 <div id="wrapper">
- <div id="header-region" class="noprint">
+<!-- prettier-ignore-end -->
+<header id="header-region" class="noprint">
  <nav class="navbar navbar-expand">
  <div id="logo">
  <a class="navbar-brand" href="/cgi-bin/koha/opac-main.pl">
   Mediathek Remseck  </a>
  </div>
  
+ 
  <ul id="cart-list-nav" class="navbar-nav">
  
- <li class="divider-vertical"></li>
+ <li role="presentation" class="divider-vertical"></li>
+ 
  
  <li class="nav-item dropdown">
- <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
+ <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-fw fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
  </a>
  <div aria-labelledby="listsmenu" role="menu" class="dropdown-menu">
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem"><strong>Öffentliche Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="0" role="menuitem"><strong>Öffentliche Listen</strong></a>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="-1" role="menuitem">Berufe</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="-1" role="menuitem">Aufklärungs-Titel</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="-1" role="menuitem">#FridayTip</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Berufe</a
+                                        >
  
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="-1" role="menuitem">Dino-Bilderbücher</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Aufklärungs-Titel</a
+                                        >
  
  
  
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="0" role="menuitem"
+                                            >#FridayTip</a
+                                        >
  
- <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem">Alle anzeigen</a>
+ 
+ 
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Dino-Bilderbücher</a
+                                        >
+ 
+ 
+ 
  
  
  
  <div class="dropdown-divider"></div>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="-1" role="menuitem"><strong>Ihre Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="0" role="menuitem"><strong>Ihre Listen</strong></a>
  
  
- <a class="dropdown-item disabled" href="#" tabindex="-1" role="menuitem">Keine privaten Listen.</a>
+ <a class="dropdown-item disabled" aria-disabled="true" href="#" tabindex="0" role="menuitem">Keine privaten Listen</a>
  
- <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="-1" role="menuitem">Neue Liste</a>
+ <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="0" role="menuitem">Neue Liste</a>
  
  
- </div> <!-- / .dropdown-menu -->
- </li> <!-- / .nav-item.dropdown -->
+ </div>
+ <!-- / .dropdown-menu -->
+ </li>
+ <!-- / .nav-item.dropdown -->
  
- </ul> <!-- / .navbar-nav -->
-
+ 
+ 
+ </ul>
+ <!-- / .navbar-nav -->
+ 
+ 
  
  
  <ul id="members" class="navbar-nav">
- <li class="nav-item dropdown">
+ <li class="nav-item dropdown dropdown-menu-end">
  
  
- <a href="/cgi-bin/koha/opac-user.pl" class="dropdown-toggle" id="user-menu" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+ <a href="/cgi-bin/koha/opac-user.pl" class="nav-link dropdown-toggle" id="user-menu" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
  <i class="fa fa-user fa-icon-black fa-fw" aria-hidden="true"></i>
- <span class="userlabel">Willkommen,  <span class="patron-title">Herr</span> Max  Mustermann</span>
+ <span class="userlabel">Willkommen, Max Mustermann  Mustermann</span>
  </a>
- <a tabindex="-1" role="menuitem" class="logout js-hide" href="/cgi-bin/koha/opac-main.pl?logout.x=1"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> Abmelden</a>
+ <a tabindex="0" role="menuitem" class="logout js-hide" href="/cgi-bin/koha/opac-main.pl?logout.x=1"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> Abmelden</a>
  
  
 
  
- <div aria-labelledby="user-menu" role="menu" class="dropdown-menu dropdown-menu-right">
+ <div aria-labelledby="user-menu" role="menu" class="dropdown-menu dropdown-menu-end">
  <div id="loggedinuser-menu">
  <p>
- <a class="login-link" href="/cgi-bin/koha/opac-user.pl"><span class="loggedinusername" data-borrowernumber="10000001" data-branchcode="HST" data-categorycode="2">Benutzerkonto</span></a>
+ <a class="login-link" href="/cgi-bin/koha/opac-user.pl"
+                                        ><span
+                                            class="loggedinusername"
+                                            data-borrowernumber="10000001"
+                                            data-branchcode="HST"
+                                            data-categorycode="2"
+                                            >Benutzerkonto</span
+                                        ></a
+                                    >
  </p>
  
  <p>
- <a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" role="menuitem" tabindex="-1" title="Suchhistorie anzeigen">Suchhistorie</a>
- <span class="divider-vertical"></span>
- <a class="clearsh" href="/cgi-bin/koha/opac-search-history.pl?action=delete" title="Suchhistorie löschen"><i class="fa fa-trash" aria-hidden="true"></i> Löschen</a>
+ <a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" role="menuitem" tabindex="0" title="Suchhistorie anzeigen">Suchhistorie</a>
+ <span role="presentation" class="divider-vertical"></span>
+ <a class="clearsh submit-form-link" data-action="/cgi-bin/koha/opac-search-history.pl" data-confirmation-msg="Sind Sie sicher, dass Sie Ihre Suchhistorie löschen möchten?" data-method="post" data-op="cud-delete" href="#" title="Suchhistorie löschen"><i class="fa fa-trash-can" aria-hidden="true"></i> Löschen</a
+                                        >
  </p>
  
- <a tabindex="-1" role="menuitem" class="logout" id="logout" href="/cgi-bin/koha/opac-main.pl?logout.x=1">Abmelden</a>
+ <a tabindex="0" role="menuitem" class="logout" id="logout" href="/cgi-bin/koha/opac-main.pl?logout.x=1">Abmelden</a>
  </div>
  </div>
  
  </li>
+ <!-- Cookie consent button for non logged-in users -->
+ 
  
  </ul>
  
- </nav> <!-- /navbar -->
+ </nav>
+ <!-- /navbar -->
 
  
  <div class="container-fluid">
  <div class="row">
- <div class="col">
- 
+ <div class="col"> 
  
  <div id="opacheader">
  
@@ -411,67 +636,72 @@ body {
  </div>
  
  </div>
-  
+ 
  </div>
  </div>
  </div>
  
+</header>
+<!-- / header-region -->
 
- </div> <!-- / header-region -->
 
- 
  <div class="container-fluid">
  
  <div class="row">
  <div class="col">
  <div id="opac-main-search" class="mastheadsearch">
  
- <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform">
- <div class="form-row align-items-center">
+ <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform" role="search">
+ <div class="row gx-2">
  <div class="col-sm-auto order-2 order-sm-2">
- <select name="idx" id="masthead_search" class="form-control">
+ <label for="masthead_search" class="visually-hidden">Suche im Katalog nach:</label>
+ <select name="idx" id="masthead_search" class="form-select">
  
- <option value="">Bibliothekskatalog</option>
- 
- 
- <option value="ti">Titel</option>
+ <option value="" data-placeholder="Suche im Katalog">Bibliothekskatalog</option>
  
  
- <option value="au">Verfasser</option>
+ <option value="ti" data-placeholder="Suche nach Titel im Katalog">Titel</option>
  
  
- <option value="su">Schlagwort</option>
+ <option value="au" data-placeholder="Suche nach Verfasser im Katalog">Verfasser</option>
  
  
- <option value="nb">ISBN</option>
+ <option value="su" data-placeholder="Suche nach Schlagworten im Katalog">Schlagwort</option>
  
  
- <option value="ns">ISSN</option>
+ <option value="nb" data-placeholder="Suche nach ISBN im Katalog">ISBN</option>
  
  
- <option value="se">Reihen</option>
+ <option value="ns" data-placeholder="Suche nach ISSN im Katalog">ISSN</option>
+ 
+ 
+ <option value="se" data-placeholder="Suche nach Reihe im Katalog">Reihen</option>
  
  
  
- <option value="callnum">Signatur</option>
+ <option value="callnum" data-placeholder="Suche nach Signatur im Katalog">Signatur</option>
  
  
  </select>
- </div> <!-- /.col-sm-auto -->
+ </div>
+ <!-- /.col-sm-auto -->
 
  <div class="col order-4 order-sm-3">
  
- <input type="text" class="transl1 form-control" id="translControl1" name="q" value="" /><span id="translControl"></span>
+ <label for="translControl1" class="visually-hidden">Suche im Katalog</label>
+ <input class="transl1 form-control" id="translControl1" name="q" placeholder="Suche im Katalog" type="text" value="" /><span id="translControl"></span>
  
- </div> <!-- /.col -->
+ </div>
+ <!-- /.col -->
 
  
  <div class="col-sm col-md-3 col-lg-2 order-3 order-sm-4">
- <select name="limit" id="select_library" class="form-control">
+ <label for="select_library" class="visually-hidden">Suche im Katalog von:</label>
+ <select name="limit" id="select_library" class="form-select">
  <option value="">Alle Bibliotheken</option>
 
+ 
  <optgroup label="Bibliotheken">
-
  
  
  
@@ -508,8 +738,6 @@ body {
  <option value="branch:ARC">Stadtarchiv Remseck</option>
  
  
-
- 
  </optgroup>
  <optgroup label="Gruppen">
  
@@ -519,8 +747,10 @@ body {
  
  </optgroup>
  
- </select> <!-- /#select_library -->
- </div> <!-- /.col-sm-auto -->
+ </select>
+ <!-- /#select_library -->
+ </div>
+ <!-- /.col-sm-auto -->
  
 
  <div class="order-5 col-sm-auto">
@@ -528,14 +758,16 @@ body {
  <i class="fa fa-search" aria-hidden="true"></i>
  </button>
  </div>
-
- </div> <!-- /.form-row -->
- <input type="hidden" name="weight_search" value="1">
+ </div>
+ <!-- /.form-row -->
+ <input type="hidden" name="weight_search" value="1" />
  </form>
- 
- </div><!-- /#opac-main-search -->
- </div> <!-- /.col -->
- </div> <!-- /.row -->
+  </div
+                    ><!-- /#opac-main-search -->
+ </div>
+ <!-- /.col -->
+ </div>
+ <!-- /.row -->
  
 
  <div class="row">
@@ -556,10 +788,10 @@ body {
  Erwachsenenbibliothek</a></li>
 <li class="nav-item"><a href="/cgi-bin/koha/opac-search.pl?q=(su.phrase:(*fridaytip*))"><img src="/webcustom/images/custom/thumbs-up_6072260.png" style="vertical-align: baseline; height: 1em;">#fridaytip</a></li>
 <li class="nav-item"><i class="fa fa-info" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-entrypages.pl?page=News&shownews=1"> Aktuelles</a></li>
-<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"> Veranstaltungen</a></li>
+<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?page_id=222"> Veranstaltungen</a></li>
 
 <!--
- <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
+ <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?page_id=222"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
 -->
 
  <li class="nav-item"><a href="/cgi-bin/koha/opac-browser-asb.pl"><i class="fa fa-folder-open-o" style="color:darkblue;"></i>
@@ -580,21 +812,24 @@ body {
  
  </ul>
  
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
- 
+ </div>
+ <!-- /.row -->
+ </div>
+ <!-- /.container-fluid -->
+
+
 
  <!-- Login form hidden by default, used for modal window -->
  <div id="loginModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="modalLoginLabel" aria-hidden="true">
  <div class="modal-dialog">
  <div class="modal-content">
  <div class="modal-header">
- <h2 class="modal-title" id="modalLoginLabel">Benutzerkonto</h2>
- <button aria-label="Schließen" class="closebtn" data-dismiss="modal" type="button">
- <span aria-hidden="true">&times;</span>
- </button>
+ <h1 class="modal-title" id="modalLoginLabel">Bei Ihrem Konto anmelden</h1>
+ <button aria-label="Schließen" class="btn-close" data-bs-dismiss="modal" type="button"></button>
  </div>
  <form action="/cgi-bin/koha/opac-user.pl" method="post" name="auth" id="modalAuth">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
  <input type="hidden" name="has-search-query" id="has-search-query" value="" />
  <div class="modal-body">
  
@@ -605,15 +840,17 @@ body {
  <input type="hidden" name="koha_login_context" value="opac" />
  <fieldset class="brief">
  <div class="local-login">
- <label for="muserid">Login:</label><input type="text" id="muserid" name="userid" autocomplete="off" />
- <label for="mpassword">Passwort:</label><input type="password" id="mpassword" name="password" autocomplete="off" />
+ 
+ <label for="muserid">Ausweisnummer oder Benutzername:</label>
+<input type="text" id="muserid" name="login_userid" autocomplete="off" /> <label for="mpassword">Passwort:</label
+                                    ><input type="password" id="mpassword" name="login_password" autocomplete="off" />
  <fieldset class="action">
+ <input type="hidden" name="login_op" value="cud-login" />
  <input class="btn btn-primary" type="submit" value="Anmelden" />
  </fieldset>
  </div>
  
- <div id="nologininstructions-modal" class="nologininstructions">
- 
+ <div id="nologininstructions-modal" class="nologininstructions"> 
  
  <div id="OpacLoginInstructions">
  
@@ -627,142 +864,432 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </div>
  
  </div>
-  
+ 
  </div>
  
  
  <div id="forgotpassword-modal" class="forgotpassword">
- <a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a>
+ <p><a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a></p>
  </div>
  
  
  </fieldset>
  
  </div>
- </form> <!-- /#auth -->
- </div> <!-- /.modal-content -->
- </div> <!-- /.modal-dialog -->
- </div> <!-- /#modalAuth -->
+ </form>
+ <!-- /#auth -->
+ </div>
+ <!-- /.modal-content -->
+ </div>
+ <!-- /.modal-dialog -->
+ </div>
+ <!-- /#modalAuth -->
+
+
+
 
 
 
  
 
 
-
-
-<div class="main">
+<main class="main">
+ 
  <nav aria-label="Krümelpfad" class="breadcrumbs" id="breadcrumbs">
  <ol class="breadcrumb">
- <li class="breadcrumb-item">
- <a href="/cgi-bin/koha/opac-main.pl">Start</a>
- </li>
- <li class="breadcrumb-item">
- <a href="/cgi-bin/koha/opac-user.pl"> <span class="patron-title">Herr</span> Max  Mustermann</a>
- </li>
+ 
+ 
+ 
+ 
+ <li class="breadcrumb-item"> 
+ <a href="/cgi-bin/koha/opac-main.pl" title="Start">Start</a>
+  </li>
+ 
+
+ <li class="breadcrumb-item"> 
+ <a href="/cgi-bin/koha/opac-user.pl"> <span class="patron_title">Max </span> <span class="preferred_name">Mustermann</span> <span class="middle_name"> </span> <span class="surname"> Mustermann</span></a>
+  </li>
+ 
+
+ 
+ 
  <li class="breadcrumb-item active">
- <a href="#" aria-current="page">Kontoübersicht</a>
+ <a aria-current="page" aria-disabled="true" tabindex="-1"> 
+ <span>Ihre Zusammenfassung</span>
+  </a>
  </li>
+ 
  </ol>
- </nav> <!-- /#breadcrumbs -->
+ </nav>
+
 
  <div class="container-fluid">
  <div class="row">
  <div class="col col-lg-2 order-2 order-lg-1">
- <div id="navigation">
+ <div id="navigation"> 
+
+
+
+
+
  
+ <canvas aria-label="Anzeige des Bibliotheksausweises" data-barcode-format="CODE39" data-cardnumber="103167" id="e-card" role="button" tabindex="0">
 
+<script src="/opac-tmpl/lib/JsBarcode.all.min_25.1111000.js"></script>
+<script defer>
+    (function () {
+        "use strict";
 
+        /* eslint-disable no-underscore-dangle */
+        /* eslint-disable no-undef */
+        class ECard {
+            constructor({ entryPoint, options = {} }) {
+                const { breakpoint = 992, format, cardnumber } = options;
+                this.options = options;
+                this.format = format;
+                this.initializationError = undefined;
 
+                const loggedInUsername = document.querySelector(".loggedinusername");
+                if (!loggedInUsername) {
+                    this.initializationError = {
+                        // eslint-disable-next-line quotes
+                        message: _("Das HTML-Element der Anzeige das Benutzernamens kann nicht gefunden werden."),
+                        ref: entryPoint,
+                    };
+                    return;
+                }
 
+                this.cardnumber = cardnumber;
+                if (!this.cardnumber) {
+                    this.initializationError = {
+                        // eslint-disable-next-line quotes
+                        message: _("Die Ausweisnummer des eingeloggten Benutzers konnte nicht ermittelt werden."),
+                        ref: entryPoint,
+                    };
+                    return;
+                }
 
+                this.entryPoint = {
+                    ref: entryPoint,
+                    styles: "border: 2px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 2em 1em; background-color: #fff; position: relative; width: 100%; z-index: 100;",
+                    mediaQuery: `@media only screen and (max-aspect-ratio: 1/1) { #${entryPoint.id} { transform: rotate(-90deg) translate(25%, -75%) !important; } }`,
+                };
+                this.eCardMobile = {
+                    entryPoint: options?.entryPointMobile,
+                    ref: undefined,
+                    styles: "",
+                    // eslint-disable-next-line quotes
+                    hint: _("Bibliotheksausweis"),
+                };
+                this.modalBackdrop = {
+                    ref: undefined,
+                    styles: "cursor: pointer; display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 99;",
+                };
+
+                this.expanded = false;
+                this.isMobileView = window.innerWidth < breakpoint;
+
+                window.addEventListener(
+                    "resize",
+                    this.throttle(() => {
+                        if (this.expanded) this.collapse({ force: true });
+                        this.viewportWidth = window.innerWidth;
+                        this.isMobileView = window.innerWidth < breakpoint;
+                    })
+                );
+            }
+
+            set isMobileView(value) {
+                this._isMobileView = value;
+                this.style();
+            }
+
+            get isMobileView() {
+                return this._isMobileView;
+            }
+
+            static setStyles({ element, styles }) {
+                if (element) {
+                    element.setAttribute("style", styles);
+                }
+            }
+
+            static createElementWithAttributes({ tagName, attributes }) {
+                const element = document.createElement(tagName);
+                Object.entries(attributes).forEach(([attribute, value]) => {
+                    element.setAttribute(attribute, value);
+                });
+                return element;
+            }
+
+            throttle(callback, delay = this.options?.throttleDelay ?? 1000) {
+                let isWaiting = false;
+                let waitingArgs;
+
+                const timeoutFunc = () => {
+                    if (waitingArgs) {
+                        callback(...waitingArgs);
+                        waitingArgs = null;
+                        setTimeout(timeoutFunc, delay);
+                    } else {
+                        isWaiting = false;
+                    }
+                };
+
+                return (...args) => {
+                    if (isWaiting) {
+                        waitingArgs = args;
+                        return;
+                    }
+
+                    callback(...args);
+                    isWaiting = true;
+                    setTimeout(timeoutFunc, delay);
+                };
+            }
+
+            style() {
+                const { ref: entryPointRef, styles: entryPointStyles } = this.entryPoint;
+                const { ref: modalBackdropRef, styles: modalBackdropStyles } = this.modalBackdrop;
+                const { ref: eCardMobileRef, styles: eCardMobileStyles } = this.eCardMobile;
+
+                ECard.setStyles({
+                    element: entryPointRef,
+                    styles: `${entryPointStyles}${this.isMobileView ? "display: none;" : ""}`,
+                });
+                ECard.setStyles({ element: modalBackdropRef, styles: modalBackdropStyles });
+                if (this.eCardMobile.ref) {
+                    ECard.setStyles({
+                        element: eCardMobileRef,
+                        styles: eCardMobileStyles,
+                    });
+                }
+            }
+
+            addModalBackdrop() {
+                const { styles } = this.modalBackdrop;
+                const ref = ECard.createElementWithAttributes({
+                    tagName: "div",
+                    attributes: { id: "e-card-modal-backdrop", style: styles },
+                });
+                this.entryPoint.ref.insertAdjacentElement("afterend", ref);
+                this.modalBackdrop.ref = ref;
+            }
+
+            addECardMobile() {
+                const { styles, entryPoint } = this.eCardMobile;
+                const eCardMobileButton = ECard.createElementWithAttributes({
+                    tagName: "li",
+                    attributes: {
+                        class: "nav-item",
+                        style: styles,
+                    },
+                });
+                const eCardMobileAnchor = ECard.createElementWithAttributes({
+                    tagName: "a",
+                    attributes: {
+                        href: "#",
+                        "aria-label": "e-card",
+                        id: "e-card-mobile",
+                        role: "button",
+                    },
+                });
+                const barcodeIcon = ECard.createElementWithAttributes({
+                    tagName: "i",
+                    attributes: {
+                        class: "fa fa-barcode fa-icon-black",
+                        "aria-hidden": "true",
+                        id: "e-card-mobile-icon",
+                    },
+                });
+
+                eCardMobileAnchor.addEventListener("keydown", e => {
+                    if (e.code === "Space") {
+                        e.preventDefault();
+                    }
+                });
+                eCardMobileAnchor.addEventListener("click", e => {
+                    e.preventDefault();
+                    this.expand(e);
+                });
+                eCardMobileButton.addEventListener("keyup", e => {
+                    if (["Enter", "Space"].includes(e.code)) {
+                        this.expand(e);
+                    }
+                });
+
+                const mobileHint = document.createTextNode(` ${this.eCardMobile.hint}`);
+                eCardMobileAnchor.appendChild(barcodeIcon);
+                eCardMobileAnchor.appendChild(mobileHint);
+                eCardMobileButton.appendChild(eCardMobileAnchor);
+                entryPoint.appendChild(eCardMobileButton);
+                this.eCardMobile.ref = eCardMobileButton;
+            }
+
+            expand(e) {
+                const shouldExpand = ["e-card", "e-card-mobile", "e-card-mobile-icon"].includes(e.target.id) && !this.expanded;
+
+                if (shouldExpand) {
+                    const { ref } = this.modalBackdrop;
+                    ref.style.display = "block";
+                    const mediaQuery = `<style id="e-card-media-queries">${this.entryPoint.mediaQuery}</style>`;
+                    this.entryPoint.ref.insertAdjacentHTML("afterend", mediaQuery);
+                    const styles = `${this.entryPoint.styles} position: fixed; top: 50%;left: 50%; width: 85.60mm; height: 53.98mm; transform: translate(-50%, -50%); background-color: white; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);`;
+                    ECard.setStyles({ element: this.entryPoint.ref, styles });
+                    this.entryPoint.ref.role = "dialog";
+                    this.entryPoint.ref.focus();
+
+                    this.expanded = true;
+                }
+            }
+
+            collapse({ e, force = false }) {
+                const shouldCollapse = force || (["e-card-modal-backdrop", "e-card"].includes(e?.target.id) && this.expanded);
+
+                if (shouldCollapse) {
+                    const { ref } = this.modalBackdrop;
+                    ref.style.display = "none";
+                    document.getElementById("e-card-media-queries").remove();
+                    ECard.setStyles({
+                        element: this.entryPoint.ref,
+                        styles: this.entryPoint.styles,
+                    });
+                    this.entryPoint.ref.role = "button";
+
+                    if (this.isMobileView && !force) {
+                        this.eCardMobile.ref.firstElementChild.focus();
+                    }
+
+                    this.expanded = false;
+                }
+            }
+
+            render() {
+                if (this.initializationError) {
+                    this.initializationError.ref.style.display = "none";
+                    // eslint-disable-next-line no-console
+                    console.error(this.initializationError.message);
+                    return;
+                }
+
+                this.addECardMobile();
+                this.addModalBackdrop();
+                this.style();
+                JsBarcode(this.entryPoint.ref, this.cardnumber, {
+                    format: this.format || "CODE39",
+                    width: 2,
+                    height: 55,
+                    displayValue: true,
+                });
+
+                const { ref } = this.entryPoint;
+                const { ref: modalBackdropRef } = this.modalBackdrop;
+                const collapseFn = e => {
+                    e.preventDefault();
+                    this.collapse({ e });
+                    this.style();
+                };
+
+                ref.addEventListener("keydown", e => {
+                    if (e.code === "Space") {
+                        e.preventDefault();
+                    }
+                });
+                ref.addEventListener("click", this.expand.bind(this));
+                ref.addEventListener("keyup", e => {
+                    e.preventDefault();
+                    if (this.expanded) {
+                        if (["Escape"].includes(e.code)) {
+                            collapseFn(e);
+                        }
+                        return;
+                    }
+                    if (["Enter", "Space"].includes(e.code)) {
+                        this.expand(e);
+                    }
+                });
+                modalBackdropRef.addEventListener("click", collapseFn);
+            }
+        }
+
+        const entryPoint = document.getElementById("e-card");
+        const { barcodeFormat, cardnumber } = entryPoint.dataset;
+
+        const entryPointMobile = document.getElementById("moresearches");
+
+        if (entryPoint) {
+            const eCard = new ECard({
+                entryPoint,
+                options: {
+                    entryPointMobile,
+                    format: barcodeFormat,
+                    cardnumber,
+                    throttleDelay: 150,
+                },
+            });
+            eCard.render();
+        }
+    })();
+</script>
+</canvas
+        >
  
  <div id="usermenu">
 
+
  <div id="menu">
  <ul>
- 
- <li class="active">
- 
- <a href="/cgi-bin/koha/opac-user.pl">Zusammenfassung</a></li>
+ <li class="active"> <a href="/cgi-bin/koha/opac-user.pl">Zusammenfassung</a></li>
 
- 
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-user-recommendations.pl">Empfehlungen</a></li>
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-account.pl">Gebühren</a></li>
+ <li > <a href="/cgi-bin/koha/opac-user-recommendations.pl">Empfehlungen</a></li>
  
 
  
- <li>
+ <li > <a href="/cgi-bin/koha/opac-account.pl">Gebühren</a></li>
  
- <a href="/cgi-bin/koha/opac-memberentry.pl">Persönliche Daten</a></li>
+
+ <li > <a href="/cgi-bin/koha/opac-memberentry.pl">Persönliche Daten</a></li>
 
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-passwd.pl">Passwort ändern</a></li>
+ <li > <a href="/cgi-bin/koha/opac-passwd.pl">Passwort ändern</a></li>
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-search-history.pl">Suchhistorie</a></li>
+ <li > <a href="/cgi-bin/koha/opac-search-history.pl">Suchhistorie</a></li>
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-readingrecord.pl">Ausleihverlauf</a></li>
+ <li > <a href="/cgi-bin/koha/opac-readingrecord.pl">Ausleihverlauf</a></li>
  
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-holdshistory.pl">Vormerkhistorie</a></li>
+ <li > <a href="/cgi-bin/koha/opac-holdshistory.pl">Vormerkhistorie</a></li>
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-suggestions.pl">Anschaffungsvorschläge</a></li>
+ <li > <a href="/cgi-bin/koha/opac-suggestions.pl">Anschaffungsvorschläge</a></li>
  
 
  
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-messaging.pl">Benachrichtigungen</a></li>
+ <li > <a href="/cgi-bin/koha/opac-messaging.pl">Benachrichtigungen</a></li>
  
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-shelves.pl?op=list">Listen</a></li>
+ <li > <a href="/cgi-bin/koha/opac-shelves.pl?op=list">Listen</a></li>
  
 
  
@@ -775,6 +1302,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
 
+ 
  </ul>
  </div>
 
@@ -782,19 +1310,21 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
 
 
-
  </div>
  </div>
  <div class="col-md-12 col-lg-10 order-1 order-lg-2">
  <div id="userdetails" class="maincontent">
-
- <h1>Kontoübersicht</h1>
+ <h1>Ihre Zusammenfassung</h1>
 
  
 
 
- <p>Willkommen,  <span class="patron-title">Herr</span> Max  Mustermann <br />
- <a href="/cgi-bin/koha/opac-main.pl?logout.x=1">Klicken Sie hier, wenn Sie nicht  <span class="patron-title">Herr</span> Max  Mustermann sind</a></p>
+ <p
+                        >Willkommen,  <span class="patron_title">Max </span> <span class="preferred_name">Mustermann</span> <span class="middle_name"> </span> <span class="surname"> Mustermann</span> <br />
+ <a href="/cgi-bin/koha/opac-main.pl?logout.x=1" class="d-print-none">Klicken Sie hier, wenn Sie nicht  <span class="patron_title">Max </span> <span class="preferred_name">Mustermann</span> <span class="middle_name"> </span> <span class="surname"> Mustermann</span> sind</a></p
+                    >
+
+ 
 
  
 
@@ -815,12 +1345,40 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
 
- <div id="opac-user-views" class="toptabs">
+ 
+ 
+ <div id="opac-user-views" class="toptabs"> 
+ 
  <ul class="nav nav-tabs" role="tablist">
+ 
+ 
  <li class="nav-item" role="presentation">
- <a class="nav-link active" id="opac-user-checkouts-tab" data-toggle="tab" role="tab" aria-controls="opac-user-checkouts" aria-selected="true"  href="#opac-user-checkouts">Ausgeliehen (5)</a>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <a
+            href="#opac-user-checkouts_panel"
+            class="nav-link"
+            id="opac-user-checkouts-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#opac-user-checkouts_panel"
+            data-tabname="opac-user-checkouts"
+            aria-controls="opac-user-checkouts_panel"
+            role="tab"
+            aria-selected="false"
+        >
+ 
+ <span>Ausgeliehen (20)</span>
+ 
+ </a>
  </li>
+
  
+
  
  
  
@@ -831,32 +1389,40 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
 
+ 
  
  
  
  
  
  </ul>
- <div class="tab-content">
- <div id="opac-user-overdrive" class="tab-pane" role="tabpanel" aria-labelledby="opac-user-overdrive-tab">
- </div>
- <div id="opac-user-checkouts" class="tab-pane active" role="tabpanel" aria-labelledby="opac-user-checkouts-tab">
+
+
+ 
+ <div class="tab-content" > 
+ 
+ 
+ 
+ <div role="tabpanel" class="tab-pane" id="opac-user-checkouts_panel" aria-labelledby="opac-user-checkouts-tab"> 
  
  <form id="renewselected" action="/cgi-bin/koha/opac-renew.pl" method="post">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
  <legend class="sr-only">Markierte verlängern</legend>
- <input type="hidden" name="borrowernumber" value="10000001">
+ <input type="hidden" name="borrowernumber" value="10000001" />
  <input type="hidden" name="from" value="opac_user" />
  <table id="checkoutst" class="table table-bordered table-striped">
- <caption>5 Exemplar(e) ausgeliehen</caption>
+ <caption>20 Exemplar(e) ausgeliehen</caption>
  <thead>
  <tr>
- <th class="nosort jacketcol">&nbsp;</th>
- <th class="all anti-the titlecol">Titel</th>
+ <th class="no-sort jacketcol">&nbsp;</th>
+ <th class="all anti-the">Titel</th>
  <th>Verfasser</th>
- <th>Medientyp</th>
+ <th>Ausleihdatum</th>
  <th class="psort duedatecol">Fällig</th>
  
  <th>Bibliothek</th>
+ 
  
  
  
@@ -870,12 +1436,12 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
  
  
- <th></th>
+ <th class="dtr-control-col"></th>
  </tr>
  </thead>
  <tbody>
  
- <tr>
+ <tr >
  
  <td class="jacketcell">
  
@@ -887,15 +1453,15 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  
+
  
- 
- <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783836958424.jpg" title="28350" />
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783751200400.jpg" title="83581" />
  
  </td>
  
 
  <td class="title">
-  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=28350" class="title"> <span class="biblio-title">So geht Technik!</span> <span class="subtitle">Warum Toaster toasten, Flugzeuge fliegen und Wasser aus dem Hahn kommt</span> </a>
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=83581" class="title"> <span class="biblio-title">Escape School - Der unheimliche Nebel</span></a>
  
 
  
@@ -905,45 +1471,32 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
  </td>
 
- <td class="author">Farndon, John</td>
+ <td class="author">Ambach, Jule</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:04"> 05.12.2026 16:49 </td>
  
- <td class="itype">
- 
-  Kinder- und Jugendliteratur
- 
- </td>
- 
- <td class="date_due" data-order="2026-10-26 23:59:00">
- <span class="tdlabel">Fälligkeitsdatum:</span>
- 26.10.2026
- </td>
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
  
  
- <td class="branch">
- <span class="tdlabel">Bibliothek:</span>
- Mediathek im KUBUS
- </td>
+ <td class="branchcode"> Mediathek im KUBUS </td>
  
  
  
- <td class="call_no">
- <span class="tdlabel">Signatur:</span>
- K Wa Far
- </td>
  
+ <td class="call_no"> G3 Esc </td>
  
  
  <td class="renew" data-order="0">
  
  
- 
- <span class="usr-msg no-renewal-before">Keine Verlängerung vor 19.10.2026 00:00</span>
- <span class="renewals">( 2 von 3 Verlängerungen verbleiben  )</span>
-  </td>
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
  
  
  <td class="fines">
- <span class="tdlabel">Gebühren:</span>
  
  <span>Nein</span>
  
@@ -954,7 +1507,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  <td></td>
  </tr>
  
- <tr>
+ <tr >
  
  <td class="jacketcell">
  
@@ -966,13 +1519,15 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  
+
  
+ <img alt="Buchcover" class="ekzcover" src=" https://www.die-spieltruhe.de/img/products/popup/172-009.jpg" title="168115" />
  
  </td>
  
 
  <td class="title">
-  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=124622" class="title"> <span class="biblio-title">tiptoi Puzzle für kleine Entdecker: Zoo</span> <span class="subtitle">Kinderpuzzle ab 3 Jahren, für 1 Spieler</span> </a>
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=168115" class="title"> <span class="biblio-title">Der Zug der Abenteuer</span> <span class="biblio-medium">Spiel</span></a>
  
 
  
@@ -983,44 +1538,31 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </td>
 
  <td class="author"></td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:10"> 05.12.2026 16:49 </td>
  
- <td class="itype">
- 
-  Spiele
- 
- </td>
- 
- <td class="date_due" data-order="2026-10-26 23:59:00">
- <span class="tdlabel">Fälligkeitsdatum:</span>
- 26.10.2026
- </td>
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
  
  
- <td class="branch">
- <span class="tdlabel">Bibliothek:</span>
- Mediathek im KUBUS
- </td>
+ <td class="branchcode"> Mediathek im KUBUS </td>
  
  
  
- <td class="call_no">
- <span class="tdlabel">Signatur:</span>
- Spiel
- </td>
  
+ <td class="call_no"> Spiel </td>
  
  
  <td class="renew" data-order="0">
  
  
- 
- <span class="usr-msg no-renewal-before">Keine Verlängerung vor 19.10.2026 00:00</span>
- <span class="renewals">( 2 von 3 Verlängerungen verbleiben  )</span>
-  </td>
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
  
  
  <td class="fines">
- <span class="tdlabel">Gebühren:</span>
  
  <span>Nein</span>
  
@@ -1031,7 +1573,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  <td></td>
  </tr>
  
- <tr>
+ <tr >
  
  <td class="jacketcell">
  
@@ -1043,7 +1585,1061 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  
+
  
+ <img alt="Buchcover" class="ekzcover" src="https://images.thalia.media/00/-/bf8edd11c3be4dcdb6d9a3db67093382/gigamon.jpeg" title="162856" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=162856" class="title"> <span class="biblio-title">Gigamon</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Johann, Aouidad, Karim; Roussel,</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:12"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> Spiel </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783743208087.jpg" title="85427" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=85427" class="title"> <span class="biblio-title">Press Start! (01) - Neo rettet die Welt</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Flintham, Thomas</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:16"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Flin </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783751200394.jpg" title="83600" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=83600" class="title"> <span class="biblio-title">Escape School - Das Zauberbuch</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Scheller, Anne</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:18"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Esc </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783456860817.jpg" title="161173" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=161173" class="title"> <span class="biblio-title">Lotte, träumst du schon wieder?</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Rietzler, Stefanie</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:28"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Rietz </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783551086730.jpg" title="119135" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=119135" class="title"> <span class="biblio-title">Herbstzeit im Kindergarten</span> <span class="subtitle">LESEMAUS</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Ladwig, Sandra</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:29"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G1 Ladw </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783551080172.jpg" title="117921" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=117921" class="title"> <span class="biblio-title">Das Eichhörnchen: Wie Eichhörnchen zur Welt kommen und groß werden</span> <span class="subtitle">LESEMAUS</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Ebert, Anne</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:29"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G1 Eber </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783737332347.jpg" title="28294" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=28294" class="title"> <span class="biblio-title">Lennart, Titus und die Reise zum Mars</span> <span class="subtitle">Duden Leseprofi 2. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Stehr, Sabine</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:38"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Ste </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783737334570.jpg" title="44254" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=44254" class="title"> <span class="biblio-title">Die Baumretter</span> <span class="subtitle">Duden Leseprofi 2. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Holthausen, Luise</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:46"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Hol </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783737334754.jpg" title="112989" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=112989" class="title"> <span class="biblio-title">Die Bienenretter</span> <span class="subtitle">Duden Leseprofi 2. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Holthausen, Luise</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:46"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Holt </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783411708291.jpg" title="13520" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=13520" class="title"> <span class="biblio-title">Max und der Geräuschemacher</span> <span class="subtitle">Duden Lesedetektive 2. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Hagemann, Bernhard</td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:46"> 05.12.2026 16:49 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Hag </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783570154267.jpg" title="20384" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=20384" class="title"> <span class="biblio-title">Der kleine Drache Kokosnuss und das Geheimnis der Mumie (13)</span> <span class="subtitle">Erst ich ein Stück, dann du</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Siegner, Ingo</td>
+ <td class="checkout_date" data-order="2026-12-05 16:50:16"> 05.12.2026 16:50 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Sie </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783473363865.jpg" title="44500" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=44500" class="title"> <span class="biblio-title">Detektivkoffer (1): Die Jagd beginnt!</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Stronk, Cally</td>
+ <td class="checkout_date" data-order="2026-12-05 16:50:17"> 05.12.2026 16:50 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Stro </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783737334136.jpg" title="42633" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=42633" class="title"> <span class="biblio-title">Die verrückte Reise ins All</span> <span class="subtitle">Duden Leseprofi 1. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Wiechmann, Heike</td>
+ <td class="checkout_date" data-order="2026-12-05 16:50:17"> 05.12.2026 16:50 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Wie </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783737334198.jpg" title="40848" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=40848" class="title"> <span class="biblio-title">Tiergeschichten</span> <span class="subtitle">Duden Leseprofi 1. Klasse</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author">Tielmann, Christian</td>
+ <td class="checkout_date" data-order="2026-12-05 16:50:18"> 05.12.2026 16:50 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Tie </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783473464128.jpg" title="157106" />
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=157106" class="title"> <span class="biblio-title">Detektivgeschichten zum Lesenlernen</span> <span class="subtitle">Leserabe alle 3 Lesestufen</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author"></td>
+ <td class="checkout_date" data-order="2026-12-05 16:50:26"> 05.12.2026 16:50 </td>
+ 
+ <td class="date_due" data-order="2027-01-11 23:59:00"> 11.01.2027 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> G3 Dete </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 04.01.2027 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+ 
+
+ <td class="title">
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=124622" class="title"> <span class="biblio-title">tiptoi Puzzle für kleine Entdecker: Zoo</span> <span class="subtitle">Kinderpuzzle ab 3 Jahren, für 1 Spieler</span></a>
+ 
+
+ 
+
+ 
+
+ 
+ </td>
+
+ <td class="author"></td>
+ <td class="checkout_date" data-order="2026-08-31 16:25:45"> 31.08.2026 16:25 </td>
+ 
+ <td class="date_due" data-order="2026-12-21 23:59:00"> 21.12.2026 </td>
+ 
+ 
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no"> Spiel </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 14.12.2026 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 0 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
+ 
+ 
+ <td class="fines">
+ 
+ <span>Nein</span>
+ 
+ </td>
+ 
+ 
+ 
+ <td></td>
+ </tr>
+ 
+ <tr >
+ 
+ <td class="jacketcell">
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
  
  <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/004002051685041.jpg" title="165444" />
  
@@ -1051,7 +2647,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  <td class="title">
-  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=165444" class="title"> <span class="biblio-title">Ihr seid die Jury: Zwei Gesichter - ein Schuss</span> </a>
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=165444" class="title"> <span class="biblio-title">Ihr seid die Jury: Zwei Gesichter - ein Schuss</span></a>
  
 
  
@@ -1062,44 +2658,31 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </td>
 
  <td class="author"></td>
+ <td class="checkout_date" data-order="2026-08-31 16:33:02"> 31.08.2026 16:33 </td>
  
- <td class="itype">
- 
-  Spiele
- 
- </td>
- 
- <td class="date_due" data-order="2026-10-26 23:59:00">
- <span class="tdlabel">Fälligkeitsdatum:</span>
- 26.10.2026
- </td>
+ <td class="date_due" data-order="2026-12-21 23:59:00"> 21.12.2026 </td>
  
  
- <td class="branch">
- <span class="tdlabel">Bibliothek:</span>
- Mediathek im KUBUS
- </td>
+ <td class="branchcode"> Mediathek im KUBUS </td>
  
  
  
- <td class="call_no">
- <span class="tdlabel">Signatur:</span>
- Spiel
- </td>
  
+ <td class="call_no"> Spiel </td>
  
  
  <td class="renew" data-order="0">
  
  
- 
- <span class="usr-msg no-renewal-before">Keine Verlängerung vor 19.10.2026 00:00</span>
- <span class="renewals">( 2 von 3 Verlängerungen verbleiben  )</span>
-  </td>
+ <span class="usr-msg no-renewal-before">Verlängerung nach 14.12.2026 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 0 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
+ </td>
  
  
  <td class="fines">
- <span class="tdlabel">Gebühren:</span>
  
  <span>Nein</span>
  
@@ -1110,7 +2693,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  <td></td>
  </tr>
  
- <tr>
+ <tr >
  
  <td class="jacketcell">
  
@@ -1122,16 +2705,16 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  
+
  
- 
- <img alt="Buchcover" class="ekzcover" src="https://images.thalia.media/00/-/7be51746a42e4ecd89d35350eef4eb60/billy-biber.jpeg" title="12710" />
+ <img alt="Buchcover" class="ekzcover" src="data:image/jpeg;base64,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" title="82985" />
  
  </td>
  
 
  <td class="title">
-  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=12710" class="title"> <span class="biblio-title">Billy Biber</span> </a>
- 
+  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=82985" class="title"> <span class="biblio-title">Frag doch mal ...</span> <span class="subtitle">das Wissensmagazin mit der Maus</span></a>
+ Jg. 2026, H. 8
 
  
 
@@ -1140,134 +2723,32 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
  </td>
 
- <td class="author">Haferkamp, Kai</td>
+ <td class="author"></td>
+ <td class="checkout_date" data-order="2026-12-05 16:49:07"> 05.12.2026 16:49 </td>
  
- <td class="itype">
+ <td class="date_due" data-order="2026-12-19 23:59:00"> 19.12.2026 </td>
  
-  Spiele
  
+ <td class="branchcode"> Mediathek im KUBUS </td>
+ 
+ 
+ 
+ 
+ <td class="call_no">  </td>
+ 
+ 
+ <td class="renew" data-order="0">
+ 
+ 
+ <span class="usr-msg no-renewal-before">Verlängerung nach 12.12.2026 00:00 möglich</span>
+ <span class="renewals"
+                                                                        >( 3 von 3 Verlängerungen verbleiben  )</span
+                                                                    >
+  
  </td>
- 
- <td class="date_due" data-order="2026-10-10 23:59:00">
- <span class="tdlabel">Fälligkeitsdatum:</span>
- 10.10.2026
- </td>
- 
- 
- <td class="branch">
- <span class="tdlabel">Bibliothek:</span>
- Mediathek im KUBUS
- </td>
- 
- 
- 
- <td class="call_no">
- <span class="tdlabel">Signatur:</span>
- Spiel
- </td>
- 
- 
- 
- <td class="renew" data-order="1">
- 
- 
- 
- 
- <input type="checkbox" name="item" value="595002"/> <a href="/cgi-bin/koha/opac-renew.pl?from=opac_user&amp;item=595002&amp;borrowernumber=10000001">Verlängern</a>
- 
- 
- 
- 
- <span class="renewals">( 1 von 3 Verlängerungen verbleiben  )</span>
-  </td>
  
  
  <td class="fines">
- <span class="tdlabel">Gebühren:</span>
- 
- <span>Nein</span>
- 
- </td>
- 
- 
- 
- <td></td>
- </tr>
- 
- <tr>
- 
- <td class="jacketcell">
- 
-
- 
-
- 
-
- 
-
- 
- 
- 
- <img alt="Buchcover" class="ekzcover" src="https://cover.ekz.de/9783831039708.jpg" title="42851" />
- 
- </td>
- 
-
- <td class="title">
-  <a href="/cgi-bin/koha/opac-detail.pl?biblionumber=42851" class="title"> <span class="biblio-title">Wie kommt die Milch in die Tüte?: Der Kreislauf alltäglicher Dinge</span> </a>
- 
-
- 
-
- 
-
- 
- </td>
-
- <td class="author">Deutsch, Libby</td>
- 
- <td class="itype">
- 
-  Kinder- und Jugendliteratur
- 
- </td>
- 
- <td class="date_due" data-order="2026-10-10 23:59:00">
- <span class="tdlabel">Fälligkeitsdatum:</span>
- 10.10.2026
- </td>
- 
- 
- <td class="branch">
- <span class="tdlabel">Bibliothek:</span>
- Mediathek im KUBUS
- </td>
- 
- 
- 
- <td class="call_no">
- <span class="tdlabel">Signatur:</span>
- G Wa Deu
- </td>
- 
- 
- 
- <td class="renew" data-order="1">
- 
- 
- 
- 
- <input type="checkbox" name="item" value="548042"/> <a href="/cgi-bin/koha/opac-renew.pl?from=opac_user&amp;item=548042&amp;borrowernumber=10000001">Verlängern</a>
- 
- 
- 
- 
- <span class="renewals">( 1 von 3 Verlängerungen verbleiben  )</span>
-  </td>
- 
- 
- <td class="fines">
- <span class="tdlabel">Gebühren:</span>
  
  <span>Nein</span>
  
@@ -1281,64 +2762,36 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </tbody>
  </table>
  
- <input class="btn btn-primary" type="submit" value="Markierte verlängern" />
- <button type="button" id="renewall_js" class="btn btn-primary">Alle verlängern</button>
- 
  </form>
 
- 
- <form id="renewall" class="js-hide" action="/cgi-bin/koha/opac-renew.pl" method="post">
- <legend class="sr-only">Verlängern</legend>
- <input type="hidden" name="from" value="opac_user" />
- <input type="hidden" name="borrowernumber" value="10000001" />
- 
- 
- 
- 
- 
- 
- 
- 
- <input type="hidden" name="item" value="595002" />
- 
- 
- 
- <input type="hidden" name="item" value="548042" />
- 
- 
- <input class="btn btn-primary" type="submit" value="Alle verlängern" />
- </form>
  
  
 
  <!-- Add note modal -->
  <div class="modal" id="addNoteModal" tabindex="-1" aria-labelledby="addNoteLabel" aria-hidden="true">
  <div class="modal-dialog">
- <form action="#" id="addNoteForm">
+ <form method="get" action="#" id="addNoteForm">
  <div class="modal-content">
  <div class="modal-header">
- <h5 class="modal-title" id="addNoteLabel">Problem melden</h5>
- <button aria-label="Schließen" class="closebtn" data-dismiss="modal" type="button">
- <span aria-hidden="true">&times;</span>
- </button>
+ <h1 class="modal-title" id="addNoteLabel">Problem melden</h1>
+ <button aria-label="Schließen" class="btn-close" data-bs-dismiss="modal" type="button"></button>
  </div>
  <div class="modal-body" id="addNoteBody">
- <h6 id="addNoteTitle"></h6>
+ <h2 id="addNoteTitle" hidden>Exemplartitel</h2>
  <input type="hidden" id="addNoteIssueId" name="issue_id" value="" />
+ <label for="addNote" class="visually-hidden">Notiz</label>
  <textarea name="note" id="addNote" rows="4"></textarea>
  <div class="hint">Ihre Notiz wird dem Bibliothekspersonal bei Rückgabe des Mediums angezeigt.</div>
  </div>
  <div class="modal-footer">
  <button type="submit" class="btn btn-primary">Notiz senden</button>
- <button type="button" class="btn btn-default" data-dismiss="modal">Abbrechen</button>
+ <button type="button" class="btn btn-default" data-bs-dismiss="modal">Abbrechen</button>
  </div>
  </div>
  </form>
  </div>
  </div>
-
- </div> <!-- / .opac-user-checkouts -->
- 
+  </div>
  
 
 
@@ -1359,50 +2812,61 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
 
-
  
 
  
 
  
- </div> <!-- /.tab-content -->
- </div> <!-- /#opac-user-views -->
- </div> <!-- /#userdetails -->
- </div> <!-- /.col-10 -->
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
-</div> <!-- /#main -->
+
+ 
+  </div>
+
+  </div>
+ 
+
+ </div>
+ <!-- /#userdetails -->
+ </div>
+ <!-- /.col-10 -->
+ </div>
+ <!-- /.row -->
+ </div>
+ <!-- /.container-fluid -->
+</main>
+<!-- /#main -->
 
 
 <div id="suspendHoldModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="suspendModalLabel" aria-hidden="true" data-focus="false">
  <div class="modal-dialog">
  <div class="modal-content">
  <form action="/cgi-bin/koha/opac-modrequest-suspend.pl" method="post">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
  <div class="modal-header">
- 
- <h5 class="modal-title" id="suspendModalLabel">Vormerkung aussetzen</h5>
- 
- <button aria-label="Schließen" class="closebtn" data-dismiss="modal" type="button">
- <span aria-hidden="true">x</span>
- </button>
+ <h1 class="modal-title" id="suspendModalLabel">Vormerkung aussetzen</h1>
+ <input type="hidden" name="op" value="cud-suspend" />
+ <button aria-label="Schließen" class="btn-close" data-bs-dismiss="modal" type="button"></button>
  </div>
  <div class="modal-body">
- <h6 id="suspendHoldTitle"></h6>
+ <h2 id="suspendHoldTitle" hidden>Vormerkdetails</h2>
  <input type="hidden" name="reserve_id" id="suspendHoldReserveId" value="" />
  <label for="suspend_untilDate">Aussetzen bis:</label>
  <input type="text" name="suspend_until" id="suspend_untilDate" size="10" />
  <span class="dateformat">(JJJJ-MM-TT)</span>
 
- <p><a href="#" class="clear-flatpickr" data-fp="suspend_untilDate">Löschen Sie das Datum, um unbefristet auszusetzen</a></p>
+ <p><a href="#" class="clear-flatpickr" data-fp="suspend_untilDate">Datum leeren für unbefristetes Aussetzen</a></p>
  </div>
  <div class="modal-footer">
- <button class="btn btn-primary"><i class="fa fa-check" aria-hidden="true"></i> Aussetzen</button>
- <button data-dismiss="modal" class="btn btn-secondary"><i class="fa fa-remove" aria-hidden="true"></i> Nicht aussetzen</button>
+ <button type="submit" class="btn btn-primary"><i class="fa fa-check" aria-hidden="true"></i> Aussetzen</button>
+ <button type="button" data-bs-dismiss="modal" class="btn btn-secondary"><i class="fa fa-times" aria-hidden="true"></i> Nicht aussetzen</button>
  </div>
  </form>
- </div> <!-- /.modal-content -->
- </div> <!-- /.modal-dialog -->
-</div> <!-- /#suspendModal -->
+ </div>
+ <!-- /.modal-content -->
+ </div>
+ <!-- /.modal-dialog -->
+</div>
+<!-- /#suspendModal -->
 
 
 
@@ -1412,7 +2876,89 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1425,77 +2971,64 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
  
-
- 
- <div class="container-fluid">
- <div class="row">
- <div class="col">
- <div id="report-koha-url">
- <div class="row justify-content-between">
- 
- 
- <div class="col">
- <div id="koha_url" class="clearfix noprint">
- <p>Powered by 
- <a class="koha_url" rel="nofollow" href="http://koha-community.org">Koha</a>
- </p>
- </div> <!-- /#koha_url -->
- </div> <!-- /.col -->
- 
- </div> <!-- /.row.justify-content-between -->
- </div> <!-- /#report-koha-url -->
- </div> <!-- /.col -->
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
- 
+ <!-- prettier-ignore-start -->
  </div> <!-- / #wrapper in masthead.inc -->
+ <!-- prettier-ignore-end -->
 
  
+ <footer id="changelanguage" class="navbar navbar-expand navbar-light bg-light noprint">
+ <div class="container-fluid">
+ <div class="collapse navbar-collapse">
  
  
+
+ <div class="navbar-nav flex-grow-1">
+ 
+
+ 
+ </div>
+ 
+ <div class="navbar-nav">
+ <a id="koha_url" class="nav-link koha_url" href="https://koha-community.org">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+ <path
+                                        fill="currentColor"
+                                        d="M7.394.75c.82-.45 1.75-.72 2.69-.75.5.015.99.1 1.45.27.92.35 1.68 1.05 2.15 1.9.53.865.76 1.875.87 2.875.25 3.315-.98 6.635-3.07 9.18-.825.82-1.835 1.52-3 1.735-.96.135-2-.07-2.775-.675-.48-.365-.67-1-.63-1.575.425.6 1.12 1.015 1.86 1.035.675.03 1.35-.275 1.8-.765.75-.825.835-2.21.12-3.08-.325-.375-.7-.715-1.15-.95-.44-.265-.95-.38-1.46-.45-.93-.06-1.9.11-2.72.57a3.22 3.22 0 0 0-1.565 2.15c-.2.7-.125 1.43-.05 2.14-.31-.81-.43-1.67-.5-2.53v-.64c.12-3.13 1.43-6.2 3.53-8.515.725-.75 1.53-1.43 2.45-1.92Zm0 0"
+                                        style="stroke-width:.500008"
+                                    />
+ </svg>
+ <span class="koha_url_text">Powered by Koha</span>
+ </a>
+ </div>
+ 
+ </div>
+ <!-- /.collapse.navbar-collapse -->
+ </div>
+ <!-- /.container-fluid -->
+ </footer>
+ <!-- / #changelanguage -->
+ 
+
+
+
+
+<!-- CookieConsentedJS code that may run -->
 
 
 <!-- JavaScript includes -->
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-3.6.0.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-migrate-3.3.2.min_22.1132006.js"></script>
-<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/bootstrap/js/bootstrap.bundle.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/fontfaceobserver.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/enquire.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/global_22.1132006.js"></script>
-
+<script src="/opac-tmpl/lib/jquery/jquery-3.6.0.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-migrate-3.3.2.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/bootstrap/js/bootstrap.bundle.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/fontfaceobserver/fontfaceobserver.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/enquire/enquire.min_25.1111000.js"></script>
+<script>
+    let logged_in_user_id = "10000001";
+</script>
+<script src="/opac-tmpl/bootstrap/js/global_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/form-submit_25.1111000.js" type="module"></script>
 
 <script>
-
-    var MSG_CONFIRM_AGAIN = _("Vorsicht: Dies kann nicht rückgängig gemacht werden. Bitte bestätigen Sie nochmals")
-    var MSG_DELETE_SEARCH_HISTORY = _("Sind Sie sicher, dass Sie Ihre Suchhistorie löschen möchten?");
-    var MSG_NO_SUGGESTION_SELECTED = _("Kein Anschaffungsvorschlag ausgewählt");
-    var MSG_SEARCHING = _("Suche in %s...");
-    var MSG_ERROR_SEARCHING_COLLECTION = _("Fehler bei der Suche im %s-Bestand");
-    var MSG_NO_RESULTS_FOUND_IN_COLLECTION = _("Es wurden keine Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_RESULTS_FOUND_IN_COLLECTION = _("%s Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_BY = _("von");
-    var MSG_TYPE = _("Typ");
-    var MSG_NEXT = _("Weiter");
-    var MSG_PREVIOUS = _("Zurück");
-    var MSG_CHECKOUTS = _("Ausleihen");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_CHECK_OUT = _("Ausleihe");
-    var MSG_CHECK_OUT_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar ausleihen möchten?");
-    var MSG_CHECKED_OUT_UNTIL = _("Ausgeliehen bis %s");
-    var MSG_CHECK_IN = _("Rückgabe");
-    var MSG_CHECK_IN_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar zurückgeben möchten?");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_DOWNLOAD = _("Download");
-    var MSG_HOLDS = _("Vormerkungen");
-    var MSG_NO_HOLDS = _("Keine Vormerkungen");
-    var MSG_PLACE_HOLD = _("Vormerken");
-    var MSG_CANCEL_HOLD = _("Abbrechen");
-    var MSG_CANCEL_HOLD_CONFIRM = _("Sind Sie sicher, dass Sie diese Vormerkung stornieren möchten?");
-    var MSG_ON_HOLD = _("Vorgemerkt");
-
-    
-    
     
 
     
@@ -1517,88 +3050,240 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
         var biblionumber = $(this).data("biblionumber");
         delSingleRecord( biblionumber );
     });
-    $(".clearsh").on("click", function(e){
-        if (! confirmDelete(MSG_DELETE_SEARCH_HISTORY) ) {
-            e.preventDefault();
-        }
-    });
-
 </script>
 
-
- <script src="/opac-tmpl/bootstrap/js/basket_22.1132006.js"></script>
-
+ <script src="/opac-tmpl/bootstrap/js/basket_25.1111000.js"></script>
 
 
 
 
 
 
- <script src="/opac-tmpl/bootstrap/js/localcovers_22.1132006.js"></script>
- <script>
 
-    var NO_LOCAL_JACKET = _("Kein Coverbild verfügbar");
-
-    </script>
+ <script src="/opac-tmpl/bootstrap/js/localcovers_25.1111000.js"></script>
 
 
 
 
 
 
-<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_22.1132006.js"></script>
+<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/show-password-toggle_25.1111000.js"></script>
 <script>
-$(document).ready(function() {
-    if($('#searchsubmit').length) {
-        $(document).on("click", '#searchsubmit', function(e) {
-            Cookies.remove("form_serialized", { path: '/'});
-            Cookies.remove("form_serialized_limits", { path: '/'});
-            Cookies.remove("search_path_code", { path: '/'});
-        });
-    }
-    
-    
-    $( "#translControl1" ).autocomplete({
-        source: function(request, response) {
-            if ( request.term.match(/[:=]/) ) {
-                response([]);
-                return;
-            }
-            var index = '';
-            if ( $('#masthead_search') ) {
-                index = $( "#masthead_search" ).val();
-                if ( index ) {
-                    index = index.replace(/,.*$/,'');
-                    switch (index) {
-                        case 'kw': index = ''; break;
-                        case 'nb':
-                        case 'ns': response([]); return; break;
+    $(document).ready(function() {
+        if($('#searchsubmit').length) {
+            $(document).on("click", '#searchsubmit', function(e) {
+                Cookies.remove("form_serialized", { path: '/'});
+                Cookies.remove("form_serialized_limits", { path: '/'});
+                Cookies.remove("search_path_code", { path: '/'});
+            });
+        }
+
+        
+        $( "#translControl1" ).autocomplete({
+            source: function(request, response) {
+                if ( request.term.match(/[:=]/) ) {
+                    response([]);
+                    return;
+                }
+                var index = '';
+                if ( $('#masthead_search') ) {
+                    index = $( "#masthead_search" ).val();
+                    if ( index ) {
+                        index = index.replace(/,.*$/,'');
+                        switch (index) {
+                            case 'kw': index = ''; break;
+                            case 'nb':
+                            case 'ns': response([]); return; break;
+                        }
                     }
                 }
+                $.ajax({
+                    url: "/cgi-bin/koha/svc/catsearch-autocomplete",
+                    dataType: "json",
+                    data: {
+                        text : request.term,
+                        field : index,
+                        count : 20
+                    },
+                    success: function(data) {
+                        response( data.suggestions );
+                    }
+                });
+            },
+            minLength: 3,
+            delay: 300,
+            select: function( event, ui ) {
+                $('#translControl1').val(ui.item.value);
+                $("#searchform").submit();
             }
-            $.ajax({
-                url: "/cgi-bin/koha/svc/catsearch-autocomplete",
-                dataType: "json",
-                data: {
-                    text : request.term,
-                    field : index,
-                    count : 20
-                },
-                success: function(data) {
-                    response( data.suggestions );
-                }
-            });
-        },
-        minLength: 3,
-        delay: 300,
-        select: function( event, ui ) {
-            $('#translControl1').val(ui.item.value);
-            $("#searchform").submit();    
-        }
+        });
+        
     });
-    
-});
 </script>
+
+
+
+
+<script src="/opac-tmpl/lib/dayjs/dayjs.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/timezone_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/utc_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/customParseFormat_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/dayjs/plugin/isSameOrBefore_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/isSameOrAfter_25.1111000.js"></script>
+<script>
+    dayjs.extend(window.dayjs_plugin_utc);
+    dayjs.extend(window.dayjs_plugin_timezone);
+    dayjs.extend(window.dayjs_plugin_customParseFormat);
+    dayjs.extend(window.dayjs_plugin_isSameOrBefore);
+    dayjs.extend(window.dayjs_plugin_isSameOrAfter);
+</script>
+<!-- js-date-format.inc -->
+<script>
+    (function() {
+        var def_date_format = 'dmydot';
+        var def_time_format = '24hr';
+        var def_tz = 'Europe/Berlin';
+
+        var get_date_pattern = function(format) {
+            var date_pattern = 'YYYY-MM-DD';
+            if(format == 'us') date_pattern = 'MM/DD/YYYY';
+            if(format == 'metric') date_pattern = 'DD/MM/YYYY';
+            if(format == 'dmydot') date_pattern = 'DD.MM.YYYY';
+            return date_pattern;
+        };
+
+        var get_time_pattern = function(format) {
+            var time_pattern = 'HH:mm';
+            if(format == '12hr') time_pattern = 'hh:mm a';
+            return time_pattern;
+        };
+
+        /*
+         * A JS equivalent of the KohaDates TT Plugin. Passed an rfc3339 formatted date string,
+         * or JS Date, the function will return a date string formatted as per the koha instance config.
+         * Optionally accepts a dateformat parameter to allow override of the configured output format
+         * as well as a 'withtime' boolean denoting whether to include time or not in the output string.
+         */
+        window.$date = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if ( ! value.match(/^\d{4}-\d{2}-\d{2}$/ ) ) {
+                m = m.tz(tz);
+            }
+
+            var dateformat = (options&&options.dateformat)||def_date_format;
+            var withtime = (options&&options.withtime)||false;
+
+            if(dateformat=='rfc3339' && withtime) return m.format();
+
+            var timeformat = (options&&options.timeformat)||def_time_format;
+            var date_pattern = get_date_pattern(dateformat);
+            var time_pattern = !withtime?'':' '+get_time_pattern(timeformat);
+
+            return m.format(date_pattern+time_pattern);
+        }
+
+        window.$datetime = function(value, options) {
+            options = options||{};
+            options.withtime = true;
+            return $date(value, options);
+        };
+
+        window.$time = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if(tz) m = m.tz(tz);
+
+            var dateformat = (options&&options.dateformat);
+            var timeformat = (dateformat=='rfc3339'&&'24hr')||(options&&options.timeformat)||def_time_format;
+
+            return m.format(get_time_pattern(timeformat)+(dateformat=='rfc3339'?':ss'+(!m.isUTC()?'Z':''):''))+(dateformat=='rfc3339' && m.isUTC()?'Z':'');
+        }
+
+        /**
+         * Returns the configured Koha server timezone.
+         * Useful for components that need to display dates/times in library timezone.
+         */
+        window.$timezone = function() {
+            return def_tz;
+        }
+
+    })();
+</script>
+<!-- / js-date-format.inc -->
+
+
+<script>
+    (function () {
+        /**
+         * Format the biblio response from a Koha RESTful API request.
+         * @param  {Object}  biblio  The biblio json object as returned from the Koha RESTful API
+         * @param  {Object}  config  A configuration object
+         *                           Valid keys are: `link`
+         * @return {string}          The formatted HTML string
+         */
+        window.$biblio_to_html = function (biblio, config) {
+            if (biblio === undefined || !biblio) {
+                return ""; // empty string for no biblio
+            }
+
+            if (config && config.biblio_id_only) {
+                return escape_str(biblio.biblio_id);
+            }
+
+            var title = '<span class="biblio-title">';
+            if (biblio.title != null && biblio.title != "") {
+                title += escape_str(biblio.title);
+            } else {
+                title += _("Kein Titel");
+            }
+            title += "</span>";
+
+            // add subtitle
+            if (biblio.subtitle != null && biblio.subtitle != "") {
+                title += ' <span class="biblio-subtitle">' + escape_str(biblio.subtitle) + "</span>";
+            }
+
+            // set title as link
+            if (config && config.link) {
+                if (config.link === "marcdetail") {
+                    title = '<a href="/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "labeled_marc") {
+                    title = '<a href="/cgi-bin/koha/opac-labeledMARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "isbd") {
+                    title = '<a href="/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else {
+                    title = '<a href="/cgi-bin/koha/opac-detail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                }
+            }
+
+            // add medium
+            if (biblio.medium != null && biblio.medium != "") {
+                title += ' <span class="biblio-medium">' + escape_str(biblio.medium) + "</span>";
+            }
+
+            // add part numbers/names
+            let part_numbers = typeof biblio.part_number === "string" ? biblio.part_number.split("|") : [];
+            let part_names = typeof biblio.part_name === "string" ? biblio.part_name.split("|") : [];
+            let i = 0;
+            while (part_numbers[i] || part_names[i]) {
+                if (part_numbers[i]) {
+                    title += ' <span class="part-number">' + escape_str(part_numbers[i]) + "</span>";
+                }
+                if (part_names[i]) {
+                    title += ' <span class="part-name">' + escape_str(part_names[i]) + "</span>";
+                }
+                i++;
+            }
+
+            return title;
+        };
+    })();
+</script>
+
 
  
 
@@ -1621,224 +3306,182 @@ $(document).ready(function() {
     var flatpickr_timeformat_string = "H:i";
     var flatpickr_timeformat = true;
     var flatpickr_dateformat_string = "";
+    var delimter = "";
+    var altinput_dateformat = "";
     switch ( dateformat_pref ){
         case "us":
             flatpickr_dateformat_string = "m/d/Y";
+            altinput_dateformat = 'mm/dd/yyyy';
+            delimiter = "/";
             break;
         case "metric":
             flatpickr_dateformat_string = "d/m/Y";
+             altinput_dateformat = 'dd/mm/yyyy';
+             delimiter = "/";
             break;
         case "dmydot":
             flatpickr_dateformat_string = "d.m.Y";
+            altinput_dateformat = 'dd/mm/yyyy';
+            delimiter = ".";
             break;
         default:
             flatpickr_dateformat_string = "Y-m-d";
-    }
-
-    function get_dateformat_str(dateformat) {
-        var dateformat_str;
-        if (dateformat == 'us') {
-            dateformat_str = 'mm/dd/yyyy';
-        } else if (dateformat == 'metric') {
-            dateformat_str = 'dd/mm/yyyy';
-        } else if (dateformat == 'iso') {
-            dateformat_str = 'yyyy-mm-dd';
-        } else if (dateformat == 'dmydot') {
-            dateformat_str = 'dd.mm.yyyy';
-        }
-        return dateformat_str;
+            altinput_dateformat = 'yyyy/mm/dd';
+            delimiter = "-";
     }
 </script>
-<script src="/opac-tmpl/lib/flatpickr/flatpickr.min_22.1132006.js"></script>
+<script src="/opac-tmpl/lib/flatpickr/flatpickr.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/maskito/maskito.core_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/maskito/maskito.kit_25.1111000.js"></script>
 <script>
     flatpickr.l10ns.default.weekdays = flatpickr_weekdays;
-    flatpickr.l10ns.default.months   = flatpickr_months;
+    flatpickr.l10ns.default.months = flatpickr_months;
     flatpickr.setDefaults({
         dateFormat: "Y-m-d",
         altInput: true,
         allowInput: true,
         altFormat: flatpickr_dateformat_string,
-        altInputClass: 'flatpickr-input',
+        altInputClass: "flatpickr-input",
         nextArrow: '<i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i>',
         prevArrow: '<i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i>',
         time_24hr: flatpickr_timeformat,
         locale: {
-            "firstDayOfWeek": calendarFirstDayOfWeek
+            firstDayOfWeek: calendarFirstDayOfWeek,
         },
-        onReady: function( selectedDates, dateStr, instance ){
+        onReady: function (selectedDates, dateStr, instance) {
             /* When flatpickr instance is created, automatically append a "clear date" link */
-            if( $(instance.input).hasClass("futuredate") ){
+            if ($(instance.input).hasClass("futuredate")) {
                 instance.set("minDate", new Date().fp_incr(1));
             }
-            if( $(instance.input).hasClass("pastdate") ){
+            if ($(instance.input).hasClass("pastdate")) {
                 instance.set("maxDate", new Date().fp_incr(-1));
             }
-            $(instance.input).find('~input.flatpickr:first')
+            $(instance.input)
+                .find("~input.flatpickr:first")
                 /* Add a wrapper element so that we can prevent the clear button from wrapping */
                 .wrap("<span class='flatpickr_wrapper'></span>")
-                .after( $("<a/>")
-                    .attr("href","#")
-                    .addClass("clear_date")
-                    .on("click", function(e){
-                        e.preventDefault();
-                        instance.clear();
-                    })
-                    .addClass("fa fa-fw fa-remove")
-                    .attr("aria-hidden", true)
-                    .attr("aria-label", _("Datum löschen") )
-                ).keydown(function(e) {
-                    var key = (event.keyCode ? event.keyCode : event.which);
-                    if ( key == 40 ) {
-                        instance.set('allowInput',false);
+                .after(
+                    $("<a/>")
+                        .attr("href", "#")
+                        .addClass("clear_date")
+                        .on("click", function (e) {
+                            e.preventDefault();
+                            instance.clear();
+                        })
+                        .addClass("fa fa-fw fa-times")
+                        .attr("aria-hidden", false)
+                        .attr("aria-label", _("Datum löschen"))
+                )
+                .keydown(function (e) {
+                    var key = event.keyCode ? event.keyCode : event.which;
+                    if (key == 40) {
+                        instance.set("allowInput", false);
                     }
                 });
-        },
-        onClose: function( selectedDates, dateText, instance) {
-            validate_date( dateText, instance );
+
+            /* When flatpickr instance is ready, add maskito input mask */
             var thisInput = instance.input;
-            if ( thisInput.hasAttribute('data-start_for') ) {
-                var endPicker = document.querySelector("#"+thisInput.dataset.start_for)._flatpickr;
-                endPicker.set('minDate', selectedDates[0]);
+            let options = maskitoDateOptionsGenerator({
+                mode: altinput_dateformat,
+                separator: delimiter,
+                overwriteMode: "replace",
+            });
+
+            new Maskito(instance.altInput, options);
+        },
+        onClose: function (selectedDates, dateText, instance) {
+            var thisInput = instance.input;
+            if (thisInput.hasAttribute("data-start_for")) {
+                var endPicker = document.querySelector("#" + thisInput.dataset.start_for)._flatpickr;
+                endPicker.set("minDate", selectedDates[0]);
             }
         },
     });
 
-    var MSG_PLEASE_ENTER_A_VALID_DATE = ( _("Bitte geben Sie ein gültiges Datum (%s) ein.") );
+    var MSG_PLEASE_ENTER_A_VALID_DATE = _("Bitte geben Sie ein gültiges Datum ein (Format: %s).");
 
-    function is_valid_date(date) {
-        // An empty string is considered as a valid date for convenient reasons.
-        if (date === '') return 1;
-        var dateformat = flatpickr_dateformat_string;
-        switch ( dateformat_pref ){
-            case "us":
-                flatpickr_dateformat_string = "m/d/Y";
-                break;
-            case "metric":
-                flatpickr_dateformat_string = "d/m/Y";
-                break;
-            case "dmydot":
-                flatpickr_dateformat_string = "d.m.Y";
-                break;
-            default:
-                flatpickr_dateformat_string = "Y-m-d";
-        }
-        try {
-            flatpickr.parseDate(date, dateformat);
-        } catch (e) {
-            return 0;
-        }
-        return 1;
-    }
+    $(document).ready(function () {
+        $(".flatpickr").each(function () {
+            let options = {};
+            let refresh_max_date = 0;
+            let disable_buttons = [];
 
-    function validate_date(dateText, inst) {
-        if (!is_valid_date(dateText)) {
-            var dateformat_str = get_dateformat_str( dateformat_pref );
-            alert(MSG_PLEASE_ENTER_A_VALID_DATE.format(dateformat_str));
-            inst.clear();
-        }
-    }
+            if ($(this).data("flatpickr-futureinclusive") === true || $(this).data("flatpickr-futuredate") === true) {
+                let original_date = $(this).val();
+                if (original_date) {
+                    original_date = flatpickr.parseDate(original_date, "Y-m-d").getTime();
+                    let tomorrow = new Date().fp_incr(1).getTime();
 
-        $(document).ready(function(){
-            $(".flatpickr").each(function(){
-                let options = {};
-                let refresh_max_date = 0;
-                let disable_buttons = [];
-
-                if( $(this).data("flatpickr-futureinclusive") === true
-                 || $(this).data("flatpickr-futuredate") === true ) {
-                    let original_date = $(this).val();
-                    if ( original_date ) {
-                        original_date = Date_from_syspref( original_date ).getTime();
-                        let tomorrow = new Date().fp_incr(1).getTime();
-
-                        options['enable'] = [function(date){
+                    options["enable"] = [
+                        function (date) {
                             date = date.getTime();
-                            if ( date == original_date ) return true;
-                            if ( date >= tomorrow)       return true;
-                        }];
-                    }
-                    else {
-                        if( $(this).data("flatpickr-futureinclusive") === true ) {
-                            options['minDate'] = new Date().setHours(00, 00, 00, 00);
-                        } else {
-                            options['minDate'] = new Date().fp_incr(1);
-                        }
-                    }
-
-                    disable_buttons.push(0); /* Yesterday */
-
-                    if ( $(this).data("flatpickr-futuredate") === true ) {
-                        disable_buttons.push(1); /* Today */
+                            if (date == original_date) return true;
+                            if (date >= tomorrow) return true;
+                        },
+                    ];
+                } else {
+                    if ($(this).data("flatpickr-futureinclusive") === true) {
+                        options["minDate"] = new Date().setHours(00, 00, 00, 00);
+                    } else {
+                        options["minDate"] = new Date().fp_incr(1);
                     }
                 }
-                if( $(this).data("flatpickr-pastinclusive") === true ) {
-                    options['maxDate'] = new Date(); /* Not today or hh:mm will be 00:00 */
-                    refresh_max_date = 1;
-                    disable_buttons.push(2); /* Tomorrow */
-                }
-                if( $(this).data("flatpickr-pastdate") === true ) {
-                    options['maxDate'] = new Date().fp_incr(-1).setHours(23, 59, 00, 00);
+
+                disable_buttons.push(0); /* Yesterday */
+
+                if ($(this).data("flatpickr-futuredate") === true) {
                     disable_buttons.push(1); /* Today */
-                    disable_buttons.push(2); /* Tomorrow */
                 }
-                if ( $(this).data('flatpickr-enable-time') === true ) {
-                    options['enableTime'] = true;
-                    options['dateFormat'] = flatpickr_dateformat_string + " " + flatpickr_timeformat_string;
-                }
+            }
+            if ($(this).data("flatpickr-pastinclusive") === true) {
+                options["maxDate"] = new Date(); /* Not today or hh:mm will be 00:00 */
+                refresh_max_date = 1;
+                disable_buttons.push(2); /* Tomorrow */
+            }
+            if ($(this).data("flatpickr-pastdate") === true) {
+                options["maxDate"] = new Date().fp_incr(-1).setHours(23, 59, 00, 00);
+                disable_buttons.push(1); /* Today */
+                disable_buttons.push(2); /* Tomorrow */
+            }
+            if ($(this).data("flatpickr-enable-time") === true) {
+                options["enableTime"] = true;
+                options["dateFormat"] = flatpickr_dateformat_string + " " + flatpickr_timeformat_string;
+            }
 
-                let fp = $(this).flatpickr(options);
+            let fp = $(this).flatpickr(options);
 
-                $(disable_buttons).each(function(index, value){
-                    $(fp.calendarContainer).find(".shortcut-buttons-flatpickr-button[data-index='"+value+"']").prop("disabled", "disabled");
-                });
+            $(disable_buttons).each(function (index, value) {
+                $(fp.calendarContainer)
+                    .find(".shortcut-buttons-flatpickr-button[data-index='" + value + "']")
+                    .prop("disabled", "disabled");
+            });
 
-                if ( refresh_max_date ) {
-                    /* Refresh the maxDate every 30 secondes to make sure the user will not
+            if (refresh_max_date) {
+                /* Refresh the maxDate every 30 secondes to make sure the user will not
                        be stuck with the minute passed.
                        Adding 1 minute to not introduce a gap.
                        Example: last update at 40s, a new minute passed at 00.
                        Between 00 and 10s the user won't be able click 'Today'.
                     */
-                    setInterval(() => {
-                        let now = new Date();
-                        fp.set("maxDate", now.setMinutes(now.getMinutes() + 1));
-                    }, 30000);
-                }
-            });
+                setInterval(() => {
+                    let now = new Date();
+                    fp.set("maxDate", now.setMinutes(now.getMinutes() + 1));
+                }, 30000);
+            }
         });
-
+    });
 </script>
 
  
 
-<script src="/opac-tmpl/lib/jquery/plugins/jquery.dataTables.min_22.1132006.js"></script>
-<script src="/opac-tmpl/lib/jquery/plugins/dataTables.responsive.min_22.1132006.js"></script>
-<script>
-    var MSG_DT_FIRST = _("Erste");
-    var MSG_DT_LAST = _("Letzte");
-    var MSG_DT_NEXT = _("Weiter");
-    var MSG_DT_PREVIOUS = _("Zurück");
-    var MSG_DT_EMPTY_TABLE = _("Keine Daten verfügbar");
-    var MSG_DT_INFO = _("Zeige _START_ bis _END_ von _TOTAL_");
-    var MSG_DT_INFO_EMPTY = _("Keine Einträge anzuzeigen");
-    var MSG_DT_INFO_FILTERED = _("(Auswahl von _MAX_ Einträgen)");
-    var MSG_DT_LENGTH_MENU = _("Zeige _MENU_ Einträge");
-    var MSG_DT_LOADING_RECORDS = _("Lädt...");
-    var MSG_DT_PROCESSING = _("Lädt...");
-    var MSG_DT_SEARCH = _("Suche:");
-    var MSG_DT_ZERO_RECORDS = _("Keine übereinstimmenden Datensätze gefunden");
-    var MSG_DT_COPY_TO_CLIPBOARD = _("In Zwischenablage kopieren");
-    var MSG_DT_COPY_KEYS = _("Drücken Sie <i>Strg</i> oder <i>⌘</i> + <i>C</i> um die Daten aus der Tabelle<br>in Ihre Zwischenablage zu kopieren.<br><br>Um Abzubrechen, klicken Sie diese Nachricht an oder drücken Sie Escape.");
-    var MSG_DT_COPIED_ROWS = _("%d Zeilen in Zwischenablage kopiert");
-    var MSG_DT_COPIED_ONE_ROW = _("Eine Zeile in Zwischenablage kopiert");
-    var MSG_CLEAR_FILTER = _("Filter löschen");
-    var MSG_DT_ALL = _("Alle");
-    var CONFIG_EXCLUDE_ARTICLES_FROM_SORT = _("ein eine einer eines einem einen der die das");
-</script>
-<script src="/opac-tmpl/bootstrap/js/datatables_buttons_shim_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/datatables_22.1132006.js"></script>
+<script src="/opac-tmpl/lib/datatables/datatables.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/datatables_25.1111000.js"></script>
 
+ <script src="/opac-tmpl/bootstrap/js/LMSResponsiveChildRow_25.1111000.js"></script>
  
+ <script>
+        const tab = "";
+    </script>
  <script>
         var AR_CAPTION_COUNT = _("(%s gesamt)");
 
@@ -1847,16 +3490,17 @@ $(document).ready(function() {
             if( tableId == "checkoutst" ){
                 $(".dt-buttons").append("<button type=\"button\" class=\"dt-button buttons-ical\" id=\"buttons-ics\">iCal</button> ");
                 
-                    $(".dt-buttons").append("<button id=\"renewselected_link\" class=\"dt-button buttons-renew\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> "+_("Markierte verlängern")+"</button> <button id=\"renewall_link\" class=\"dt-button buttons-renewall\"><span class=\"fa-stack\"><i class=\"fa fa-check fa-stack-1x\" aria-hidden=\"true\"></i><i class=\"fa fa-check fa-stack-1x\" aria-hidden=\"true\"></i></span> "+_("Alle verlängern")+"</button>");
-                
             }
         }
         $(document).ready(function(){
-            var tab = $(location).attr('hash');
-            if ( tab.length ) {
-                $("#opac-user-views a[href='" + tab + "']").tab("show");
+            if (tab){
+                $(`#opac-user-views a[href='#${tab}_panel']`).tab("show");
             }
-            $('#opac-user-article-requests caption .count').html(AR_CAPTION_COUNT.format(''));
+            if( $("#opac-user-views .tab-pane.active").length < 1 ){
+                $("#opac-user-views a:first").tab("show");
+            }
+
+            $('#article-requests-table caption .count').html(AR_CAPTION_COUNT.format(''));
 
             $(".modal-nojs").addClass("modal").addClass("hide").removeClass("modal-nojs");
 
@@ -1865,7 +3509,6 @@ $(document).ready(function() {
                 var hold_title = $(this).data("title");
                 var reserve_id = $(this).data("reserve_id");
                 confirmModal( hold_title, _("Sind Sie sicher, dass Sie diese Vormerkung stornieren möchten?"), _("Ja, Vormerkung stornieren"), _("Nein, Vormerkung nicht stornieren"), function( result ){
-                        $("#bootstrap-confirm-box-modal").remove()
                         if( result ){
                             $("#delete_hold_" + reserve_id ).submit();
                         }
@@ -1878,7 +3521,6 @@ $(document).ready(function() {
                 var hold_title = $(this).data("title");
                 var reserve_id = $(this).data("reserve_id");
                 confirmModal( hold_title, _("Sind Sie sicher, dass Sie die Stornierung dieser Vormerkung anfragen möchten?"), _("Ja"), _("Nein"), function( result ){
-                        $("#bootstrap-confirm-box-modal").remove()
                         if( result ){
                             $("#req_cancel_hold_" + reserve_id ).submit();
                         }
@@ -1886,28 +3528,29 @@ $(document).ready(function() {
                 );
             });
 
-            $(".btn-delete-article-request").on("click", function(e){
+            $("#article-requests-table").on("click", ".btn-delete-article-request", function(e){
                 e.preventDefault();
                 var article_request = $(this).data("title");
                 var article_request_id = $(this).data("article-request_id");
                 (function(row){
                     var doCancel = function( result ){
-                        $("#bootstrap-confirm-box-modal").remove();
                         if( result ){
                             $.ajax({
                                 type: "DELETE",
                                 url: '/api/v1/public/patrons/'+borrowernumber+'/article_requests/'+article_request_id+'?cancellation_reason=OPAC',
                                 success: function( data ) {
-                                    row.parents('tr').hide({
+                                    $("#article_" + article_request_id ).hide({
                                         duration: 'slow',
                                         complete: function() {
-                                            var ar_tab = $('a[href="#opac-user-article-requests"');
+                                            $(this).siblings(".child").hide();
+                                            var ar_tab = $('a[href="#opac-user-article-requests_panel"');
                                             var ar_table = $('#article-requests-table');
                                             var ar_length = $('tbody tr:visible', ar_table).length;
                                             var ar_count = $('caption .count', ar_table);
 
                                             ar_tab.html(ar_tab.html().replace(/\(\d+\)/, '('+ar_length+')'));
                                             ar_count.html(AR_CAPTION_COUNT.format(ar_length));
+
                                         }
                                     });
                                 }
@@ -1929,11 +3572,13 @@ $(document).ready(function() {
                 var reserve_id = $(this).data("reserve_id");
                 $("#suspendHoldReserveId").val( reserve_id );
                 $("#suspendHoldTitle").html( "<em>" + title + "</em>" );
+                $("#suspendHoldTitle").prop("hidden", false);
                 $("#suspendHoldModal").modal("show");
             });
 
             $("#suspendHoldModal").on("hidden.bs.modal", function(){
                 $("#suspendHoldTitle").html("");
+                $("#suspendHoldTitle").prop("hidden", true);
                 $("#suspendHoldReserveId").val("");
                 suspend_until_date.clear();
             });
@@ -1943,7 +3588,6 @@ $(document).ready(function() {
                 var title = _("Sind Sie sicher, dass Sie alle Vormerkungen aussetzen möchten?");
                 var body = _("Alle Vormerkungen werden ausgesetzt.");
                 confirmModal( body, title, _("Ja, alle Vormerkungen aussetzen"), "", function( result ){
-                        $("#bootstrap-confirm-box-modal").remove()
                         if( result ){
                             $("#suspend_all_holds").submit();
                         }
@@ -1956,7 +3600,6 @@ $(document).ready(function() {
                 var title = _("Sind Sie sicher, dass Sie alle ausgesetzten Vormerkungen wieder aktivieren möchten?");
                 var body = _("Alle Vormerkungen werden wieder aktiviert.");
                 confirmModal( body, title, _("Ja, alle Vormerkungen reaktivieren"), _("Nein, Vormerkungen nicht reaktivieren"), function( result ){
-                        $("#bootstrap-confirm-box-modal").remove()
                         if( result ){
                             $("#resume_all_holds").submit();
                         }
@@ -1964,95 +3607,63 @@ $(document).ready(function() {
                 );
             });
 
-            const export_format_spreadsheet = ButtonsShim.export_format_spreadsheet;
-            
-            var parseBookingDateAttribute = function(value) {
-                if (!value) {
-                    return null;
-                }
 
+            // LMS: booking status derivation for the OPAC bookings tab.
+            // The backend ships raw `status` ("new") on each row; we refine
+            // it to active/pending/expired based on start/end date attrs.
+            var parseBookingDateAttribute = function(value) {
+                if (!value) { return null; }
                 var trimmed = value.trim();
                 var normalized = trimmed.indexOf('T') !== -1 ? trimmed : trimmed.replace(' ', 'T');
                 var parsed = new Date(normalized);
-
-                if (!isNaN(parsed.getTime())) {
-                    return parsed;
-                }
-
+                if (!isNaN(parsed.getTime())) { return parsed; }
                 var fallback = new Date(trimmed.split(' ')[0]);
                 return isNaN(fallback.getTime()) ? null : fallback;
             };
 
             var normalizeBookingDateOnly = function(value) {
-                if (!value) {
-                    return null;
-                }
-
+                if (!value) { return null; }
                 var dateObject = value instanceof Date ? value : parseBookingDateAttribute(value);
-                if (!dateObject || isNaN(dateObject.getTime())) {
-                    return null;
-                }
-
-                return new Date(
-                    dateObject.getFullYear(),
-                    dateObject.getMonth(),
-                    dateObject.getDate()
-                );
+                if (!dateObject || isNaN(dateObject.getTime())) { return null; }
+                return new Date(dateObject.getFullYear(), dateObject.getMonth(), dateObject.getDate());
             };
 
             var bookingStatusLabelMap = {
                 active: _("Aktiv"),
-                pending: _("Offen"),
+                pending: _("Ausstehend"),
                 expired: _("Abgelaufen"),
                 new: _("Neu")
             };
 
             var bookingStatusBadgeClassMap = {
-                active: 'badge-primary',
-                pending: 'badge-warning',
-                expired: 'badge-secondary',
-                new: 'badge-info'
+                active: 'text-bg-primary',
+                pending: 'text-bg-warning',
+                expired: 'text-bg-secondary',
+                new: 'text-bg-info'
             };
 
             var deriveBookingStatus = function(rawStatus, startAttr, endAttr) {
-                if (!rawStatus) {
-                    return 'unknown';
-                }
-
-                if (rawStatus !== 'new') {
-                    return rawStatus;
-                }
+                if (!rawStatus) { return 'unknown'; }
+                if (rawStatus !== 'new') { return rawStatus; }
 
                 var today = normalizeBookingDateOnly(new Date());
                 var startDate = normalizeBookingDateOnly(startAttr);
                 var endDate = normalizeBookingDateOnly(endAttr);
 
-                if (endDate && today && endDate < today) {
-                    return 'expired';
-                }
-
-                if (startDate && today && startDate > today) {
-                    return 'pending';
-                }
-
+                if (endDate && today && endDate < today) { return 'expired'; }
+                if (startDate && today && startDate > today) { return 'pending'; }
                 if (startDate && today) {
-                    if (!endDate || endDate >= today) {
-                        return 'active';
-                    }
+                    if (!endDate || endDate >= today) { return 'active'; }
                 }
-
                 if (!startDate && endDate && today) {
                     return endDate < today ? 'expired' : 'active';
                 }
-
                 return 'new';
             };
 
             var updateBookingRowStatus = function($row) {
                 var statusCell = $row.find('td.status');
-                if (!statusCell.length) {
-                    return 'unknown';
-                }
+                if (!statusCell.length) { return 'unknown'; }
 
                 var rawStatus = statusCell.attr('data-raw-status') || statusCell.attr('data-status') || '';
                 if (rawStatus !== 'new') {
@@ -2072,7 +3683,7 @@ $(document).ready(function() {
                     var badgeClass = bookingStatusBadgeClassMap[derivedStatus] || bookingStatusBadgeClassMap.new;
 
                     badge
-                        .removeClass('badge-primary badge-secondary badge-success badge-info badge-warning badge-danger')
+                        .removeClass('text-bg-primary text-bg-secondary text-bg-success text-bg-info text-bg-warning text-bg-danger')
                         .addClass(badgeClass)
                         .text(label);
                 }
@@ -2081,7 +3692,6 @@ $(document).ready(function() {
             };
 
             var dTables = $("#checkoutst,#holdst,#overduest,#opac-user-relative-issues-table,#divibibcheckoutst,#opac-user-bookings-table");
-
             dTables.each(function(){
                 var $table = $(this);
                 var tableId = $table.attr("id");
@@ -2092,30 +3702,32 @@ $(document).ready(function() {
                 }
                 var defaultOrder = isBookingsTable ? [[3, 'asc'], [4, 'asc']] : [[ psortIndex, 'asc' ]];
 
-                var config = {
-                    "sorting": defaultOrder,
-                    "order": defaultOrder,
-                    "dom": '<"top"<"table_entries"><"table_controls"fB>>t',
-                    "columnDefs": [
-                        { "targets": [ "nosort" ],"sortable": false,"searchable": false },
-                        { "type": "anti-the", "targets" : [ "anti-the" ] },
-                        { "visible": false, "targets" : [ "hidden" ] },
-                        { "responsivePriority":  1, "className": 'all', "targets": ["titlecol"] },
-                        { "responsivePriority":  2, "targets": ["renewcol"] },
-                        { "responsivePriority":  3, "targets": ["duedatecol"] },
-                        { "responsivePriority":  4, "targets": ["jacketcol"] },
-                        { "className": 'dtr-control', "orderable": false, "targets": -1 },
+                var initializedTable = $table.on("init.dt", function() {
+                        tableInit( $(this).attr("id") );
+                    })
+                    .kohaTable({
+                    order: defaultOrder,
+                    dom: '<"top"<"table_entries"><"table_controls"fB>>t',
+                    columnDefs: [
+                        { visible: false, "targets" : [ "hidden" ] },
+                        /* Collapse order for narrow screens. Title already carries the
+                           "all" class so it never collapses; these keep the actions and
+                           the due date visible next. Classes absent from a given table
+                           simply do not match, so this is safe for the shared config. */
+                        { responsivePriority: 2, targets: ["renewcol"] },
+                        { responsivePriority: 3, targets: ["duedatecol"] },
+                        { responsivePriority: 4, targets: ["jacketcol"] },
+                        { className: 'dtr-control', orderable: false, targets: -1 }
                     ],
-                    "language": {
-                        "search": "_INPUT_",
-                        "searchPlaceholder": _("Suche")
+                    language: {
+                        search: "_INPUT_",
+                        searchPlaceholder: _("Suche")
                     },
-                    "autoWidth": false,
-                    "responsive": {
+                    responsive: {
                         details: {
                             type: 'column',
                             target: -1,
-                            display: $.fn.dataTable.Responsive.display.childRowImmediate
+                            display: $.fn.dataTable.Responsive.display.childRowImmediateOrNone
                         }
                     },
                     buttons: [
@@ -2124,52 +3736,19 @@ $(document).ready(function() {
                         {
                             extend: "print",
                             exportOptions: {
-                                /* Print view should show all columns (even invisible ones) unless they are .noExport */
-                                columns: ":not(.noExport)"
+                                /* Print view should show all columns (even invisible ones) unless they are .no-export */
+                                columns: ":not(.no-export)"
                             }
                         },
                         {
                             extend: "csv",
                             exportOptions: {
-                                /* CSV export should include all columns (even invisible ones) unless they are .noExport */
-                                columns: ":not(.noExport)",
-                                format:  export_format_spreadsheet
+                                /* CSV export should include all columns (even invisible ones) unless they are .no-export */
+                                columns: ":not(.no-export)"
                             }
                         }
                     ]
-                };
-
-                if (isBookingsTable) {
-                    config.dom = '<"top"<"table_entries"><"table_controls"fB>>t<"bottom"ip>';
-                    config.paging = true;
-                    config.pageLength = 20;
-                    config.drawCallback = function() {
-                        var apiTable = $(this).DataTable();
-                        apiTable.rows({ page: 'current' }).every(function() {
-                            updateBookingRowStatus($(this.node()));
-                        });
-
-                        /* Apply Bootstrap pagination classes */
-                        $(this).closest('.dataTables_wrapper').find('.dataTables_paginate').addClass('pagination');
-                        $('.paginate_button').each(function() {
-                            $(this).addClass('page-link');
-                            if (!$(this).parent().hasClass('page-item')) {
-                                $(this).wrap('<li class="page-item"></li>');
-                            }
-                            if ($(this).hasClass('current')) {
-                                $(this).parent().addClass('active');
-                            }
-                            if ($(this).hasClass('disabled')) {
-                                $(this).parent().addClass('disabled');
-                            }
-                        });
-                    };
-                }
-
-                var initializedTable = $table.on("init.dt", function() {
-                        tableInit( $(this).attr("id") );
-                    })
-                    .dataTable($.extend(true, {}, dataTablesDefaults, config));
+                });
 
                 if (isBookingsTable) {
                     initializedTable.DataTable().rows().every(function() {
@@ -2180,24 +3759,21 @@ $(document).ready(function() {
 
             var dataTables = $("#recalls-table,#article-requests-table");
             dataTables.each(function(){
-                $(this).dataTable($.extend(true, {}, dataTablesDefaults, {
-                    "searching": false,
-                    "paging": false,
-                    "info": false,
-                    "autoWidth": false,
-                    "responsive": {
-                        "details": { "type": 'column',"target": -1 }
+                $(this).kohaTable({
+                    searching: false,
+                    paging: false,
+                    info: false,
+                    responsive: {
+                        details: { type: "column", target: -1 },
                     },
-                    "columnDefs": [
-                        { "className": 'dtr-control', "orderable": false, "targets": -1 }
-                    ],
-                }));
+                    columnDefs: [{ className: "dtr-control", orderable: false, targets: -1 }],
+                });
             });
-            $('a[data-toggle="tab"]').on('shown.bs.tab', function (event) {
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (event) {
                 dTables.DataTable().responsive.recalc();
                 dataTables.DataTable().responsive.recalc();
 
-                // Initialize combobox for cancellation reason when bookings tab is shown
+                // LMS: initialize combobox for cancellation reason when bookings tab is shown
                 if (event.target.id === 'opac-user-bookings-tab') {
                     $("#cancellation-reason").comboBox({
                         displayProperty: 'name',
@@ -2212,27 +3788,6 @@ $(document).ready(function() {
 
             
             
-                $("#renewselected").submit(function(){
-                    valid = false;
-                    $("input[type=checkbox]").each(function(){
-                        if($(this).is(':checked')){
-                            valid = true;
-                        }
-                    });
-                    if(!valid){
-                        alert(_("Es wurde nichts ausgwählt. Bitte kreuzen Sie die Titel an, die verlängert werden sollen"));
-                    }
-                    return valid;
-                });
-                $("body").on("click","#renewselected_link",function(e){
-                    e.preventDefault();
-                    $("#renewselected").submit();
-                });
-                $("body").on("click","#renewall_link, #renewall_js",function(e){
-                    e.preventDefault();
-                    $("#renewall").submit();
-                });
-            
 
             
 
@@ -2242,10 +3797,10 @@ $(document).ready(function() {
                 $("#change-pickup-location" + hold_id ).show();
             });
 
-            if ( $('#opac-user-clubs').length ) {
-                $('#opac-user-clubs-tab-link').on('click', function() {
-                    $('#opac-user-clubs').text(_("Lädt..."));
-                    $('#opac-user-clubs').load('/cgi-bin/koha/clubs/clubs-tab.pl?borrowernumber=10000001');
+            if ( $('#opac-user-clubs_panel').length ) {
+                $('#opac-user-clubs-tab').on('click', function() {
+                    $('#opac-user-clubs_panel').text(_("Lädt..."));
+                    $('#opac-user-clubs_panel').load('/cgi-bin/koha/clubs/clubs-tab.pl?borrowernumber=10000001');
                 });
             }
 
@@ -2262,6 +3817,7 @@ $(document).ready(function() {
                 $("#addNote").val( note );
                 $("#addNoteIssueId").val( issue_id );
                 $("#addNoteTitle").text( title );
+                $("#addNoteTitle").prop("hidden", false);
                 $("#addNoteModal").modal("show");
             });
 
@@ -2275,8 +3831,14 @@ $(document).ready(function() {
 
             $("#addNoteModal").on("hidden.bs.modal", function(){
                 $("#addNoteTitle").text("");
+                $("#addNoteTitle").prop("hidden", true);
                 $("#addNote").val("");
             });
+
+            $(".dismiss-message-button").click(function(e){
+                return confirmDelete(_("Sind Sie sicher, dass Sie die Nachricht löschen möchten?"));
+            });
+
         });
 
         function submitNote( title, issue_id, note ){
@@ -2287,7 +3849,9 @@ $(document).ready(function() {
             var ajaxData = {
                 'action': 'issuenote',
                 'issue_id': issue_id,
-                'note': note
+                'note': note,
+                csrf_token: $('meta[name="csrf-token"]').attr('content'),
+                op: 'cud-add_note',
             };
 
             $.ajax({
@@ -2323,14 +3887,14 @@ $(document).ready(function() {
                     message =  "<p>" + _("Ihre Notiz über %s konnte nicht gespeichert werden.").format( em(title) ) + "</p>";
                     notebutton.text( _("Notiz hinzufügen") );
                     $("#viewnote_" + issue_id ).text( data.note );
-                    message += "<p style=\"font-weight:bold;\">" + _("Ein Fehler ist aufgetreten. Die Notiz wurde nicht gelöscht.") + "</p>";
+                    message += "<p style=\"font-weight:bold;\">" + _("Ein Fehler ist aufgetreten. Die Notiz wurde nicht gespeichert") + "</p>";
                 }
                 $("#notesaved").html(message);
             })
             .fail(function(data) {
                 $("#notesaved").removeClass("alert-info");
                 $("#notesaved").addClass("alert-error");
-                var message = "<p style=\"font-weight:bold;\">" + _("Ein Fehler ist aufgetreten. Die Notiz wurde nicht gelöscht.") + "</p>";
+                var message = "<p style=\"font-weight:bold;\">" + _("Ein Fehler ist aufgetreten. Die Notiz wurde nicht gespeichert") + "</p>";
                 $("#notesaved").html(message);
             })
             .always(function() {
@@ -2347,6 +3911,7 @@ $(document).ready(function() {
     </script>
  
  
+ <script src="/opac-tmpl/bootstrap/js/holds_25.1111000.js"></script>
 
 
  <script>
@@ -2383,10 +3948,15 @@ $(document).ready(function() {
     </script>
 
 
-    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=227";</script>
+
+
+
+    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=222";</script>
     <script type="text/javascript" src="/api/v1/contrib/eventmanagement/static/js/opac-widget-inject.js"></script>
 
 </body>
+<!-- prettier-ignore-start -->
 </html>
+<!-- prettier-ignore-end -->
 
 

@@ -9,6 +9,119 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <!-- TEMPLATE FILE: opac-account.tt -->
 
@@ -23,18 +136,23 @@
 <html lang="de-DE" class="no-js">
 <head>
 
-<title>Gebühren &rsaquo; Mediathek Remseck - Katalog</title>
+<title
+    >Ihre Gebühren &rsaquo; Mediathek Remseck Katalog</title
+>
+
 
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="Koha" /> <!-- leave this for stats -->
+<meta name="generator" content="Koha" />
+<!-- leave this for stats -->
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="/opac-tmpl/bootstrap/lib/jquery/responsive.dataTables.min_22.1132006.css" type="text/css" rel="stylesheet">
+<meta name="csrf-token" content="0000000000000000" />
+
 
 <link rel="shortcut icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 <link rel="apple-touch-icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 
- <link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.css">
+ <link type="text/css" href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.css" rel="stylesheet">
 
 
  
@@ -42,14 +160,15 @@
  
 
 
- <link href="/opac-tmpl/bootstrap/css/opac_22.1132006.css" rel="stylesheet" type="text/css">
+ <link type="text/css" href="/opac-tmpl/bootstrap/css/opac_25.1111000.css" rel="stylesheet">
 
 
 
 
- <link type="text/css" rel="stylesheet" media="print" href="/opac-tmpl/bootstrap/css/print_22.1132006.css">
+ <link type="text/css" media="print" href="/opac-tmpl/bootstrap/css/print_25.1111000.css" rel="stylesheet">
 
 
+ <!-- prettier-ignore-start -->
  <style>#logo {
     background: transparent url(/webcustom/images/LMSCloud-Logo-white.svg) no-repeat scroll 0;
     padding-top: 15px;
@@ -215,28 +334,113 @@ body {
     margin-left: auto;
     margin-right: auto;
 }</style>
+ <!-- prettier-ignore-end -->
 
 
 
- <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml">
+
+ <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml" />
  <link rel="unapi-server" type="application/xml" title="unAPI" href="https://mt-remseck.lmscloud.net/cgi-bin/koha/unapi" />
 
-<link href="/opac-tmpl/bootstrap/css/datatables_22.1132006.css" rel="stylesheet" type="text/css">
+
 <script>
     var Koha = {};
     function _(s) { return s } // dummy function for gettext
     const is_logged_in = true
 </script>
 
- <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_22.1132006.js"></script>
+ <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_25.1111000.js"></script>
 
-<script src="/opac-tmpl/bootstrap/js/Gettext_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/i18n_22.1132006.js"></script>
+<script src="/opac-tmpl/bootstrap/js/Gettext_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/i18n_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/stores_25.1111000.js"></script>
 
-<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/lib/font-awesome/css/font-awesome.min_22.1132006.css">
+<link rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/fontawesome.min_25.1111000.css" type="text/css">
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/brands.min_25.1111000.css">
+<link rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/solid.min_25.1111000.css" type="text/css">
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -275,7 +479,112 @@ body {
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -292,105 +601,133 @@ body {
 
 
 <button id="scrolltocontent">Zum Hauptinhalt springen</button>
+<!-- prettier-ignore-start -->
+<!-- closed in opac-bottom.inc -->
 <div id="wrapper">
- <div id="header-region" class="noprint">
+<!-- prettier-ignore-end -->
+<header id="header-region" class="noprint">
  <nav class="navbar navbar-expand">
  <div id="logo">
  <a class="navbar-brand" href="/cgi-bin/koha/opac-main.pl">
   Mediathek Remseck  </a>
  </div>
  
+ 
  <ul id="cart-list-nav" class="navbar-nav">
  
- <li class="divider-vertical"></li>
+ <li role="presentation" class="divider-vertical"></li>
+ 
  
  <li class="nav-item dropdown">
- <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
+ <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-fw fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
  </a>
  <div aria-labelledby="listsmenu" role="menu" class="dropdown-menu">
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem"><strong>Öffentliche Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="0" role="menuitem"><strong>Öffentliche Listen</strong></a>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="-1" role="menuitem">Berufe</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="-1" role="menuitem">Aufklärungs-Titel</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="-1" role="menuitem">#FridayTip</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Berufe</a
+                                        >
  
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="-1" role="menuitem">Dino-Bilderbücher</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Aufklärungs-Titel</a
+                                        >
  
  
  
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="0" role="menuitem"
+                                            >#FridayTip</a
+                                        >
  
- <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem">Alle anzeigen</a>
+ 
+ 
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Dino-Bilderbücher</a
+                                        >
+ 
+ 
+ 
  
  
  
  <div class="dropdown-divider"></div>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="-1" role="menuitem"><strong>Ihre Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="0" role="menuitem"><strong>Ihre Listen</strong></a>
  
  
- <a class="dropdown-item disabled" href="#" tabindex="-1" role="menuitem">Keine privaten Listen.</a>
+ <a class="dropdown-item disabled" aria-disabled="true" href="#" tabindex="0" role="menuitem">Keine privaten Listen</a>
  
- <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="-1" role="menuitem">Neue Liste</a>
+ <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="0" role="menuitem">Neue Liste</a>
  
  
- </div> <!-- / .dropdown-menu -->
- </li> <!-- / .nav-item.dropdown -->
+ </div>
+ <!-- / .dropdown-menu -->
+ </li>
+ <!-- / .nav-item.dropdown -->
  
- </ul> <!-- / .navbar-nav -->
-
+ 
+ 
+ </ul>
+ <!-- / .navbar-nav -->
+ 
+ 
  
  
  <ul id="members" class="navbar-nav">
- <li class="nav-item dropdown">
+ <li class="nav-item dropdown dropdown-menu-end">
  
  
- <a href="/cgi-bin/koha/opac-user.pl" class="dropdown-toggle" id="user-menu" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+ <a href="/cgi-bin/koha/opac-user.pl" class="nav-link dropdown-toggle" id="user-menu" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
  <i class="fa fa-user fa-icon-black fa-fw" aria-hidden="true"></i>
- <span class="userlabel">Willkommen,  <span class="patron-title">Herr</span> Max  Mustermann</span>
+ <span class="userlabel">Willkommen, Max Mustermann  Mustermann</span>
  </a>
- <a tabindex="-1" role="menuitem" class="logout js-hide" href="/cgi-bin/koha/opac-main.pl?logout.x=1"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> Abmelden</a>
+ <a tabindex="0" role="menuitem" class="logout js-hide" href="/cgi-bin/koha/opac-main.pl?logout.x=1"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> Abmelden</a>
  
  
 
  
- <div aria-labelledby="user-menu" role="menu" class="dropdown-menu dropdown-menu-right">
+ <div aria-labelledby="user-menu" role="menu" class="dropdown-menu dropdown-menu-end">
  <div id="loggedinuser-menu">
  <p>
- <a class="login-link" href="/cgi-bin/koha/opac-user.pl"><span class="loggedinusername" data-borrowernumber="10000001" data-branchcode="HST" data-categorycode="2">Benutzerkonto</span></a>
+ <a class="login-link" href="/cgi-bin/koha/opac-user.pl"
+                                        ><span
+                                            class="loggedinusername"
+                                            data-borrowernumber="10000001"
+                                            data-branchcode="HST"
+                                            data-categorycode="2"
+                                            >Benutzerkonto</span
+                                        ></a
+                                    >
  </p>
  
  <p>
- <a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" role="menuitem" tabindex="-1" title="Suchhistorie anzeigen">Suchhistorie</a>
- <span class="divider-vertical"></span>
- <a class="clearsh" href="/cgi-bin/koha/opac-search-history.pl?action=delete" title="Suchhistorie löschen"><i class="fa fa-trash" aria-hidden="true"></i> Löschen</a>
+ <a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" role="menuitem" tabindex="0" title="Suchhistorie anzeigen">Suchhistorie</a>
+ <span role="presentation" class="divider-vertical"></span>
+ <a class="clearsh submit-form-link" data-action="/cgi-bin/koha/opac-search-history.pl" data-confirmation-msg="Sind Sie sicher, dass Sie Ihre Suchhistorie löschen möchten?" data-method="post" data-op="cud-delete" href="#" title="Suchhistorie löschen"><i class="fa fa-trash-can" aria-hidden="true"></i> Löschen</a
+                                        >
  </p>
  
- <a tabindex="-1" role="menuitem" class="logout" id="logout" href="/cgi-bin/koha/opac-main.pl?logout.x=1">Abmelden</a>
+ <a tabindex="0" role="menuitem" class="logout" id="logout" href="/cgi-bin/koha/opac-main.pl?logout.x=1">Abmelden</a>
  </div>
  </div>
  
  </li>
+ <!-- Cookie consent button for non logged-in users -->
+ 
  
  </ul>
  
- </nav> <!-- /navbar -->
+ </nav>
+ <!-- /navbar -->
 
  
  <div class="container-fluid">
  <div class="row">
- <div class="col">
- 
+ <div class="col"> 
  
  <div id="opacheader">
  
@@ -406,67 +743,72 @@ body {
  </div>
  
  </div>
-  
+ 
  </div>
  </div>
  </div>
  
+</header>
+<!-- / header-region -->
 
- </div> <!-- / header-region -->
 
- 
  <div class="container-fluid">
  
  <div class="row">
  <div class="col">
  <div id="opac-main-search" class="mastheadsearch">
  
- <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform">
- <div class="form-row align-items-center">
+ <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform" role="search">
+ <div class="row gx-2">
  <div class="col-sm-auto order-2 order-sm-2">
- <select name="idx" id="masthead_search" class="form-control">
+ <label for="masthead_search" class="visually-hidden">Suche im Katalog nach:</label>
+ <select name="idx" id="masthead_search" class="form-select">
  
- <option value="">Bibliothekskatalog</option>
- 
- 
- <option value="ti">Titel</option>
+ <option value="" data-placeholder="Suche im Katalog">Bibliothekskatalog</option>
  
  
- <option value="au">Verfasser</option>
+ <option value="ti" data-placeholder="Suche nach Titel im Katalog">Titel</option>
  
  
- <option value="su">Schlagwort</option>
+ <option value="au" data-placeholder="Suche nach Verfasser im Katalog">Verfasser</option>
  
  
- <option value="nb">ISBN</option>
+ <option value="su" data-placeholder="Suche nach Schlagworten im Katalog">Schlagwort</option>
  
  
- <option value="ns">ISSN</option>
+ <option value="nb" data-placeholder="Suche nach ISBN im Katalog">ISBN</option>
  
  
- <option value="se">Reihen</option>
+ <option value="ns" data-placeholder="Suche nach ISSN im Katalog">ISSN</option>
+ 
+ 
+ <option value="se" data-placeholder="Suche nach Reihe im Katalog">Reihen</option>
  
  
  
- <option value="callnum">Signatur</option>
+ <option value="callnum" data-placeholder="Suche nach Signatur im Katalog">Signatur</option>
  
  
  </select>
- </div> <!-- /.col-sm-auto -->
+ </div>
+ <!-- /.col-sm-auto -->
 
  <div class="col order-4 order-sm-3">
  
- <input type="text" class="transl1 form-control" id="translControl1" name="q" value="" /><span id="translControl"></span>
+ <label for="translControl1" class="visually-hidden">Suche im Katalog</label>
+ <input class="transl1 form-control" id="translControl1" name="q" placeholder="Suche im Katalog" type="text" value="" /><span id="translControl"></span>
  
- </div> <!-- /.col -->
+ </div>
+ <!-- /.col -->
 
  
  <div class="col-sm col-md-3 col-lg-2 order-3 order-sm-4">
- <select name="limit" id="select_library" class="form-control">
+ <label for="select_library" class="visually-hidden">Suche im Katalog von:</label>
+ <select name="limit" id="select_library" class="form-select">
  <option value="">Alle Bibliotheken</option>
 
+ 
  <optgroup label="Bibliotheken">
-
  
  
  
@@ -503,8 +845,6 @@ body {
  <option value="branch:ARC">Stadtarchiv Remseck</option>
  
  
-
- 
  </optgroup>
  <optgroup label="Gruppen">
  
@@ -514,8 +854,10 @@ body {
  
  </optgroup>
  
- </select> <!-- /#select_library -->
- </div> <!-- /.col-sm-auto -->
+ </select>
+ <!-- /#select_library -->
+ </div>
+ <!-- /.col-sm-auto -->
  
 
  <div class="order-5 col-sm-auto">
@@ -523,14 +865,16 @@ body {
  <i class="fa fa-search" aria-hidden="true"></i>
  </button>
  </div>
-
- </div> <!-- /.form-row -->
- <input type="hidden" name="weight_search" value="1">
+ </div>
+ <!-- /.form-row -->
+ <input type="hidden" name="weight_search" value="1" />
  </form>
- 
- </div><!-- /#opac-main-search -->
- </div> <!-- /.col -->
- </div> <!-- /.row -->
+  </div
+                    ><!-- /#opac-main-search -->
+ </div>
+ <!-- /.col -->
+ </div>
+ <!-- /.row -->
  
 
  <div class="row">
@@ -551,10 +895,10 @@ body {
  Erwachsenenbibliothek</a></li>
 <li class="nav-item"><a href="/cgi-bin/koha/opac-search.pl?q=(su.phrase:(*fridaytip*))"><img src="/webcustom/images/custom/thumbs-up_6072260.png" style="vertical-align: baseline; height: 1em;">#fridaytip</a></li>
 <li class="nav-item"><i class="fa fa-info" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-entrypages.pl?page=News&shownews=1"> Aktuelles</a></li>
-<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"> Veranstaltungen</a></li>
+<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?page_id=222"> Veranstaltungen</a></li>
 
 <!--
- <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
+ <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?page_id=222"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
 -->
 
  <li class="nav-item"><a href="/cgi-bin/koha/opac-browser-asb.pl"><i class="fa fa-folder-open-o" style="color:darkblue;"></i>
@@ -575,21 +919,24 @@ body {
  
  </ul>
  
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
- 
+ </div>
+ <!-- /.row -->
+ </div>
+ <!-- /.container-fluid -->
+
+
 
  <!-- Login form hidden by default, used for modal window -->
  <div id="loginModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="modalLoginLabel" aria-hidden="true">
  <div class="modal-dialog">
  <div class="modal-content">
  <div class="modal-header">
- <h2 class="modal-title" id="modalLoginLabel">Benutzerkonto</h2>
- <button aria-label="Schließen" class="closebtn" data-dismiss="modal" type="button">
- <span aria-hidden="true">&times;</span>
- </button>
+ <h1 class="modal-title" id="modalLoginLabel">Bei Ihrem Konto anmelden</h1>
+ <button aria-label="Schließen" class="btn-close" data-bs-dismiss="modal" type="button"></button>
  </div>
  <form action="/cgi-bin/koha/opac-user.pl" method="post" name="auth" id="modalAuth">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
  <input type="hidden" name="has-search-query" id="has-search-query" value="" />
  <div class="modal-body">
  
@@ -600,15 +947,17 @@ body {
  <input type="hidden" name="koha_login_context" value="opac" />
  <fieldset class="brief">
  <div class="local-login">
- <label for="muserid">Login:</label><input type="text" id="muserid" name="userid" autocomplete="off" />
- <label for="mpassword">Passwort:</label><input type="password" id="mpassword" name="password" autocomplete="off" />
+ 
+ <label for="muserid">Ausweisnummer oder Benutzername:</label>
+<input type="text" id="muserid" name="login_userid" autocomplete="off" /> <label for="mpassword">Passwort:</label
+                                    ><input type="password" id="mpassword" name="login_password" autocomplete="off" />
  <fieldset class="action">
+ <input type="hidden" name="login_op" value="cud-login" />
  <input class="btn btn-primary" type="submit" value="Anmelden" />
  </fieldset>
  </div>
  
- <div id="nologininstructions-modal" class="nologininstructions">
- 
+ <div id="nologininstructions-modal" class="nologininstructions"> 
  
  <div id="OpacLoginInstructions">
  
@@ -622,136 +971,428 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </div>
  
  </div>
-  
+ 
  </div>
  
  
  <div id="forgotpassword-modal" class="forgotpassword">
- <a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a>
+ <p><a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a></p>
  </div>
  
  
  </fieldset>
  
  </div>
- </form> <!-- /#auth -->
- </div> <!-- /.modal-content -->
- </div> <!-- /.modal-dialog -->
- </div> <!-- /#modalAuth -->
+ </form>
+ <!-- /#auth -->
+ </div>
+ <!-- /.modal-content -->
+ </div>
+ <!-- /.modal-dialog -->
+ </div>
+ <!-- /#modalAuth -->
 
 
-<div class="main">
+
+
+
+<main class="main">
+ 
  <nav aria-label="Krümelpfad" class="breadcrumbs" id="breadcrumbs">
  <ol class="breadcrumb">
- <li class="breadcrumb-item">
- <a href="/cgi-bin/koha/opac-main.pl">Start</a>
- </li>
- <li class="breadcrumb-item">
- <a href="/cgi-bin/koha/opac-user.pl"> <span class="patron-title">Herr</span> Max  Mustermann</a>
- </li>
+ 
+ 
+ 
+ 
+ <li class="breadcrumb-item"> 
+ <a href="/cgi-bin/koha/opac-main.pl" title="Start">Start</a>
+  </li>
+ 
+
+ <li class="breadcrumb-item"> 
+ <a href="/cgi-bin/koha/opac-user.pl"> <span class="patron_title">Max </span> <span class="preferred_name">Mustermann</span> <span class="middle_name"> </span> <span class="surname"> Mustermann</span></a>
+  </li>
+ 
+
+ 
+ 
  <li class="breadcrumb-item active">
- <a href="#" aria-current="page">Gebühren und Entgelte</a>
+ <a aria-current="page" aria-disabled="true" tabindex="-1"> 
+ <span>Ihre Gebühren</span>
+  </a>
  </li>
+ 
  </ol>
- </nav> <!-- /#breadcrumbs -->
+ </nav>
+
 
  <div class="container-fluid">
  <div class="row">
  <div class="col col-lg-2 order-2 order-lg-1">
- <div id="navigation">
+ <div id="navigation"> 
+
+
+
+
+
  
+ <canvas aria-label="Anzeige des Bibliotheksausweises" data-barcode-format="CODE39" data-cardnumber="103167" id="e-card" role="button" tabindex="0">
 
+<script src="/opac-tmpl/lib/JsBarcode.all.min_25.1111000.js"></script>
+<script defer>
+    (function () {
+        "use strict";
 
+        /* eslint-disable no-underscore-dangle */
+        /* eslint-disable no-undef */
+        class ECard {
+            constructor({ entryPoint, options = {} }) {
+                const { breakpoint = 992, format, cardnumber } = options;
+                this.options = options;
+                this.format = format;
+                this.initializationError = undefined;
 
+                const loggedInUsername = document.querySelector(".loggedinusername");
+                if (!loggedInUsername) {
+                    this.initializationError = {
+                        // eslint-disable-next-line quotes
+                        message: _("Das HTML-Element der Anzeige das Benutzernamens kann nicht gefunden werden."),
+                        ref: entryPoint,
+                    };
+                    return;
+                }
 
+                this.cardnumber = cardnumber;
+                if (!this.cardnumber) {
+                    this.initializationError = {
+                        // eslint-disable-next-line quotes
+                        message: _("Die Ausweisnummer des eingeloggten Benutzers konnte nicht ermittelt werden."),
+                        ref: entryPoint,
+                    };
+                    return;
+                }
 
+                this.entryPoint = {
+                    ref: entryPoint,
+                    styles: "border: 2px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 2em 1em; background-color: #fff; position: relative; width: 100%; z-index: 100;",
+                    mediaQuery: `@media only screen and (max-aspect-ratio: 1/1) { #${entryPoint.id} { transform: rotate(-90deg) translate(25%, -75%) !important; } }`,
+                };
+                this.eCardMobile = {
+                    entryPoint: options?.entryPointMobile,
+                    ref: undefined,
+                    styles: "",
+                    // eslint-disable-next-line quotes
+                    hint: _("Bibliotheksausweis"),
+                };
+                this.modalBackdrop = {
+                    ref: undefined,
+                    styles: "cursor: pointer; display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 99;",
+                };
+
+                this.expanded = false;
+                this.isMobileView = window.innerWidth < breakpoint;
+
+                window.addEventListener(
+                    "resize",
+                    this.throttle(() => {
+                        if (this.expanded) this.collapse({ force: true });
+                        this.viewportWidth = window.innerWidth;
+                        this.isMobileView = window.innerWidth < breakpoint;
+                    })
+                );
+            }
+
+            set isMobileView(value) {
+                this._isMobileView = value;
+                this.style();
+            }
+
+            get isMobileView() {
+                return this._isMobileView;
+            }
+
+            static setStyles({ element, styles }) {
+                if (element) {
+                    element.setAttribute("style", styles);
+                }
+            }
+
+            static createElementWithAttributes({ tagName, attributes }) {
+                const element = document.createElement(tagName);
+                Object.entries(attributes).forEach(([attribute, value]) => {
+                    element.setAttribute(attribute, value);
+                });
+                return element;
+            }
+
+            throttle(callback, delay = this.options?.throttleDelay ?? 1000) {
+                let isWaiting = false;
+                let waitingArgs;
+
+                const timeoutFunc = () => {
+                    if (waitingArgs) {
+                        callback(...waitingArgs);
+                        waitingArgs = null;
+                        setTimeout(timeoutFunc, delay);
+                    } else {
+                        isWaiting = false;
+                    }
+                };
+
+                return (...args) => {
+                    if (isWaiting) {
+                        waitingArgs = args;
+                        return;
+                    }
+
+                    callback(...args);
+                    isWaiting = true;
+                    setTimeout(timeoutFunc, delay);
+                };
+            }
+
+            style() {
+                const { ref: entryPointRef, styles: entryPointStyles } = this.entryPoint;
+                const { ref: modalBackdropRef, styles: modalBackdropStyles } = this.modalBackdrop;
+                const { ref: eCardMobileRef, styles: eCardMobileStyles } = this.eCardMobile;
+
+                ECard.setStyles({
+                    element: entryPointRef,
+                    styles: `${entryPointStyles}${this.isMobileView ? "display: none;" : ""}`,
+                });
+                ECard.setStyles({ element: modalBackdropRef, styles: modalBackdropStyles });
+                if (this.eCardMobile.ref) {
+                    ECard.setStyles({
+                        element: eCardMobileRef,
+                        styles: eCardMobileStyles,
+                    });
+                }
+            }
+
+            addModalBackdrop() {
+                const { styles } = this.modalBackdrop;
+                const ref = ECard.createElementWithAttributes({
+                    tagName: "div",
+                    attributes: { id: "e-card-modal-backdrop", style: styles },
+                });
+                this.entryPoint.ref.insertAdjacentElement("afterend", ref);
+                this.modalBackdrop.ref = ref;
+            }
+
+            addECardMobile() {
+                const { styles, entryPoint } = this.eCardMobile;
+                const eCardMobileButton = ECard.createElementWithAttributes({
+                    tagName: "li",
+                    attributes: {
+                        class: "nav-item",
+                        style: styles,
+                    },
+                });
+                const eCardMobileAnchor = ECard.createElementWithAttributes({
+                    tagName: "a",
+                    attributes: {
+                        href: "#",
+                        "aria-label": "e-card",
+                        id: "e-card-mobile",
+                        role: "button",
+                    },
+                });
+                const barcodeIcon = ECard.createElementWithAttributes({
+                    tagName: "i",
+                    attributes: {
+                        class: "fa fa-barcode fa-icon-black",
+                        "aria-hidden": "true",
+                        id: "e-card-mobile-icon",
+                    },
+                });
+
+                eCardMobileAnchor.addEventListener("keydown", e => {
+                    if (e.code === "Space") {
+                        e.preventDefault();
+                    }
+                });
+                eCardMobileAnchor.addEventListener("click", e => {
+                    e.preventDefault();
+                    this.expand(e);
+                });
+                eCardMobileButton.addEventListener("keyup", e => {
+                    if (["Enter", "Space"].includes(e.code)) {
+                        this.expand(e);
+                    }
+                });
+
+                const mobileHint = document.createTextNode(` ${this.eCardMobile.hint}`);
+                eCardMobileAnchor.appendChild(barcodeIcon);
+                eCardMobileAnchor.appendChild(mobileHint);
+                eCardMobileButton.appendChild(eCardMobileAnchor);
+                entryPoint.appendChild(eCardMobileButton);
+                this.eCardMobile.ref = eCardMobileButton;
+            }
+
+            expand(e) {
+                const shouldExpand = ["e-card", "e-card-mobile", "e-card-mobile-icon"].includes(e.target.id) && !this.expanded;
+
+                if (shouldExpand) {
+                    const { ref } = this.modalBackdrop;
+                    ref.style.display = "block";
+                    const mediaQuery = `<style id="e-card-media-queries">${this.entryPoint.mediaQuery}</style>`;
+                    this.entryPoint.ref.insertAdjacentHTML("afterend", mediaQuery);
+                    const styles = `${this.entryPoint.styles} position: fixed; top: 50%;left: 50%; width: 85.60mm; height: 53.98mm; transform: translate(-50%, -50%); background-color: white; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);`;
+                    ECard.setStyles({ element: this.entryPoint.ref, styles });
+                    this.entryPoint.ref.role = "dialog";
+                    this.entryPoint.ref.focus();
+
+                    this.expanded = true;
+                }
+            }
+
+            collapse({ e, force = false }) {
+                const shouldCollapse = force || (["e-card-modal-backdrop", "e-card"].includes(e?.target.id) && this.expanded);
+
+                if (shouldCollapse) {
+                    const { ref } = this.modalBackdrop;
+                    ref.style.display = "none";
+                    document.getElementById("e-card-media-queries").remove();
+                    ECard.setStyles({
+                        element: this.entryPoint.ref,
+                        styles: this.entryPoint.styles,
+                    });
+                    this.entryPoint.ref.role = "button";
+
+                    if (this.isMobileView && !force) {
+                        this.eCardMobile.ref.firstElementChild.focus();
+                    }
+
+                    this.expanded = false;
+                }
+            }
+
+            render() {
+                if (this.initializationError) {
+                    this.initializationError.ref.style.display = "none";
+                    // eslint-disable-next-line no-console
+                    console.error(this.initializationError.message);
+                    return;
+                }
+
+                this.addECardMobile();
+                this.addModalBackdrop();
+                this.style();
+                JsBarcode(this.entryPoint.ref, this.cardnumber, {
+                    format: this.format || "CODE39",
+                    width: 2,
+                    height: 55,
+                    displayValue: true,
+                });
+
+                const { ref } = this.entryPoint;
+                const { ref: modalBackdropRef } = this.modalBackdrop;
+                const collapseFn = e => {
+                    e.preventDefault();
+                    this.collapse({ e });
+                    this.style();
+                };
+
+                ref.addEventListener("keydown", e => {
+                    if (e.code === "Space") {
+                        e.preventDefault();
+                    }
+                });
+                ref.addEventListener("click", this.expand.bind(this));
+                ref.addEventListener("keyup", e => {
+                    e.preventDefault();
+                    if (this.expanded) {
+                        if (["Escape"].includes(e.code)) {
+                            collapseFn(e);
+                        }
+                        return;
+                    }
+                    if (["Enter", "Space"].includes(e.code)) {
+                        this.expand(e);
+                    }
+                });
+                modalBackdropRef.addEventListener("click", collapseFn);
+            }
+        }
+
+        const entryPoint = document.getElementById("e-card");
+        const { barcodeFormat, cardnumber } = entryPoint.dataset;
+
+        const entryPointMobile = document.getElementById("moresearches");
+
+        if (entryPoint) {
+            const eCard = new ECard({
+                entryPoint,
+                options: {
+                    entryPointMobile,
+                    format: barcodeFormat,
+                    cardnumber,
+                    throttleDelay: 150,
+                },
+            });
+            eCard.render();
+        }
+    })();
+</script>
+</canvas
+        >
  
  <div id="usermenu">
 
+
  <div id="menu">
  <ul>
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-user.pl">Zusammenfassung</a></li>
+ <li > <a href="/cgi-bin/koha/opac-user.pl">Zusammenfassung</a></li>
 
- 
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-user-recommendations.pl">Empfehlungen</a></li>
  
 
  
- 
- <li class="active">
- 
- <a href="/cgi-bin/koha/opac-account.pl">Gebühren</a></li>
+ <li > <a href="/cgi-bin/koha/opac-user-recommendations.pl">Empfehlungen</a></li>
  
 
  
- <li>
+ <li class="active"> <a href="/cgi-bin/koha/opac-account.pl">Gebühren</a></li>
  
- <a href="/cgi-bin/koha/opac-memberentry.pl">Persönliche Daten</a></li>
+
+ <li > <a href="/cgi-bin/koha/opac-memberentry.pl">Persönliche Daten</a></li>
 
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-passwd.pl">Passwort ändern</a></li>
+ <li > <a href="/cgi-bin/koha/opac-passwd.pl">Passwort ändern</a></li>
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-search-history.pl">Suchhistorie</a></li>
+ <li > <a href="/cgi-bin/koha/opac-search-history.pl">Suchhistorie</a></li>
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-readingrecord.pl">Ausleihverlauf</a></li>
+ <li > <a href="/cgi-bin/koha/opac-readingrecord.pl">Ausleihverlauf</a></li>
  
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-holdshistory.pl">Vormerkhistorie</a></li>
+ <li > <a href="/cgi-bin/koha/opac-holdshistory.pl">Vormerkhistorie</a></li>
  
 
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-suggestions.pl">Anschaffungsvorschläge</a></li>
+ <li > <a href="/cgi-bin/koha/opac-suggestions.pl">Anschaffungsvorschläge</a></li>
  
 
  
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-messaging.pl">Benachrichtigungen</a></li>
+ <li > <a href="/cgi-bin/koha/opac-messaging.pl">Benachrichtigungen</a></li>
  
  
 
  
- 
- <li>
- 
- <a href="/cgi-bin/koha/opac-shelves.pl?op=list">Listen</a></li>
+ <li > <a href="/cgi-bin/koha/opac-shelves.pl?op=list">Listen</a></li>
  
 
  
@@ -764,6 +1405,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
 
+ 
  </ul>
  </div>
 
@@ -771,31 +1413,32 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
 
 
-
  </div>
  </div>
  <div class="col-md-12 col-lg-10 order-1">
  <div id="useraccount" class="maincontent">
-
- <h1>Gebühren</h1>
+ <h1>Ihre Gebühren</h1>
  
 
  
 
  
 <form method="post" action="opac-account-pay.pl" class="form-horizontal">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
+ <input type="hidden" name="op" value="cud-pay" />
  
 
  
 
  <table class="table table-bordered table-striped finestable" id="finestable">
- <caption class="sr-only">Gebühren und Entgelte</caption>
+ <caption class="sr-only">Ihre Gebühren</caption>
  <thead>
  <tr>
  
- <th>Erstellt</th>
- <th>Aktualisiert</th>
- <th>Typ</th>
+ <th>Eingetragen</th>
+ <th class="psort">Aktualisiert</th>
+ <th class="all">Typ</th>
  <th>Beschreibung</th>
  <th>Betrag</th>
  <th>Offener Betrag</th>
@@ -808,16 +1451,13 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </tbody>
 
  <tfoot>
- <tr> <th class="sum" colspan="5">Gebühren insgesamt</th>
+ <tr> <th class="sum" colspan="5">Gesamtbetrag</th>
  <td class="sum">0,00</td>
  <th></th>
  </tr>
  
  </tfoot>
-
  </table>
-
-
  
 
  
@@ -825,12 +1465,17 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 </form>
 
+ </div>
+ <!-- / #useraccount -->
+ </div>
+ <!-- / .col-10 -->
+ </div>
+ <!-- / .row -->
+ </div>
+ <!-- / .container-fluid -->
+</main>
+<!-- / .main -->
 
- </div> <!-- / #useraccount -->
- </div> <!-- / .col-10 -->
- </div> <!-- / .row -->
- </div> <!-- / .container-fluid -->
-</div> <!-- / .main -->
 
 
 
@@ -838,7 +1483,88 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -851,77 +1577,64 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
  
-
- 
- <div class="container-fluid">
- <div class="row">
- <div class="col">
- <div id="report-koha-url">
- <div class="row justify-content-between">
- 
- 
- <div class="col">
- <div id="koha_url" class="clearfix noprint">
- <p>Powered by 
- <a class="koha_url" rel="nofollow" href="http://koha-community.org">Koha</a>
- </p>
- </div> <!-- /#koha_url -->
- </div> <!-- /.col -->
- 
- </div> <!-- /.row.justify-content-between -->
- </div> <!-- /#report-koha-url -->
- </div> <!-- /.col -->
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
- 
+ <!-- prettier-ignore-start -->
  </div> <!-- / #wrapper in masthead.inc -->
+ <!-- prettier-ignore-end -->
 
  
+ <footer id="changelanguage" class="navbar navbar-expand navbar-light bg-light noprint">
+ <div class="container-fluid">
+ <div class="collapse navbar-collapse">
  
  
+
+ <div class="navbar-nav flex-grow-1">
+ 
+
+ 
+ </div>
+ 
+ <div class="navbar-nav">
+ <a id="koha_url" class="nav-link koha_url" href="https://koha-community.org">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+ <path
+                                        fill="currentColor"
+                                        d="M7.394.75c.82-.45 1.75-.72 2.69-.75.5.015.99.1 1.45.27.92.35 1.68 1.05 2.15 1.9.53.865.76 1.875.87 2.875.25 3.315-.98 6.635-3.07 9.18-.825.82-1.835 1.52-3 1.735-.96.135-2-.07-2.775-.675-.48-.365-.67-1-.63-1.575.425.6 1.12 1.015 1.86 1.035.675.03 1.35-.275 1.8-.765.75-.825.835-2.21.12-3.08-.325-.375-.7-.715-1.15-.95-.44-.265-.95-.38-1.46-.45-.93-.06-1.9.11-2.72.57a3.22 3.22 0 0 0-1.565 2.15c-.2.7-.125 1.43-.05 2.14-.31-.81-.43-1.67-.5-2.53v-.64c.12-3.13 1.43-6.2 3.53-8.515.725-.75 1.53-1.43 2.45-1.92Zm0 0"
+                                        style="stroke-width:.500008"
+                                    />
+ </svg>
+ <span class="koha_url_text">Powered by Koha</span>
+ </a>
+ </div>
+ 
+ </div>
+ <!-- /.collapse.navbar-collapse -->
+ </div>
+ <!-- /.container-fluid -->
+ </footer>
+ <!-- / #changelanguage -->
+ 
+
+
+
+
+<!-- CookieConsentedJS code that may run -->
 
 
 <!-- JavaScript includes -->
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-3.6.0.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-migrate-3.3.2.min_22.1132006.js"></script>
-<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/bootstrap/js/bootstrap.bundle.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/fontfaceobserver.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/enquire.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/global_22.1132006.js"></script>
-
+<script src="/opac-tmpl/lib/jquery/jquery-3.6.0.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-migrate-3.3.2.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/bootstrap/js/bootstrap.bundle.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/fontfaceobserver/fontfaceobserver.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/enquire/enquire.min_25.1111000.js"></script>
+<script>
+    let logged_in_user_id = "10000001";
+</script>
+<script src="/opac-tmpl/bootstrap/js/global_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/form-submit_25.1111000.js" type="module"></script>
 
 <script>
-
-    var MSG_CONFIRM_AGAIN = _("Vorsicht: Dies kann nicht rückgängig gemacht werden. Bitte bestätigen Sie nochmals")
-    var MSG_DELETE_SEARCH_HISTORY = _("Sind Sie sicher, dass Sie Ihre Suchhistorie löschen möchten?");
-    var MSG_NO_SUGGESTION_SELECTED = _("Kein Anschaffungsvorschlag ausgewählt");
-    var MSG_SEARCHING = _("Suche in %s...");
-    var MSG_ERROR_SEARCHING_COLLECTION = _("Fehler bei der Suche im %s-Bestand");
-    var MSG_NO_RESULTS_FOUND_IN_COLLECTION = _("Es wurden keine Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_RESULTS_FOUND_IN_COLLECTION = _("%s Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_BY = _("von");
-    var MSG_TYPE = _("Typ");
-    var MSG_NEXT = _("Weiter");
-    var MSG_PREVIOUS = _("Zurück");
-    var MSG_CHECKOUTS = _("Ausleihen");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_CHECK_OUT = _("Ausleihe");
-    var MSG_CHECK_OUT_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar ausleihen möchten?");
-    var MSG_CHECKED_OUT_UNTIL = _("Ausgeliehen bis %s");
-    var MSG_CHECK_IN = _("Rückgabe");
-    var MSG_CHECK_IN_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar zurückgeben möchten?");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_DOWNLOAD = _("Download");
-    var MSG_HOLDS = _("Vormerkungen");
-    var MSG_NO_HOLDS = _("Keine Vormerkungen");
-    var MSG_PLACE_HOLD = _("Vormerken");
-    var MSG_CANCEL_HOLD = _("Abbrechen");
-    var MSG_CANCEL_HOLD_CONFIRM = _("Sind Sie sicher, dass Sie diese Vormerkung stornieren möchten?");
-    var MSG_ON_HOLD = _("Vorgemerkt");
-
-    
-    
     
 
     
@@ -943,244 +1656,371 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
         var biblionumber = $(this).data("biblionumber");
         delSingleRecord( biblionumber );
     });
-    $(".clearsh").on("click", function(e){
-        if (! confirmDelete(MSG_DELETE_SEARCH_HISTORY) ) {
-            e.preventDefault();
-        }
-    });
-
 </script>
 
-
- <script src="/opac-tmpl/bootstrap/js/basket_22.1132006.js"></script>
-
+ <script src="/opac-tmpl/bootstrap/js/basket_25.1111000.js"></script>
 
 
 
 
 
 
- <script src="/opac-tmpl/bootstrap/js/localcovers_22.1132006.js"></script>
- <script>
 
-    var NO_LOCAL_JACKET = _("Kein Coverbild verfügbar");
-
-    </script>
+ <script src="/opac-tmpl/bootstrap/js/localcovers_25.1111000.js"></script>
 
 
 
 
 
 
-<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_22.1132006.js"></script>
+<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/show-password-toggle_25.1111000.js"></script>
 <script>
-$(document).ready(function() {
-    if($('#searchsubmit').length) {
-        $(document).on("click", '#searchsubmit', function(e) {
-            Cookies.remove("form_serialized", { path: '/'});
-            Cookies.remove("form_serialized_limits", { path: '/'});
-            Cookies.remove("search_path_code", { path: '/'});
-        });
-    }
-    
-    
-    $( "#translControl1" ).autocomplete({
-        source: function(request, response) {
-            if ( request.term.match(/[:=]/) ) {
-                response([]);
-                return;
-            }
-            var index = '';
-            if ( $('#masthead_search') ) {
-                index = $( "#masthead_search" ).val();
-                if ( index ) {
-                    index = index.replace(/,.*$/,'');
-                    switch (index) {
-                        case 'kw': index = ''; break;
-                        case 'nb':
-                        case 'ns': response([]); return; break;
+    $(document).ready(function() {
+        if($('#searchsubmit').length) {
+            $(document).on("click", '#searchsubmit', function(e) {
+                Cookies.remove("form_serialized", { path: '/'});
+                Cookies.remove("form_serialized_limits", { path: '/'});
+                Cookies.remove("search_path_code", { path: '/'});
+            });
+        }
+
+        
+        $( "#translControl1" ).autocomplete({
+            source: function(request, response) {
+                if ( request.term.match(/[:=]/) ) {
+                    response([]);
+                    return;
+                }
+                var index = '';
+                if ( $('#masthead_search') ) {
+                    index = $( "#masthead_search" ).val();
+                    if ( index ) {
+                        index = index.replace(/,.*$/,'');
+                        switch (index) {
+                            case 'kw': index = ''; break;
+                            case 'nb':
+                            case 'ns': response([]); return; break;
+                        }
                     }
                 }
+                $.ajax({
+                    url: "/cgi-bin/koha/svc/catsearch-autocomplete",
+                    dataType: "json",
+                    data: {
+                        text : request.term,
+                        field : index,
+                        count : 20
+                    },
+                    success: function(data) {
+                        response( data.suggestions );
+                    }
+                });
+            },
+            minLength: 3,
+            delay: 300,
+            select: function( event, ui ) {
+                $('#translControl1').val(ui.item.value);
+                $("#searchform").submit();
             }
-            $.ajax({
-                url: "/cgi-bin/koha/svc/catsearch-autocomplete",
-                dataType: "json",
-                data: {
-                    text : request.term,
-                    field : index,
-                    count : 20
-                },
-                success: function(data) {
-                    response( data.suggestions );
-                }
-            });
-        },
-        minLength: 3,
-        delay: 300,
-        select: function( event, ui ) {
-            $('#translControl1').val(ui.item.value);
-            $("#searchform").submit();    
-        }
-    });
-    
-});
-</script>
-
-
-
-<script src="/opac-tmpl/lib/jquery/plugins/jquery.dataTables.min_22.1132006.js"></script>
-<script src="/opac-tmpl/lib/jquery/plugins/dataTables.responsive.min_22.1132006.js"></script>
-<script>
-    var MSG_DT_FIRST = _("Erste");
-    var MSG_DT_LAST = _("Letzte");
-    var MSG_DT_NEXT = _("Weiter");
-    var MSG_DT_PREVIOUS = _("Zurück");
-    var MSG_DT_EMPTY_TABLE = _("Keine Daten verfügbar");
-    var MSG_DT_INFO = _("Zeige _START_ bis _END_ von _TOTAL_");
-    var MSG_DT_INFO_EMPTY = _("Keine Einträge anzuzeigen");
-    var MSG_DT_INFO_FILTERED = _("(Auswahl von _MAX_ Einträgen)");
-    var MSG_DT_LENGTH_MENU = _("Zeige _MENU_ Einträge");
-    var MSG_DT_LOADING_RECORDS = _("Lädt...");
-    var MSG_DT_PROCESSING = _("Lädt...");
-    var MSG_DT_SEARCH = _("Suche:");
-    var MSG_DT_ZERO_RECORDS = _("Keine übereinstimmenden Datensätze gefunden");
-    var MSG_DT_COPY_TO_CLIPBOARD = _("In Zwischenablage kopieren");
-    var MSG_DT_COPY_KEYS = _("Drücken Sie <i>Strg</i> oder <i>⌘</i> + <i>C</i> um die Daten aus der Tabelle<br>in Ihre Zwischenablage zu kopieren.<br><br>Um Abzubrechen, klicken Sie diese Nachricht an oder drücken Sie Escape.");
-    var MSG_DT_COPIED_ROWS = _("%d Zeilen in Zwischenablage kopiert");
-    var MSG_DT_COPIED_ONE_ROW = _("Eine Zeile in Zwischenablage kopiert");
-    var MSG_CLEAR_FILTER = _("Filter löschen");
-    var MSG_DT_ALL = _("Alle");
-    var CONFIG_EXCLUDE_ARTICLES_FROM_SORT = _("ein eine einer eines einem einen der die das");
-</script>
-<script src="/opac-tmpl/bootstrap/js/datatables_buttons_shim_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/datatables_22.1132006.js"></script>
-
-<script>
-$( document ).ready(function() {
-
-    var MSG_MIN_THRESHOLD = _("Der Minimalbetrag für diesen Service beträgt %s");
-    var txtActivefilter = _("Bezahlte Transaktionen ausblenden");
-    var txtInactivefilter = _("Alle Transaktionen anzeigen");
-
-    var fines_table = $("#finestable").dataTable($.extend(true, {}, dataTablesDefaults, {
-         
-         "order": [[ 0, "desc" ]],
-         
-         "dom": '<"#filter_p">',
-         "autoWidth": false,
-         "responsive": {
-            "details": { "type": 'column',"target": -1 }
-         },
-         "columnDefs": [
-            { "className": 'dtr-control', "orderable": false, "targets": -1 }
-         ],
-         'fnDrawCallback': function() {
-            show_hiddentfoot('#finestable');
-         }
-    } ));
-    
-    
-
-    function show_hiddentfoot(selector) {
-        $('.finestable tfoot .sum').show();
-        if ($(".finestable tfoot td.dtr-hidden").length > 0) {
-            $(selector+" tfoot th").removeAttr( "colspan" );
-            $(".finestable tfoot .dtr-control").hide();
-        }
-    }
-    $("#filter_p").html('<p><a href="#" id="filter_paid"><i class="fa fa-filter" aria-hidden="true"></i> '+txtActivefilter+'</a>');
-    $('#filter_paid').click(function(e) {
-        e.preventDefault();
-        if ($(this).hasClass('filtered')) {
-            var filteredValue = '';
-            $(this).html('<i class="fa fa-filter" aria-hidden="true"></i> '+txtActivefilter);
-        } else { //Not filtered. Let's do it!
-            var filteredValue = '^((?!0.00).*)$'; //Filter not matching 0.00 http://stackoverflow.com/a/406408
-            $(this).html('<i class="fa fa-filter" aria-hidden="true"></i> '+txtInactivefilter);
-        }
-        fines_table.fnFilter(filteredValue, -2, true, false);
+        });
         
-        $(this).toggleClass('filtered');
     });
-
-    //Start filtered
-    $('#filter_paid').click();
-
-    $(".pay-online").removeClass("hidden");
-
-    $("#amount-to-pay-label").hide();
-    
-    function setAmountChange() {
-        // Disable the pay button if no fees are selected
-        //$("#submit-pay").prop("disabled", ! $(".checkbox-pay:checked").length );
-
-        // Calculate the total amount to be paid based on selected fees
-        var total = 0;
-        $(".checkbox-pay").each( function() {
-            if ( $(this).is(":checked") ) {
-                var id = this.id.split("checkbox-pay-")[1];
-                total += parseFloat( $("#amount-" + id).val() );
-            }
-        });
-
-        var p = Promise.resolve();
-        if ( total ) {
-            p = Promise.all(
-                $('input[name="payment_method"]').map(function() {
-                    var self = this;
-                    return new Promise(function(resolve, reject) {
-                        var threshold = $(self).data('threshold');
-                        var help = $(self).parent().siblings('.help-block');
-                        if(!threshold || threshold == '' || threshold <= total) {
-                            $(self).prop('disabled', false);
-                            help.addClass('hide');
-                        } else {
-                            $(self).prop('disabled', true);
-                            help.html(MSG_MIN_THRESHOLD.format(parseInt(threshold,10).toFixed(2))).removeClass('hide');
-                        }
-                        resolve();
-                    })
-                }).toArray()
-            );
-
-            $("#amount-to-pay").html( total.toFixed(2) );
-            $("#amount-to-pay-label").show();
-        } else {
-            $('input[name="payment_method"]').prop('disabled', false).parent().siblings('.help-block').addClass('hide');
-            $("#amount-to-pay-label").hide();
-        }
-        p.then(function() {
-            $("#submit-pay").prop("disabled", ! $(".checkbox-pay:checked").length || ! $('input[name="payment_method"]:checked:not(:disabled)').length);
-        })
-    };
-
-    $(".checkbox-pay, input[name='payment_method']").change( function() {
-        setAmountChange();
-        return false;
-    });
-    
-    $("#CheckOpenFees").on("click", function() {
-        $(".checkbox-pay").each( function() {
-            if ( !$(this).is(":checked") ) {
-                $(this).prop('checked', true);
-            }
-        });
-        setAmountChange();
-        return false;
-    });
-
-    $("#UncheckOpenFees").on("click", function() {
-        $(".checkbox-pay").each( function() {
-            if ( $(this).is(":checked") ) {
-                $(this).prop('checked', false);
-            }
-        });
-        setAmountChange();
-        return false;
-    });
-
-});
 </script>
+
+
+
+
+<script src="/opac-tmpl/lib/dayjs/dayjs.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/timezone_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/utc_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/customParseFormat_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/dayjs/plugin/isSameOrBefore_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/isSameOrAfter_25.1111000.js"></script>
+<script>
+    dayjs.extend(window.dayjs_plugin_utc);
+    dayjs.extend(window.dayjs_plugin_timezone);
+    dayjs.extend(window.dayjs_plugin_customParseFormat);
+    dayjs.extend(window.dayjs_plugin_isSameOrBefore);
+    dayjs.extend(window.dayjs_plugin_isSameOrAfter);
+</script>
+<!-- js-date-format.inc -->
+<script>
+    (function() {
+        var def_date_format = 'dmydot';
+        var def_time_format = '24hr';
+        var def_tz = 'Europe/Berlin';
+
+        var get_date_pattern = function(format) {
+            var date_pattern = 'YYYY-MM-DD';
+            if(format == 'us') date_pattern = 'MM/DD/YYYY';
+            if(format == 'metric') date_pattern = 'DD/MM/YYYY';
+            if(format == 'dmydot') date_pattern = 'DD.MM.YYYY';
+            return date_pattern;
+        };
+
+        var get_time_pattern = function(format) {
+            var time_pattern = 'HH:mm';
+            if(format == '12hr') time_pattern = 'hh:mm a';
+            return time_pattern;
+        };
+
+        /*
+         * A JS equivalent of the KohaDates TT Plugin. Passed an rfc3339 formatted date string,
+         * or JS Date, the function will return a date string formatted as per the koha instance config.
+         * Optionally accepts a dateformat parameter to allow override of the configured output format
+         * as well as a 'withtime' boolean denoting whether to include time or not in the output string.
+         */
+        window.$date = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if ( ! value.match(/^\d{4}-\d{2}-\d{2}$/ ) ) {
+                m = m.tz(tz);
+            }
+
+            var dateformat = (options&&options.dateformat)||def_date_format;
+            var withtime = (options&&options.withtime)||false;
+
+            if(dateformat=='rfc3339' && withtime) return m.format();
+
+            var timeformat = (options&&options.timeformat)||def_time_format;
+            var date_pattern = get_date_pattern(dateformat);
+            var time_pattern = !withtime?'':' '+get_time_pattern(timeformat);
+
+            return m.format(date_pattern+time_pattern);
+        }
+
+        window.$datetime = function(value, options) {
+            options = options||{};
+            options.withtime = true;
+            return $date(value, options);
+        };
+
+        window.$time = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if(tz) m = m.tz(tz);
+
+            var dateformat = (options&&options.dateformat);
+            var timeformat = (dateformat=='rfc3339'&&'24hr')||(options&&options.timeformat)||def_time_format;
+
+            return m.format(get_time_pattern(timeformat)+(dateformat=='rfc3339'?':ss'+(!m.isUTC()?'Z':''):''))+(dateformat=='rfc3339' && m.isUTC()?'Z':'');
+        }
+
+        /**
+         * Returns the configured Koha server timezone.
+         * Useful for components that need to display dates/times in library timezone.
+         */
+        window.$timezone = function() {
+            return def_tz;
+        }
+
+    })();
+</script>
+<!-- / js-date-format.inc -->
+
+
+<script>
+    (function () {
+        /**
+         * Format the biblio response from a Koha RESTful API request.
+         * @param  {Object}  biblio  The biblio json object as returned from the Koha RESTful API
+         * @param  {Object}  config  A configuration object
+         *                           Valid keys are: `link`
+         * @return {string}          The formatted HTML string
+         */
+        window.$biblio_to_html = function (biblio, config) {
+            if (biblio === undefined || !biblio) {
+                return ""; // empty string for no biblio
+            }
+
+            if (config && config.biblio_id_only) {
+                return escape_str(biblio.biblio_id);
+            }
+
+            var title = '<span class="biblio-title">';
+            if (biblio.title != null && biblio.title != "") {
+                title += escape_str(biblio.title);
+            } else {
+                title += _("Kein Titel");
+            }
+            title += "</span>";
+
+            // add subtitle
+            if (biblio.subtitle != null && biblio.subtitle != "") {
+                title += ' <span class="biblio-subtitle">' + escape_str(biblio.subtitle) + "</span>";
+            }
+
+            // set title as link
+            if (config && config.link) {
+                if (config.link === "marcdetail") {
+                    title = '<a href="/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "labeled_marc") {
+                    title = '<a href="/cgi-bin/koha/opac-labeledMARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "isbd") {
+                    title = '<a href="/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else {
+                    title = '<a href="/cgi-bin/koha/opac-detail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                }
+            }
+
+            // add medium
+            if (biblio.medium != null && biblio.medium != "") {
+                title += ' <span class="biblio-medium">' + escape_str(biblio.medium) + "</span>";
+            }
+
+            // add part numbers/names
+            let part_numbers = typeof biblio.part_number === "string" ? biblio.part_number.split("|") : [];
+            let part_names = typeof biblio.part_name === "string" ? biblio.part_name.split("|") : [];
+            let i = 0;
+            while (part_numbers[i] || part_names[i]) {
+                if (part_numbers[i]) {
+                    title += ' <span class="part-number">' + escape_str(part_numbers[i]) + "</span>";
+                }
+                if (part_names[i]) {
+                    title += ' <span class="part-name">' + escape_str(part_names[i]) + "</span>";
+                }
+                i++;
+            }
+
+            return title;
+        };
+    })();
+</script>
+
+
+ 
+
+<script src="/opac-tmpl/lib/datatables/datatables.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/datatables_25.1111000.js"></script>
+
+ <script>
+        $( document ).ready(function() {
+
+            var txtActivefilter = _("Bezahlte Transaktionen ausblenden");
+            var txtInactivefilter = _("Alle Transaktionen anzeigen");
+
+            var fines_table = $("#finestable").dataTable($.extend(true, {}, dataTablesDefaults, {
+                 
+                 "order": [[ 0, "desc" ]],
+                 
+                 "dom": '<"#filter_p">',
+                 "autoWidth": false,
+                 "responsive": {
+                    "details": { "type": 'column',"target": -1 }
+                 },
+                 "columnDefs": [
+                    { "className": 'dtr-control', "orderable": false, "targets": -1 }
+                 ],
+                 'fnDrawCallback': function() {
+                    show_hiddentfoot('#finestable');
+                 }
+            } ));
+
+            
+
+            function show_hiddentfoot(selector) {
+                $('.finestable tfoot .sum').show();
+                if ($(".finestable tfoot td.dtr-hidden").length > 0) {
+                    $(selector+" tfoot th").removeAttr( "colspan" );
+                    $(".finestable tfoot .dtr-control").hide();
+                }
+            }
+            $("#filter_p").html('<p><a href="#" id="filter_paid"><i class="fa fa-filter" aria-hidden="true"></i> '+txtActivefilter+'</a>');
+            $('#filter_paid').click(function(e) {
+                e.preventDefault();
+                let filteredValue = '';
+                if ($(this).hasClass('filtered')) {
+                    $(this).html('<i class="fa fa-filter" aria-hidden="true"></i> '+txtActivefilter);
+                } else { //Not filtered. Let's do it!
+                    filteredValue = '^((?!0.00).*)$'; //Filter not matching 0.00 http://stackoverflow.com/a/406408
+                    $(this).html('<i class="fa fa-filter" aria-hidden="true"></i> '+txtInactivefilter);
+                }
+                fines_table.DataTable().columns(-2).search(filteredValue, {regex: true}).draw();
+                
+                $(this).toggleClass('filtered');
+            });
+
+            //Start filtered
+            $('#filter_paid').click();
+
+            $(".pay-online").removeClass("hidden");
+
+            $("#amount-to-pay-label").hide();
+
+            function setAmountChange() {
+                // Disable the pay button if no fees are selected
+                //$("#submit-pay").prop("disabled", ! $(".checkbox-pay:checked").length );
+
+                // Calculate the total amount to be paid based on selected fees
+                var total = 0;
+                $(".checkbox-pay").each( function() {
+                    if ( $(this).is(":checked") ) {
+                        var id = this.id.split("checkbox-pay-")[1];
+                        total += parseFloat( $("#amount-" + id).val() );
+                    }
+                });
+
+                var p = Promise.resolve();
+                if ( total ) {
+                    p = Promise.all(
+                        $('input[name="payment_method"]').map(function() {
+                            var self = this;
+                            return new Promise(function(resolve, reject) {
+                                var threshold = $(self).data('threshold');
+                                var help = $(self).parent().siblings('.help-block');
+                                if(!threshold || threshold == '' || threshold <= total) {
+                                    $(self).prop('disabled', false);
+                                    help.addClass('hide');
+                                } else {
+                                    $(self).prop('disabled', true);
+                                    help.html( _("Der Minimalbetrag für diesen Service beträgt %s").format(parseInt(threshold,10).toFixed(2)) ).removeClass('hide');
+                                }
+                                resolve();
+                            })
+                        }).toArray()
+                    );
+
+                    $("#amount-to-pay").html( total.toFixed(2) );
+                    $("#amount-to-pay-label").show();
+                } else {
+                    $('input[name="payment_method"]').prop('disabled', false).parent().siblings('.help-block').addClass('hide');
+                    $("#amount-to-pay-label").hide();
+                }
+                p.then(function() {
+                    $("#submit-pay").prop("disabled", ! $(".checkbox-pay:checked").length || ! $('input[name="payment_method"]:checked:not(:disabled)').length);
+                })
+            };
+
+            $(".checkbox-pay, input[name='payment_method']").change( function() {
+                setAmountChange();
+                return false;
+            });
+
+            $("#CheckOpenFees").on("click", function() {
+                $(".checkbox-pay").each( function() {
+                    if ( !$(this).is(":checked") ) {
+                        $(this).prop('checked', true);
+                    }
+                });
+                setAmountChange();
+                return false;
+            });
+
+            $("#UncheckOpenFees").on("click", function() {
+                $(".checkbox-pay").each( function() {
+                    if ( $(this).is(":checked") ) {
+                        $(this).prop('checked', false);
+                    }
+                });
+                setAmountChange();
+                return false;
+            });
+
+        });
+    </script>
 
 
  <script>
@@ -1217,10 +2057,15 @@ $( document ).ready(function() {
     </script>
 
 
-    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=227";</script>
+
+
+
+    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=222";</script>
     <script type="text/javascript" src="/api/v1/contrib/eventmanagement/static/js/opac-widget-inject.js"></script>
 
 </body>
+<!-- prettier-ignore-start -->
 </html>
+<!-- prettier-ignore-end -->
 
 

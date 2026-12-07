@@ -5,7 +5,108 @@
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -30,19 +131,23 @@
 <html lang="de-DE" class="no-js">
 <head>
 
-<title>
- Anmeldung im Benutzerkonto  &rsaquo; Mediathek Remseck - Katalog </title>
+<title
+    >Bei Ihrem Konto anmelden &rsaquo; Mediathek Remseck Katalog</title
+>
+
 
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="Koha" /> <!-- leave this for stats -->
+<meta name="generator" content="Koha" />
+<!-- leave this for stats -->
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="/opac-tmpl/bootstrap/lib/jquery/responsive.dataTables.min_22.1132006.css" rel="stylesheet" type="text/css">
+<meta name="csrf-token" content="0000000000000000" />
+
 
 <link rel="shortcut icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 <link rel="apple-touch-icon" href="https://mt-remseck.lmscloud.net/webcustom/images/Favicon_remseck.png" type="image/x-icon" />
 
- <link href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.css" rel="stylesheet" type="text/css">
+ <link type="text/css" href="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.css" rel="stylesheet">
 
 
  
@@ -50,14 +155,15 @@
  
 
 
- <link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/opac_22.1132006.css">
+ <link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/opac_25.1111000.css">
 
 
 
 
- <link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/print_22.1132006.css" media="print">
+ <link type="text/css" media="print" href="/opac-tmpl/bootstrap/css/print_25.1111000.css" rel="stylesheet">
 
 
+ <!-- prettier-ignore-start -->
  <style>#logo {
     background: transparent url(/webcustom/images/LMSCloud-Logo-white.svg) no-repeat scroll 0;
     padding-top: 15px;
@@ -223,10 +329,12 @@ body {
     margin-left: auto;
     margin-right: auto;
 }</style>
+ <!-- prettier-ignore-end -->
 
 
 
- <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml">
+
+ <link href="https://mt-remseck.lmscloud.net/cgi-bin/koha/opac-search.pl?format=opensearchdescription" rel="search" title="Suche Mediathek Remseck" type="application/opensearchdescription+xml" />
  <link rel="unapi-server" type="application/xml" title="unAPI" href="https://mt-remseck.lmscloud.net/cgi-bin/koha/unapi" />
 
 
@@ -236,15 +344,98 @@ body {
     const is_logged_in = false
 </script>
 
- <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_22.1132006.js"></script>
+ <script src="/opac-tmpl/bootstrap/de-DE/js/locale_data_25.1111000.js"></script>
 
-<script src="/opac-tmpl/bootstrap/js/Gettext_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/i18n_22.1132006.js"></script>
+<script src="/opac-tmpl/bootstrap/js/Gettext_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/i18n_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/stores_25.1111000.js"></script>
 
-<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/lib/font-awesome/css/font-awesome.min_22.1132006.css">
+<link rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/fontawesome.min_25.1111000.css" type="text/css">
+<link rel="stylesheet" href="/opac-tmpl/lib/fontawesome/css/brands.min_25.1111000.css" type="text/css">
+<link type="text/css" href="/opac-tmpl/lib/fontawesome/css/solid.min_25.1111000.css" rel="stylesheet">
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -282,7 +473,112 @@ body {
 
 
 
-               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -299,94 +595,122 @@ body {
 
 
 <button id="scrolltocontent">Zum Hauptinhalt springen</button>
+<!-- prettier-ignore-start -->
+<!-- closed in opac-bottom.inc -->
 <div id="wrapper">
- <div id="header-region" class="noprint">
+<!-- prettier-ignore-end -->
+<header id="header-region" class="noprint">
  <nav class="navbar navbar-expand">
  <div id="logo">
  <a class="navbar-brand" href="/cgi-bin/koha/opac-main.pl">
   Mediathek Remseck  </a>
  </div>
  
+ 
  <ul id="cart-list-nav" class="navbar-nav">
  
- <li class="divider-vertical"></li>
+ <li role="presentation" class="divider-vertical"></li>
+ 
  
  <li class="nav-item dropdown">
- <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
+ <a aria-expanded="false" aria-haspopup="true" aria-label="Zeige Auswahlliste mit Detailinformationen" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="/cgi-bin/koha/opac-shelves.pl" id="listsmenu" role="button" title="Zeige Listen"><i class="fa fa-list fa-fw fa-icon-black" aria-hidden="true"></i> <span class="listslabel">Listen</span>
  </a>
  <div aria-labelledby="listsmenu" role="menu" class="dropdown-menu">
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem"><strong>Öffentliche Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="0" role="menuitem"><strong>Öffentliche Listen</strong></a>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="-1" role="menuitem">Berufe</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="-1" role="menuitem">Aufklärungs-Titel</a>
- 
- 
- 
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="-1" role="menuitem">#FridayTip</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=635&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Berufe</a
+                                        >
  
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="-1" role="menuitem">Dino-Bilderbücher</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=183&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Aufklärungs-Titel</a
+                                        >
  
  
  
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=291&amp;sortfield=copyrightdate" tabindex="0" role="menuitem"
+                                            >#FridayTip</a
+                                        >
  
- <a class="dropdown-item listmenulink" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=1" tabindex="-1" role="menuitem">Alle anzeigen</a>
+ 
+ 
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=412&amp;sortfield=title" tabindex="0" role="menuitem"
+                                            >Dino-Bilderbücher</a
+                                        >
+ 
+ 
+ 
  
  
  
  <div class="dropdown-divider"></div>
  
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="-1" role="menuitem"><strong>Ihre Listen</strong></a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;public=0" tabindex="0" role="menuitem"><strong>Ihre Listen</strong></a>
  
- <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="-1" role="menuitem">Melden Sie sich an, um eigene Listen zu erstellen</a>
+ <a class="dropdown-item" href="/cgi-bin/koha/opac-shelves.pl?op=add_form" tabindex="0" role="menuitem">Melden Sie sich an, um eigene Listen zu erstellen</a>
  
  
- </div> <!-- / .dropdown-menu -->
- </li> <!-- / .nav-item.dropdown -->
+ </div>
+ <!-- / .dropdown-menu -->
+ </li>
+ <!-- / .nav-item.dropdown -->
  
- </ul> <!-- / .navbar-nav -->
-
+ 
+ 
+ </ul>
+ <!-- / .navbar-nav -->
+ 
+ 
  
  
  <ul id="members" class="navbar-nav">
- <li class="nav-item dropdown">
+ <li class="nav-item dropdown dropdown-menu-end">
  
  
  
- <a href="/cgi-bin/koha/opac-user.pl" class="nav-link login-link loginModal-trigger"><i class="fa fa-user fa-icon-black fa-fw" aria-hidden="true"></i> <span class="userlabel">Benutzerkonto</span></a>
+ <a aria-label="Bei Ihrem Konto anmelden" class="nav-link login-link loginModal-trigger" href="/cgi-bin/koha/opac-user.pl"><i class="fa fa-user fa-fw fa-icon-black fa-fw" aria-hidden="true"></i> <span class="userlabel">Bei Ihrem Konto anmelden</span></a
+                                >
  
  
  
 
  
  </li>
+ <!-- Cookie consent button for non logged-in users -->
  
- 
- <li class="nav-item search_history">
- <a class="nav-link login-link" href="/cgi-bin/koha/opac-search-history.pl" title="Suchhistorie anzeigen">Suchhistorie</a>
+ <li role="presentation" style="display:none" id="cookieConsentDivider" class="divider-vertical" aria-hidden="true"></li>
+ <li style="display:none" id="cookieConsentLi" class="nav-item" aria-hidden="true">
+ <a class="nav-link" href="#" id="cookieConsentButton" name="Your cookies" role="button" title="Cookies, denen Sie zugestimmt haben, anzeigen und verändern">
+ <i class="fa fa-cookie-bite fa-fw fa-icon-black" aria-hidden="true"></i>
+ <span class="cookieconsentlabel">Ihre Cookies</span>
+ </a>
  </li>
- <li class="divider-vertical"></li>
- <li class="nav-item">
- <a class="nav-link logout clearsh" href="/cgi-bin/koha/opac-search-history.pl?action=delete" title="Suchhistorie löschen"><i class="fa fa-trash" aria-hidden="true"></i> Löschen</a>
+ 
+ 
+ 
+ <li role="presentation" class="divider-vertical"></li>
+ <li class="nav-item search_history">
+ <a class="nav-link" href="/cgi-bin/koha/opac-search-history.pl" title="Suchhistorie anzeigen">
+ <i class="fa fa-calendar-days fa-fw fa-icon-black" aria-hidden="true"></i>
+ <span class="search_history_label">Suchhistorie</span>
+ </a>
  </li>
  
  
  </ul>
  
- </nav> <!-- /navbar -->
+ </nav>
+ <!-- /navbar -->
 
  
  <div class="container-fluid">
  <div class="row">
- <div class="col">
- 
+ <div class="col"> 
  
  <div id="opacheader">
  
@@ -402,67 +726,71 @@ body {
  </div>
  
  </div>
-  
+ 
  </div>
  </div>
  </div>
  
+</header>
+<!-- / header-region -->
 
- </div> <!-- / header-region -->
 
- 
  <div class="container-fluid">
  
  <div class="row">
  <div class="col">
  <div id="opac-main-search" class="mastheadsearch">
  
- <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform">
- <div class="form-row align-items-center">
+ <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform" role="search">
+ <div class="row gx-2">
  <div class="col-sm-auto order-2 order-sm-2">
- <select name="idx" id="masthead_search" class="form-control">
+ <label for="masthead_search" class="visually-hidden">Suche im Katalog nach:</label>
+ <select name="idx" id="masthead_search" class="form-select">
  
- <option value="">Bibliothekskatalog</option>
- 
- 
- <option value="ti">Titel</option>
+ <option value="" data-placeholder="Suche im Katalog">Bibliothekskatalog</option>
  
  
- <option value="au">Verfasser</option>
+ <option value="ti" data-placeholder="Suche nach Titel im Katalog">Titel</option>
  
  
- <option value="su">Schlagwort</option>
+ <option value="au" data-placeholder="Suche nach Verfasser im Katalog">Verfasser</option>
  
  
- <option value="nb">ISBN</option>
+ <option value="su" data-placeholder="Suche nach Schlagworten im Katalog">Schlagwort</option>
  
  
- <option value="ns">ISSN</option>
+ <option value="nb" data-placeholder="Suche nach ISBN im Katalog">ISBN</option>
  
  
- <option value="se">Reihen</option>
+ <option value="ns" data-placeholder="Suche nach ISSN im Katalog">ISSN</option>
+ 
+ 
+ <option value="se" data-placeholder="Suche nach Reihe im Katalog">Reihen</option>
  
  
  
- <option value="callnum">Signatur</option>
+ <option value="callnum" data-placeholder="Suche nach Signatur im Katalog">Signatur</option>
  
  
  </select>
- </div> <!-- /.col-sm-auto -->
+ </div>
+ <!-- /.col-sm-auto -->
 
  <div class="col order-4 order-sm-3">
  
- <input type="text" class="transl1 form-control" id="translControl1" name="q" value="" /><span id="translControl"></span>
+ <label for="translControl1" class="visually-hidden">Suche im Katalog</label>
+ <input class="transl1 form-control" id="translControl1" name="q" placeholder="Suche im Katalog" type="text" value="" /><span id="translControl"></span>
  
- </div> <!-- /.col -->
+ </div>
+ <!-- /.col -->
 
  
  <div class="col-sm col-md-3 col-lg-2 order-3 order-sm-4">
- <select name="limit" id="select_library" class="form-control">
+ <label for="select_library" class="visually-hidden">Suche im Katalog von:</label>
+ <select name="limit" id="select_library" class="form-select">
  <option value="">Alle Bibliotheken</option>
 
  
-
  
  
  
@@ -499,10 +827,11 @@ body {
  <option value="branch:ARC">Stadtarchiv Remseck</option>
  
  
-
  
- </select> <!-- /#select_library -->
- </div> <!-- /.col-sm-auto -->
+ </select>
+ <!-- /#select_library -->
+ </div>
+ <!-- /.col-sm-auto -->
  
 
  <div class="order-5 col-sm-auto">
@@ -510,14 +839,16 @@ body {
  <i class="fa fa-search" aria-hidden="true"></i>
  </button>
  </div>
-
- </div> <!-- /.form-row -->
- <input type="hidden" name="weight_search" value="1">
+ </div>
+ <!-- /.form-row -->
+ <input type="hidden" name="weight_search" value="1" />
  </form>
- 
- </div><!-- /#opac-main-search -->
- </div> <!-- /.col -->
- </div> <!-- /.row -->
+  </div
+                    ><!-- /#opac-main-search -->
+ </div>
+ <!-- /.col -->
+ </div>
+ <!-- /.row -->
  
 
  <div class="row">
@@ -538,10 +869,10 @@ body {
  Erwachsenenbibliothek</a></li>
 <li class="nav-item"><a href="/cgi-bin/koha/opac-search.pl?q=(su.phrase:(*fridaytip*))"><img src="/webcustom/images/custom/thumbs-up_6072260.png" style="vertical-align: baseline; height: 1em;">#fridaytip</a></li>
 <li class="nav-item"><i class="fa fa-info" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-entrypages.pl?page=News&shownews=1"> Aktuelles</a></li>
-<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"> Veranstaltungen</a></li>
+<li class="nav-item"><i class="fa fa-calendar" aria-hidden="true"></i><a href="/cgi-bin/koha/opac-page.pl?page_id=222"> Veranstaltungen</a></li>
 
 <!--
- <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?code=lmscloud-eventmanagement"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
+ <li class="nav-item"><a href="/cgi-bin/koha/opac-page.pl?page_id=222"><i class="fa fa-calendar"></i> Veranstaltungen</a></li>
 -->
 
  <li class="nav-item"><a href="/cgi-bin/koha/opac-browser-asb.pl"><i class="fa fa-folder-open-o" style="color:darkblue;"></i>
@@ -562,21 +893,24 @@ body {
  
  </ul>
  
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
- 
+ </div>
+ <!-- /.row -->
+ </div>
+ <!-- /.container-fluid -->
+
+
 
  <!-- Login form hidden by default, used for modal window -->
  <div id="loginModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="modalLoginLabel" aria-hidden="true">
  <div class="modal-dialog">
  <div class="modal-content">
  <div class="modal-header">
- <h2 class="modal-title" id="modalLoginLabel">Benutzerkonto</h2>
- <button aria-label="Schließen" class="closebtn" data-dismiss="modal" type="button">
- <span aria-hidden="true">&times;</span>
- </button>
+ <h1 class="modal-title" id="modalLoginLabel">Bei Ihrem Konto anmelden</h1>
+ <button aria-label="Schließen" class="btn-close" data-bs-dismiss="modal" type="button"></button>
  </div>
  <form action="/cgi-bin/koha/opac-user.pl" method="post" name="auth" id="modalAuth">
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
  <input type="hidden" name="has-search-query" id="has-search-query" value="" />
  <div class="modal-body">
  
@@ -587,15 +921,17 @@ body {
  <input type="hidden" name="koha_login_context" value="opac" />
  <fieldset class="brief">
  <div class="local-login">
- <label for="muserid">Login:</label><input type="text" id="muserid" name="userid" autocomplete="off" />
- <label for="mpassword">Passwort:</label><input type="password" id="mpassword" name="password" autocomplete="off" />
+ 
+ <label for="muserid">Ausweisnummer oder Benutzername:</label>
+<input type="text" id="muserid" name="login_userid" autocomplete="off" /> <label for="mpassword">Passwort:</label
+                                    ><input type="password" id="mpassword" name="login_password" autocomplete="off" />
  <fieldset class="action">
+ <input type="hidden" name="login_op" value="cud-login" />
  <input class="btn btn-primary" type="submit" value="Anmelden" />
  </fieldset>
  </div>
  
- <div id="nologininstructions-modal" class="nologininstructions">
- 
+ <div id="nologininstructions-modal" class="nologininstructions"> 
  
  <div id="OpacLoginInstructions">
  
@@ -609,35 +945,55 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </div>
  
  </div>
-  
+ 
  </div>
  
  
  <div id="forgotpassword-modal" class="forgotpassword">
- <a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a>
+ <p><a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a></p>
  </div>
  
  
  </fieldset>
  
  </div>
- </form> <!-- /#auth -->
- </div> <!-- /.modal-content -->
- </div> <!-- /.modal-dialog -->
- </div> <!-- /#modalAuth -->
+ </form>
+ <!-- /#auth -->
+ </div>
+ <!-- /.modal-content -->
+ </div>
+ <!-- /.modal-dialog -->
+ </div>
+ <!-- /#modalAuth -->
 
 
-<div class="main">
+
+
+
+<main class="main">
+ 
  <nav aria-label="Krümelpfad" class="breadcrumbs" id="breadcrumbs">
  <ol class="breadcrumb">
- <li class="breadcrumb-item">
- <a href="/cgi-bin/koha/opac-main.pl">Start</a>
- </li>
+ 
+ 
+ 
+ 
+ <li class="breadcrumb-item"> 
+ <a href="/cgi-bin/koha/opac-main.pl" title="Start">Start</a>
+  </li>
+ 
+
  <li class="breadcrumb-item active">
- <a href="#" aria-current="page">Anmelden</a>
+ <a aria-current="page" aria-disabled="true" tabindex="-1"> 
+ 
+ <span>Bei Ihrem Konto anmelden</span>
+ 
+  </a>
  </li>
+ 
  </ol>
- </nav> <!-- /#breadcrumbs -->
+ </nav>
+
 
  <div class="container-fluid">
  <div class="row justify-content-center">
@@ -649,12 +1005,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
  
  <!-- login prompt time-->
- <h1>Benutzerkonto</h1>
-
- 
-
- 
-
+ <h1>Bei Ihrem Konto anmelden</h1>
 
  
 
@@ -663,6 +1014,7 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
 
  
+
  
 
  
@@ -671,22 +1023,32 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  
  
 
+ 
+ 
+
+ 
+
+ 
  
  
  <form action="/cgi-bin/koha/opac-user.pl" name="auth" id="auth" method="post" autocomplete="off">
- 
+ <input type="hidden" name="csrf_token" value="0000000000000000" />
+
+ <input type="hidden" name="login_op" value="cud-login" />
  <input type="hidden" name="koha_login_context" value="opac" />
 
  <div class="local-login">
  <fieldset class="brief">
  
  <div class="form-group">
- <label for="userid">Login:</label>
- <input class="form-control" type="text"  size="25" id="userid"  name="userid" />
+ 
+ <label for="userid">Ausweisnummer oder Benutzername:</label>
+
+ <input class="form-control" type="text" size="25" id="userid" name="login_userid" autocomplete="off" />
  </div>
  <div class="form-group">
  <label for="password">Passwort:</label>
- <input class="form-control" type="password"  size="25" id="password"  name="password" />
+ <input class="form-control" type="password" size="25" id="password" name="login_password" autocomplete="off" />
  </div>
  <fieldset class="action">
  <input class="btn btn-primary" type="submit" value="Anmelden" />
@@ -710,96 +1072,158 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
  </div>
  
  </div>
-  
+ 
+
  
  </div>
  
  <div id="forgotpassword">
- <a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a>
+ <p><a href="/cgi-bin/koha/opac-password-recovery.pl">Passwort vergessen?</a></p>
  </div>
  
  
  </form>
  
  
+ 
+ </div>
+ <!-- /.opac-auth -->
+ </div>
+ <!-- /.col-md-10 col-lg-6 -->
+ </div>
+ <!-- /.row -->
+ </div>
+ <!-- /.container-fluid -->
+</main>
+<!-- / .main -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  
-
- </div> <!-- /.opac-auth -->
- </div> <!-- /.col-md-10 col-lg-6 -->
- </div> <!-- /.row -->
- </div> <!-- /.container-fluid -->
-</div> <!-- /.main -->
-
-
-
-
-
-
-
-               
-
-
-
-
-
-
-
-
-
-
  
- 
-
- 
+ <!-- prettier-ignore-start -->
  </div> <!-- / #wrapper in masthead.inc -->
+ <!-- prettier-ignore-end -->
 
  
- 
- 
+
+
+
+
+<!-- CookieConsentedJS code that may run -->
 
 
 <!-- JavaScript includes -->
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-3.6.0.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-migrate-3.3.2.min_22.1132006.js"></script>
-<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/bootstrap/js/bootstrap.bundle.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/fontfaceobserver.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/lib/enquire.min_22.1132006.js"></script>
-<script src="/opac-tmpl/bootstrap/js/global_22.1132006.js"></script>
-
+<script src="/opac-tmpl/lib/jquery/jquery-3.6.0.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-migrate-3.3.2.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/jquery/jquery-ui-1.13.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/bootstrap/js/bootstrap.bundle.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/fontfaceobserver/fontfaceobserver.min_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/enquire/enquire.min_25.1111000.js"></script>
+<script>
+    let logged_in_user_id = "";
+</script>
+<script src="/opac-tmpl/bootstrap/js/global_25.1111000.js"></script>
+<script type="module" src="/opac-tmpl/bootstrap/js/form-submit_25.1111000.js"></script>
 
 <script>
-
-    var MSG_CONFIRM_AGAIN = _("Vorsicht: Dies kann nicht rückgängig gemacht werden. Bitte bestätigen Sie nochmals")
-    var MSG_DELETE_SEARCH_HISTORY = _("Sind Sie sicher, dass Sie Ihre Suchhistorie löschen möchten?");
-    var MSG_NO_SUGGESTION_SELECTED = _("Kein Anschaffungsvorschlag ausgewählt");
-    var MSG_SEARCHING = _("Suche in %s...");
-    var MSG_ERROR_SEARCHING_COLLECTION = _("Fehler bei der Suche im %s-Bestand");
-    var MSG_NO_RESULTS_FOUND_IN_COLLECTION = _("Es wurden keine Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_RESULTS_FOUND_IN_COLLECTION = _("%s Ergebnisse im %s-Bestand der Bibliothek gefunden");
-    var MSG_BY = _("von");
-    var MSG_TYPE = _("Typ");
-    var MSG_NEXT = _("Weiter");
-    var MSG_PREVIOUS = _("Zurück");
-    var MSG_CHECKOUTS = _("Ausleihen");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_CHECK_OUT = _("Ausleihe");
-    var MSG_CHECK_OUT_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar ausleihen möchten?");
-    var MSG_CHECKED_OUT_UNTIL = _("Ausgeliehen bis %s");
-    var MSG_CHECK_IN = _("Rückgabe");
-    var MSG_CHECK_IN_CONFIRM = _("Sind Sie sicher, dass Sie dieses Exemplar zurückgeben möchten?");
-    var MSG_NO_CHECKOUTS = _("Keine Ausleihen");
-    var MSG_DOWNLOAD = _("Download");
-    var MSG_HOLDS = _("Vormerkungen");
-    var MSG_NO_HOLDS = _("Keine Vormerkungen");
-    var MSG_PLACE_HOLD = _("Vormerken");
-    var MSG_CANCEL_HOLD = _("Abbrechen");
-    var MSG_CANCEL_HOLD_CONFIRM = _("Sind Sie sicher, dass Sie diese Vormerkung stornieren möchten?");
-    var MSG_ON_HOLD = _("Vorgemerkt");
-
-    
-    
     
 
     
@@ -821,17 +1245,9 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
         var biblionumber = $(this).data("biblionumber");
         delSingleRecord( biblionumber );
     });
-    $(".clearsh").on("click", function(e){
-        if (! confirmDelete(MSG_DELETE_SEARCH_HISTORY) ) {
-            e.preventDefault();
-        }
-    });
-
 </script>
 
-
- <script src="/opac-tmpl/bootstrap/js/basket_22.1132006.js"></script>
-
+ <script src="/opac-tmpl/bootstrap/js/basket_25.1111000.js"></script>
 
 
 
@@ -843,66 +1259,233 @@ Bitte machen Sie nach dem ersten Login von der Möglichkeit Gebrauch, <b>Ihr Pas
 
 
 
-<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_22.1132006.js"></script>
+
+<script src="/opac-tmpl/lib/js-cookie/js.cookie-3.0.1.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/js/show-password-toggle_25.1111000.js"></script>
 <script>
-$(document).ready(function() {
-    if($('#searchsubmit').length) {
-        $(document).on("click", '#searchsubmit', function(e) {
-            Cookies.remove("form_serialized", { path: '/'});
-            Cookies.remove("form_serialized_limits", { path: '/'});
-            Cookies.remove("search_path_code", { path: '/'});
-        });
-    }
-    
-    
-    $( "#translControl1" ).autocomplete({
-        source: function(request, response) {
-            if ( request.term.match(/[:=]/) ) {
-                response([]);
-                return;
-            }
-            var index = '';
-            if ( $('#masthead_search') ) {
-                index = $( "#masthead_search" ).val();
-                if ( index ) {
-                    index = index.replace(/,.*$/,'');
-                    switch (index) {
-                        case 'kw': index = ''; break;
-                        case 'nb':
-                        case 'ns': response([]); return; break;
+    $(document).ready(function() {
+        if($('#searchsubmit').length) {
+            $(document).on("click", '#searchsubmit', function(e) {
+                Cookies.remove("form_serialized", { path: '/'});
+                Cookies.remove("form_serialized_limits", { path: '/'});
+                Cookies.remove("search_path_code", { path: '/'});
+            });
+        }
+
+        
+        $( "#translControl1" ).autocomplete({
+            source: function(request, response) {
+                if ( request.term.match(/[:=]/) ) {
+                    response([]);
+                    return;
+                }
+                var index = '';
+                if ( $('#masthead_search') ) {
+                    index = $( "#masthead_search" ).val();
+                    if ( index ) {
+                        index = index.replace(/,.*$/,'');
+                        switch (index) {
+                            case 'kw': index = ''; break;
+                            case 'nb':
+                            case 'ns': response([]); return; break;
+                        }
                     }
                 }
+                $.ajax({
+                    url: "/cgi-bin/koha/svc/catsearch-autocomplete",
+                    dataType: "json",
+                    data: {
+                        text : request.term,
+                        field : index,
+                        count : 20
+                    },
+                    success: function(data) {
+                        response( data.suggestions );
+                    }
+                });
+            },
+            minLength: 3,
+            delay: 300,
+            select: function( event, ui ) {
+                $('#translControl1').val(ui.item.value);
+                $("#searchform").submit();
             }
-            $.ajax({
-                url: "/cgi-bin/koha/svc/catsearch-autocomplete",
-                dataType: "json",
-                data: {
-                    text : request.term,
-                    field : index,
-                    count : 20
-                },
-                success: function(data) {
-                    response( data.suggestions );
-                }
-            });
-        },
-        minLength: 3,
-        delay: 300,
-        select: function( event, ui ) {
-            $('#translControl1').val(ui.item.value);
-            $("#searchform").submit();    
-        }
+        });
+        
     });
-    
-});
 </script>
 
+
+
+
+<script src="/opac-tmpl/lib/dayjs/dayjs.min_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/timezone_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/utc_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/customParseFormat_25.1111000.js"></script>
+<script src="/opac-tmpl/lib/dayjs/plugin/isSameOrBefore_25.1111000.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/dayjs/plugin/isSameOrAfter_25.1111000.js"></script>
 <script>
-    // Hide circular 'Log in to Your Account' link in opac-auth.pl
-    $(document).ready(function() {
-        if ( $("#auth" ) ) { $("#members ul li a").hide(); }
-    });
+    dayjs.extend(window.dayjs_plugin_utc);
+    dayjs.extend(window.dayjs_plugin_timezone);
+    dayjs.extend(window.dayjs_plugin_customParseFormat);
+    dayjs.extend(window.dayjs_plugin_isSameOrBefore);
+    dayjs.extend(window.dayjs_plugin_isSameOrAfter);
 </script>
+<!-- js-date-format.inc -->
+<script>
+    (function() {
+        var def_date_format = 'dmydot';
+        var def_time_format = '24hr';
+        var def_tz = 'Europe/Berlin';
+
+        var get_date_pattern = function(format) {
+            var date_pattern = 'YYYY-MM-DD';
+            if(format == 'us') date_pattern = 'MM/DD/YYYY';
+            if(format == 'metric') date_pattern = 'DD/MM/YYYY';
+            if(format == 'dmydot') date_pattern = 'DD.MM.YYYY';
+            return date_pattern;
+        };
+
+        var get_time_pattern = function(format) {
+            var time_pattern = 'HH:mm';
+            if(format == '12hr') time_pattern = 'hh:mm a';
+            return time_pattern;
+        };
+
+        /*
+         * A JS equivalent of the KohaDates TT Plugin. Passed an rfc3339 formatted date string,
+         * or JS Date, the function will return a date string formatted as per the koha instance config.
+         * Optionally accepts a dateformat parameter to allow override of the configured output format
+         * as well as a 'withtime' boolean denoting whether to include time or not in the output string.
+         */
+        window.$date = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if ( ! value.match(/^\d{4}-\d{2}-\d{2}$/ ) ) {
+                m = m.tz(tz);
+            }
+
+            var dateformat = (options&&options.dateformat)||def_date_format;
+            var withtime = (options&&options.withtime)||false;
+
+            if(dateformat=='rfc3339' && withtime) return m.format();
+
+            var timeformat = (options&&options.timeformat)||def_time_format;
+            var date_pattern = get_date_pattern(dateformat);
+            var time_pattern = !withtime?'':' '+get_time_pattern(timeformat);
+
+            return m.format(date_pattern+time_pattern);
+        }
+
+        window.$datetime = function(value, options) {
+            options = options||{};
+            options.withtime = true;
+            return $date(value, options);
+        };
+
+        window.$time = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if(tz) m = m.tz(tz);
+
+            var dateformat = (options&&options.dateformat);
+            var timeformat = (dateformat=='rfc3339'&&'24hr')||(options&&options.timeformat)||def_time_format;
+
+            return m.format(get_time_pattern(timeformat)+(dateformat=='rfc3339'?':ss'+(!m.isUTC()?'Z':''):''))+(dateformat=='rfc3339' && m.isUTC()?'Z':'');
+        }
+
+        /**
+         * Returns the configured Koha server timezone.
+         * Useful for components that need to display dates/times in library timezone.
+         */
+        window.$timezone = function() {
+            return def_tz;
+        }
+
+    })();
+</script>
+<!-- / js-date-format.inc -->
+
+
+<script>
+    (function () {
+        /**
+         * Format the biblio response from a Koha RESTful API request.
+         * @param  {Object}  biblio  The biblio json object as returned from the Koha RESTful API
+         * @param  {Object}  config  A configuration object
+         *                           Valid keys are: `link`
+         * @return {string}          The formatted HTML string
+         */
+        window.$biblio_to_html = function (biblio, config) {
+            if (biblio === undefined || !biblio) {
+                return ""; // empty string for no biblio
+            }
+
+            if (config && config.biblio_id_only) {
+                return escape_str(biblio.biblio_id);
+            }
+
+            var title = '<span class="biblio-title">';
+            if (biblio.title != null && biblio.title != "") {
+                title += escape_str(biblio.title);
+            } else {
+                title += _("Kein Titel");
+            }
+            title += "</span>";
+
+            // add subtitle
+            if (biblio.subtitle != null && biblio.subtitle != "") {
+                title += ' <span class="biblio-subtitle">' + escape_str(biblio.subtitle) + "</span>";
+            }
+
+            // set title as link
+            if (config && config.link) {
+                if (config.link === "marcdetail") {
+                    title = '<a href="/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "labeled_marc") {
+                    title = '<a href="/cgi-bin/koha/opac-labeledMARCdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else if (config.link === "isbd") {
+                    title = '<a href="/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                } else {
+                    title = '<a href="/cgi-bin/koha/opac-detail.pl?biblionumber=' + encodeURIComponent(biblio.biblio_id) + '" class="title">' + title + "</a>";
+                }
+            }
+
+            // add medium
+            if (biblio.medium != null && biblio.medium != "") {
+                title += ' <span class="biblio-medium">' + escape_str(biblio.medium) + "</span>";
+            }
+
+            // add part numbers/names
+            let part_numbers = typeof biblio.part_number === "string" ? biblio.part_number.split("|") : [];
+            let part_names = typeof biblio.part_name === "string" ? biblio.part_name.split("|") : [];
+            let i = 0;
+            while (part_numbers[i] || part_names[i]) {
+                if (part_numbers[i]) {
+                    title += ' <span class="part-number">' + escape_str(part_numbers[i]) + "</span>";
+                }
+                if (part_names[i]) {
+                    title += ' <span class="part-name">' + escape_str(part_names[i]) + "</span>";
+                }
+                i++;
+            }
+
+            return title;
+        };
+    })();
+</script>
+
+
+ <script>
+        // Hide circular 'Log in to Your Account' link in opac-auth.pl
+        $(document).ready(function () {
+            if ($("#auth")) {
+                $("#members ul li a").hide();
+            }
+        });
+    </script>
 
 
  <script>
@@ -939,10 +1522,15 @@ $(document).ready(function() {
     </script>
 
 
-    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=227";</script>
+
+
+
+    <script>window.__LMS_EVENT_MANAGEMENT_PAGE_URL__ = "/cgi-bin/koha/opac-page.pl?page_id=222";</script>
     <script type="text/javascript" src="/api/v1/contrib/eventmanagement/static/js/opac-widget-inject.js"></script>
 
 </body>
+<!-- prettier-ignore-start -->
 </html>
+<!-- prettier-ignore-end -->
 
 

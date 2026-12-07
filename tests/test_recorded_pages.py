@@ -104,11 +104,12 @@ async def test_a_recorded_koha_account_polls_successfully(account_config) -> Non
     result = await poll_account(account_config, "hunter2")
 
     assert result.status is PollStatus.SUCCESS
-    assert len(result.loans) == 5
+    # The live account's real loan count at the time of the recording.
+    assert len(result.loans) == 20
     assert result.fees == []
     assert result.fees_supported is True
     # Everything the database writes has to survive serialisation.
-    assert len(result.serialised_loans()) == 5
+    assert len(result.serialised_loans()) == 20
     assert all(row["title"] and row["due_date"] for row in result.serialised_loans())
 
 
@@ -174,7 +175,7 @@ async def test_detail_enrichment_over_recorded_catalogue_pages(account_config) -
     result = await poll_account(account_config, "hunter2", fetch_details=True)
 
     assert result.status is PollStatus.SUCCESS
-    assert all(loan.isbn == "9783836958424" for loan in result.loans)
+    assert all(loan.isbn == "9783751200400" for loan in result.loans)
 
 
 @respx.mock
@@ -261,8 +262,13 @@ async def test_a_koha_subtitle_reaches_the_work_key_separated(account_config) ->
 @respx.mock
 async def test_the_recorded_media_types_all_classify(account_config) -> None:
     """An unmapped type falls through to OTHER, which routes a metadata
-    lookup nowhere. Both of Remseck's everyday types were unmapped."""
-    _mock_remseck("remseck_checkouts.html")
+    lookup nowhere. Both of Remseck's everyday types were unmapped.
+
+    Koha 25.11 dropped the Medientyp column from the checkouts table, so this
+    asserts against the retained 22.11 capture: the vocabulary is real data
+    from the live server, and a column the server no longer sends cannot
+    exercise the classification loop."""
+    _mock_remseck("remseck_checkouts_koha22.html")
     result = await poll_account(account_config, "hunter2")
 
     seen = {loan.media_type for loan in result.loans if loan.media_type}
@@ -285,12 +291,31 @@ async def test_the_recorded_adis_media_types_all_classify(stuttgart_config) -> N
 
 
 @respx.mock
-async def test_koha_reports_no_lending_date_so_history_must_be_derived(account_config) -> None:
-    """This Koha renders no checkout-date column. The lending date has to come
-    from the poll that first saw the loan, which is what reconcile() is for --
-    a consumer trusting checkout_date would record every loan as undated."""
-    _mock_remseck("remseck_checkouts.html")
+async def test_koha_22_reported_no_lending_date_so_history_must_be_derived(account_config) -> None:
+    """The 22.11 install rendered no checkout-date column. The lending date
+    had to come from the poll that first saw the loan, which is what
+    reconcile() is for -- a consumer trusting checkout_date would have
+    recorded every loan as undated. Kept against the 22.11 capture because
+    older installs still behave like this."""
+    _mock_remseck("remseck_checkouts_koha22.html")
     result = await poll_account(account_config, "hunter2")
 
     assert all(loan.checkout_date is None for loan in result.loans)
     assert all(row["checkout_date"] is None for row in result.serialised_loans())
+
+
+@respx.mock
+async def test_the_current_koha_dialect_polls(account_config) -> None:
+    """The 25.11 shape: csrf-token forms, a td.branchcode cell where 22.11
+    had td.branch, no itype column, and a real checkout-date column. Loans
+    must come through complete and the renewal gate must be read, not
+    guessed from the countdown text."""
+    _mock_remseck("remseck_checkouts.html")
+    result = await poll_account(account_config, "hunter2")
+
+    assert result.status is PollStatus.SUCCESS
+    assert len(result.loans) == 20
+    assert all(row["checkout_date"] for row in result.serialised_loans())
+    # Every row is inside its renewal window ("Verlängerung nach ..."), which
+    # the server marks down as data-order="0" in the renew cell.
+    assert all(loan.can_be_renewed is False for loan in result.loans)

@@ -13,19 +13,24 @@ recordings are the counterweight: whatever the real servers send, they say so.
 
 ## Provenance
 
-Captured 2026-10-05 from the accounts in `.secrets.yml`. The previous set
-came from 2026-08-31/2026-09-28 and described an older aDIS: the live site
-since moved the session from `jsessionid=` into the URL path
-(`/aDISWeb/_<sid>/app`) and renamed the form submit fields, which broke the
-backend against a fixture set that had stopped matching the server.
+Captured 2026-12-07 from the accounts in `.secrets.yml`. Remseck has since
+the previous set moved from Koha 22.11 to Koha 25.11: the OPAC now validates
+a `csrf_token` on every POST, renames the login fields (`login_userid`,
+`login_password`), calls the branch cell `td.branchcode`, and dropped both
+the Medientyp column and the `input[name="item"]` renewals in favour of
+`input[name="issue"]`. The 22.11 capture of the checkouts page is kept as
+`remseck_checkouts_koha22.html` so tests that assert the older dialect --
+the media-type column, the missing checkout-date column, `td.branch` --
+still have real server markup to assert against.
 
 | File | Request | Notes |
 | --- | --- | --- |
-| `remseck_checkouts.html` | `GET /cgi-bin/koha/opac-user.pl` | Koha 22.11, 5 loans, two of them renewable (`input[name="item"]`). Also the body the login `POST` returns. |
+| `remseck_checkouts.html` | `GET /cgi-bin/koha/opac-user.pl` | Koha 25.11, 20 loans, none renewable right now (every renew cell is `data-order="0"` behind a "Verlängerung nach …" gate; `input[name="issue"]` where a checkbox is rendered). Also the body the login `POST` returns. |
 | `remseck_account.html` | `GET /cgi-bin/koha/opac-account.pl` | `#finestable` present with an empty `tbody`: no fees owed. |
-| `remseck_logged_out.html` | same URL, no session | `form#auth`, none of the masthead markers. |
+| `remseck_checkouts_koha22.html` | `GET /cgi-bin/koha/opac-user.pl` | Retained 22.11 capture: 5 loans, two renewable (`input[name="item"]`), `td.branch`, a Medientyp column, no checkout-date column. |
+| `remseck_logged_out.html` | same URL, no session | `form#auth` with the 25.11 field names and a `csrf_token`, none of the masthead markers. |
 | `remseck_detail.html` | `GET /cgi-bin/koha/opac-detail.pl?biblionumber=…` | Carries `span[property="isbn"]`. |
-| `remseck_detail_ean.html` | same, different record | A tiptoi puzzle: no ISBN, and an `ean` of `4005556001385`. |
+| `remseck_detail_ean.html` | same, different record | A tiptoi puzzle: no ISBN, and an `ean` of `4260512188580`. |
 | `stuttgart_home.html` | `GET /?service=…&sp=SOPAC` | Search mask; step 1 of the aDIS login. |
 | `stuttgart_login_form.html` | `POST` of step 1 | The credentials form. |
 | `stuttgart_account.html` | `POST` of the credentials | "Mein Konto", carrying `div#konto-services`. The service links are `href="#"`; a page script wires each id to `top.htmlOnLink("*SZA")`-style clicks. |
