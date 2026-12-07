@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    ha-stadtbibliothek.url = "github:makefu/ha_stadtbibliothek/v1.4.3";
+    ha-stadtbibliothek.url = "github:makefu/ha_stadtbibliothek/v1.4.6";
     ha-stadtbibliothek.inputs.nixpkgs.follows = "nixpkgs";
   };
 
