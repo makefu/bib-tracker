@@ -43,6 +43,7 @@ let
       auto_renew_time = cfg.notify.autoRenewTime;
       notify_due_days = cfg.notify.dueDays;
       notify_due_time = cfg.notify.dueTime;
+      notify_overdue_time = cfg.notify.overdueTime;
       notify_weekly = cfg.notify.weekly;
       notify_weekly_time = cfg.notify.weeklyTime;
       metadata_enabled = cfg.metadata.enable;
@@ -258,6 +259,15 @@ in
         type = lib.types.str;
         default = "10:00";
         description = "Daily HH:MM for the due-soon reminder.";
+      };
+      overdueTime = lib.mkOption {
+        type = lib.types.str;
+        default = "10:00";
+        description = ''
+          Daily HH:MM for the overdue alert. Loans already past their due
+          date are announced every day until returned, independent of
+          dueDays — this is the safety net against silently missed books.
+        '';
       };
       weekly = lib.mkOption {
         type = lib.types.bool;

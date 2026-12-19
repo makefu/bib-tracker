@@ -23,8 +23,8 @@ def test_migrate_creates_the_schema_and_records_the_version(db_path: Path) -> No
     try:
         assert current_version(conn) == 0
         version = migrate(conn)
-        assert version == latest_version() == 6
-        assert current_version(conn) == 6
+        assert version == latest_version() == 7
+        assert current_version(conn) == 7
         assert {
             "accounts",
             "poll_runs",
@@ -49,6 +49,18 @@ def test_migrate_creates_the_schema_and_records_the_version(db_path: Path) -> No
                 " VALUES (1, 'manual', 'bogus', '2026-01-01T00:00:00+00:00')"
             )
             raise AssertionError("CHECK constraint did not reject a bogus status")
+        except sqlite3.IntegrityError:
+            pass
+        # 0007: the rebuilt notifications table accepts the overdue kind and
+        # still rejects a bogus one
+        conn.execute(
+            "INSERT INTO notifications (kind, loan_key, dedup_key, outcome) VALUES ('overdue', 'k', 'd', 'sent')"
+        )
+        try:
+            conn.execute(
+                "INSERT INTO notifications (kind, loan_key, dedup_key, outcome) VALUES ('bogus', 'k', 'd', 'sent')"
+            )
+            raise AssertionError("CHECK constraint did not reject a bogus kind")
         except sqlite3.IntegrityError:
             pass
     finally:
@@ -117,8 +129,9 @@ def test_rebuilding_a_parent_table_keeps_its_children(db_path: Path) -> None:
             " VALUES (1, 'f', 'late fee', 150, 1, 1)"
         )
 
-        assert migrate(conn) == 6
-        # 0005/0006 ride along: the auto-renew bookkeeping exists on the rebuilt db.
+        assert migrate(conn) == 7
+        # 0005..0007 ride along: the auto-renew bookkeeping, the notification
+        # kinds and the rebuilt notifications table exist on the rebuilt db.
         assert conn.execute("SELECT COUNT(*) AS n FROM auto_renew_attempts").fetchone()["n"] == 0
 
         # The child kept its foreign key — and it is enforced afterwards.

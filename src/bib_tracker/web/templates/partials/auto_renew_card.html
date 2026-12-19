@@ -66,6 +66,13 @@
         <span class="faint">Tagen fällig sind.</span>
       </div>
 
+      <label class="form-grid__label" for="notify_overdue_time">Überfällig</label>
+      <div class="form-grid__control form-grid__control--inline">
+        <span class="faint">Um</span>
+        <input class="field" id="notify_overdue_time" type="time" name="notify_overdue_time" value="{{ auto.notify_overdue_time }}" />
+        <span class="faint">an bereits überfällige Leihungen erinnern (täglich, bis zurückgegeben).</span>
+      </div>
+
       <label class="form-grid__label" for="notify_weekly">Wöchentlich</label>
       <div class="form-grid__control form-grid__control--inline">
         <label class="faint">

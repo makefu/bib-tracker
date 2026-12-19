@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -35,6 +35,7 @@ class _ScheduleSettings:
     auto_renew_time: str
     notify_due_days: int
     notify_due_time: str
+    notify_overdue_time: str
     notify_weekly: bool
     notify_weekly_time: str
 
@@ -116,6 +117,7 @@ class PollScheduler:
             auto_renew_time=_time_or(settings.auto_renew_time, "09:00"),
             notify_due_days=settings.notify_due_days,
             notify_due_time=_time_or(settings.notify_due_time, "10:00"),
+            notify_overdue_time=_time_or(settings.notify_overdue_time, "10:00"),
             notify_weekly=settings.notify_weekly,
             notify_weekly_time=_time_or(settings.notify_weekly_time, "09:30"),
         )
@@ -127,6 +129,7 @@ class PollScheduler:
             auto_renew_time=await queries.effective_time(db, self._settings, "auto_renew_time", "09:00"),
             notify_due_days=await queries.effective_int(db, self._settings, "notify_due_days"),
             notify_due_time=await queries.effective_time(db, self._settings, "notify_due_time", "10:00"),
+            notify_overdue_time=await queries.effective_time(db, self._settings, "notify_overdue_time", "10:00"),
             notify_weekly=await queries.effective_bool(db, self._settings, "notify_weekly"),
             notify_weekly_time=await queries.effective_time(db, self._settings, "notify_weekly_time", "09:30"),
         )
@@ -179,6 +182,19 @@ class PollScheduler:
         else:
             self._remove("notify-due-soon")
             self._remove("notify-weekly")
+        if self._renewal is not None and self._notifier is not None and self._notifier.configured:
+            self._scheduler.add_job(
+                self._notify_overdue,
+                trigger=self._cron(effective.notify_overdue_time),
+                id="notify-overdue",
+                name="Overdue alert",
+                max_instances=1,
+                coalesce=True,
+                misfire_grace_time=3600,
+                replace_existing=True,
+            )
+        else:
+            self._remove("notify-overdue")
 
     def _remove(self, job_id: str) -> None:
         if self._scheduler.get_job(job_id) is not None:
@@ -212,6 +228,28 @@ class PollScheduler:
             # stop the others from being scheduled.
             _LOGGER.exception("Scheduled poll of %s failed", name)
 
+    async def _notify_overdue(self) -> None:
+        if self._renewal is None or self._notifier is None:
+            return
+        try:
+            today = date.today().isoformat()
+            for loan in await self._renewal.overdue_candidates():
+                due = str(loan["last_due_date"])
+                overdue_days = (date.today() - date.fromisoformat(due)).days
+                # Dedup on the calendar day: an overdue loan must keep
+                # reminding until it is returned, not once and done.
+                await notify_if_new(
+                    self._renewal.db,
+                    self._notifier,
+                    "overdue",
+                    str(loan["loan_key"]),
+                    today,
+                    _due_title(loan, overdue_days),
+                    _due_body(loan, overdue_days),
+                )
+        except Exception:
+            _LOGGER.exception("Scheduled overdue notification failed")
+
     async def _auto_renew(self) -> None:
         if self._renewal is None:
             return
@@ -227,17 +265,21 @@ class PollScheduler:
         if self._renewal is None or self._notifier is None:
             return
         try:
+            today = date.today().isoformat()
             for loan in await self._renewal.due_soon_candidates(days):
-                # Dedup on the due date: a reminder for *this* due date goes
-                # out once, however often the job runs.
+                due = str(loan["last_due_date"])
+                # Dedup on the calendar day, not the due date: a loan that
+                # stays open past its due date must keep reminding every
+                # day, and a due date that moved is a new fact anyway.
+                overdue_days = (date.today() - date.fromisoformat(due)).days
                 await notify_if_new(
                     self._renewal.db,
                     self._notifier,
                     "due_soon",
                     str(loan["loan_key"]),
-                    str(loan["last_due_date"]),
-                    "Fällig ohne Verlängerungsoption",
-                    _due_body(loan),
+                    today,
+                    _due_title(loan, overdue_days),
+                    _due_body(loan, overdue_days),
                 )
         except Exception:
             _LOGGER.exception("Scheduled due-soon notification failed")
@@ -255,7 +297,7 @@ class PollScheduler:
                     str(loan["loan_key"]),
                     week,
                     "Nächste Woche fällig",
-                    _due_body(loan),
+                    _due_body(loan, 0),
                 )
         except Exception:
             _LOGGER.exception("Scheduled weekly notification failed")
@@ -265,7 +307,18 @@ def _time_or(value: str, default: str) -> str:
     return value if queries.valid_time(value) else default
 
 
-def _due_body(loan: dict[str, Any]) -> str:
+def _due_title(loan: dict[str, Any], days_overdue: int) -> str:
+    if days_overdue > 0:
+        return f"Leihung ist {days_overdue} Tag(e) überfällig"
+    return "Leihung steht bevor"
+
+
+def _due_body(loan: dict[str, Any], days_overdue: int = 0) -> str:
+    if days_overdue > 0:
+        return (
+            f"“{loan['title']}” ({loan['account']}) ist am {loan['last_due_date']} fällig"
+            f" und ist bereits {days_overdue} Tag(e) überfällig."
+        )
     return (
         f"“{loan['title']}” ({loan['account']}) ist am {loan['last_due_date']} fällig"
         " und lässt sich nicht selbst verlängern."

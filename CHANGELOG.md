@@ -4,6 +4,15 @@
 ## Unreleased
 
 
+- Thirty books went overdue without a single message: the daily reminder
+  only covered loans that could no longer be extended, and it deduped on the
+  due date, so a renewable loan — or one whose date moved while the job was
+  off — could pass its due date in silence. The reminder now covers every
+  open loan inside the window and dedupes on the calendar day, and a
+  separate daily overdue alert announces every loan already past its due
+  date until it is returned, with an explicitly *überfällig* title and body.
+  Migration 0007 widens the notification `kind` check accordingly; the time
+  is configurable as `notify_overdue_time` / `services.bib-tracker.notify.overdueTime`.
 - Being asked about a magazine returned last spring is not a prompt anyone
   answers. The rate queue now honours two operator settings — how far back a
   return may still come up, and which media classes appear at all — on a

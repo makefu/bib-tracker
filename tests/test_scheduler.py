@@ -61,6 +61,19 @@ async def test_an_unset_channel_registers_no_notify_jobs_but_keeps_renewal(poll_
         assert "auto-renew" in ids
         assert "notify-due-soon" not in ids
         assert "notify-weekly" not in ids
+        assert "notify-overdue" not in ids
+    finally:
+        scheduler.shutdown()
+
+
+async def test_a_configured_channel_registers_the_overdue_alert(poll_service, settings, db) -> None:
+    """The overdue alert must be registered whenever a channel exists, with
+    or without auto-renew: it is the safety net for silently missed books."""
+    settings.apprise_url = "jsons://notify.test/x"
+    scheduler = _scheduler(poll_service, settings, db, notifier=Notifier(settings))
+    scheduler.start()
+    try:
+        assert "notify-overdue" in _job_times(scheduler)
     finally:
         scheduler.shutdown()
 

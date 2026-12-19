@@ -486,18 +486,44 @@ class RenewalService:
         return [dict(row) for row in rows]
 
     async def due_soon_candidates(self, days: int) -> list[dict[str, Any]]:
-        """Unextendable loans due within *days*, for the daily reminder."""
+        """Open loans due within *days*, for the daily reminder.
+
+        Every open loan, renewable or not: the reminder is the safety net
+        against silently missing a due date, so it must not depend on the
+        auto-renew predicate (which deliberately skips loans the user can
+        still extend themselves). Overdue loans have a negative remaining
+        window and are included by the same ``<=`` comparison.
+        """
         rows = await self._db.fetch_all(
-            f"""
+            """
             SELECT l.loan_key, l.last_due_date, m.title, a.name AS account
             FROM loans l
             JOIN media m ON m.id = l.media_id
             JOIN accounts a ON a.id = l.account_id
-            WHERE {self._UNEXTENDABLE}
+            WHERE l.state = 'open'
                   AND julianday(l.last_due_date) - julianday('now') <= ?
             ORDER BY l.last_due_date
             """,
             (days,),
+        )
+        return [dict(row) for row in rows]
+
+    async def overdue_candidates(self) -> list[dict[str, Any]]:
+        """Open loans already past their due date, for the daily overdue alert.
+
+        Independent of the due-soon window: a loan overdue since before the
+        window opened must still be announced every day until returned.
+        """
+        rows = await self._db.fetch_all(
+            """
+            SELECT l.loan_key, l.last_due_date, m.title, a.name AS account
+            FROM loans l
+            JOIN media m ON m.id = l.media_id
+            JOIN accounts a ON a.id = l.account_id
+            WHERE l.state = 'open'
+                  AND julianday(l.last_due_date) - julianday('now') < 0
+            ORDER BY l.last_due_date
+            """,
         )
         return [dict(row) for row in rows]
 

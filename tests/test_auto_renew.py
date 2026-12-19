@@ -226,7 +226,9 @@ async def test_overdue_loans_count_as_due(db: Database, settings: object, poll_s
 async def test_the_weekly_window_is_the_following_week(
     db: Database, settings: object, poll_service: PollService
 ) -> None:
-    """+7..+13 days for the Sunday digest; Momo's overdue date must not match."""
+    """+7..+13 days for the Sunday digest; Momo's overdue date must not match.
+    The weekly digest remains unextendable-only: it is a heads-up for the
+    loans auto-renew cannot save, not a general due-date reminder."""
     in_ten = (date.today() + timedelta(days=10)).isoformat()
     _mock(checkouts=_checkouts(momo_due=in_ten))
     await poll_service.poll("remseck")

@@ -243,6 +243,10 @@ class Settings(BaseSettings):
     #: Daily reminder for unextendable loans due within this many days.
     notify_due_days: int = 5
     notify_due_time: str = "10:00"
+    #: Daily alert for loans already past their due date. Separate from the
+    #: due-soon window so an overdue loan keeps being announced until it is
+    #: returned, independent of notify_due_days.
+    notify_overdue_time: str = "10:00"
     #: Sunday digest of unextendable loans due in the following week.
     notify_weekly: bool = True
     notify_weekly_time: str = "09:30"

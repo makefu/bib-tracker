@@ -416,6 +416,7 @@ SETTING_KEYS = (
     "renew_threshold_days",
     "notify_due_days",
     "notify_due_time",
+    "notify_overdue_time",
     "notify_weekly",
     "notify_weekly_time",
     "rating_backlog_days",

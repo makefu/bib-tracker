@@ -230,6 +230,7 @@ auto_renew_enabled: true
 auto_renew_time: "09:00"       # daily; the pass uses renew_threshold_days
 notify_due_days: 5             # daily reminder window
 notify_due_time: "10:00"
+notify_overdue_time: "10:00"   # daily alert for loans already past due
 notify_weekly: true            # Sunday digest of the following week
 notify_weekly_time: "09:30"
 ```
