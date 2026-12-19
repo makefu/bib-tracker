@@ -13,7 +13,7 @@ import logging
 from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from .config import Settings
 from .db.connection import Database
@@ -64,10 +64,17 @@ class MaintenanceRunner:
     hammer the same shop twice at once.
     """
 
-    def __init__(self, db: Database, settings: Settings, worker: EnrichmentWorker | None = None) -> None:
+    def __init__(
+        self,
+        db: Database,
+        settings: Settings,
+        worker: EnrichmentWorker | None = None,
+        notifier: Any | None = None,
+    ) -> None:
         self._db = db
         self._settings = settings
         self._worker = worker
+        self._notifier = notifier
         self._task: asyncio.Task[None] | None = None
         self._status = MaintenanceStatus()
 
@@ -210,7 +217,7 @@ class MaintenanceRunner:
     async def _rebuild(self) -> None:
         from .library.reconcile import rebuild_history
 
-        report: ReconcileReport = await rebuild_history(self._db, self._settings)
+        report: ReconcileReport = await rebuild_history(self._db, self._settings, notifier=self._notifier)
         self._status.detail = {
             "opened": report.opened,
             "closed": report.closed,

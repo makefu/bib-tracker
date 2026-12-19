@@ -251,6 +251,13 @@ dedup the same way — a reminder for *this* due date goes out once, however
 often the job runs, and it survives a restart because the ledger is a table,
 not scheduler memory.
 
+Failures announce themselves too, through the same ledger: a refused
+extension (*Verlängerung fehlgeschlagen*, deduped per loan and error), a
+failed poll (*Poll … fehlgeschlagen*, once per account per day), and an
+extension the library made on its own or in the OPAC app (*Leihung
+verlängert*, deduped per loan and new due date, so a history rebuild does
+not re-announce it).
+
 Every value above can be overridden without a restart on `/settings`
 (Automatik card); the DB override wins over the file, and *Test senden*
 sends one message through the configured channel.

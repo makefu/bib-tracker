@@ -188,9 +188,11 @@ async def test_a_loan_not_due_yet_is_untouched(db: Database, settings: object, p
 
 
 @respx.mock
-async def test_a_refused_renewal_is_recorded_and_not_announced(
+async def test_a_refused_renewal_is_recorded_and_announced(
     db: Database, settings: object, poll_service: PollService
 ) -> None:
+    """A refusal must reach the operator: the loan stays open and its due
+    date approaches, so silence is how books go unnoticed."""
     _mock(renew_ok=False)
     await poll_service.poll("remseck")
     notifier = FakeNotifier()
@@ -202,11 +204,15 @@ async def test_a_refused_renewal_is_recorded_and_not_announced(
     attempts = await _attempts(db)
     assert len(attempts) == 1
     assert attempts[0]["success"] == 0
-    assert notifier.sent == []
+    assert len(notifier.sent) == 1
+    title, _body = notifier.sent[0]
+    assert "fehlgeschlagen" in title.lower()
 
-    # Refused at this due date: not asked again until the date moves.
+    # Refused at this due date: not asked again until the date moves, and
+    # the same refusal is not announced twice either.
     await service.auto_renew_pass()
     assert len(await _attempts(db)) == 1
+    assert len(notifier.sent) == 1
 
 
 @respx.mock

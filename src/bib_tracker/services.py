@@ -37,13 +37,20 @@ class PollInProgressError(RuntimeError):
 
 
 class PollService:
-    def __init__(self, db: Database, settings: Settings, accounts: list[AccountConfig]) -> None:
+    def __init__(
+        self,
+        db: Database,
+        settings: Settings,
+        accounts: list[AccountConfig],
+        notifier: Any | None = None,
+    ) -> None:
         self._db = db
         self._settings = settings
         self._accounts = {account.name: account for account in accounts}
         self._locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._semaphore = asyncio.Semaphore(settings.poll_max_concurrent)
         self._client: httpx.AsyncClient | None = None
+        self._notifier = notifier
 
     @property
     def db(self) -> Database:
@@ -203,6 +210,7 @@ class PollService:
                     account.name,
                     until.isoformat(),
                 )
+            await self._notify_poll_failed(account, result)
             return
 
         await queries.clear_backoff(self._db, account_id)
@@ -234,7 +242,27 @@ class PollService:
         )
 
         if status == "success":
-            await reconcile_pending(self._db, self._settings, self._accounts)
+            await reconcile_pending(self._db, self._settings, self._accounts, notifier=self._notifier)
+
+    async def _notify_poll_failed(self, account: AccountConfig, result: PollResult) -> None:
+        """A failed poll must reach the operator, not just the log.
+
+        Dedup on (account, day): a still-broken account is announced once a
+        day, not once per poll interval; a failure on a new day is a new
+        fact worth repeating.
+        """
+        if self._notifier is None:
+            return
+        from .notifications import notify_if_new
+
+        today = datetime.now(UTC).date().isoformat()
+        title = f"Poll von {account.name} fehlgeschlagen"
+        body = (
+            f"Die Bibliotheksdaten von {account.name} konnten nicht aktualisiert werden "
+            f"({result.status.value}: {result.error_message or result.error_kind or 'unbekannt'}). "
+            "Leihdaten können deshalb veraltet sein."
+        )
+        await notify_if_new(self._db, self._notifier, "poll_failed", account.name, today, title, body)
 
     @staticmethod
     def _copy_key(account: AccountConfig, raw: dict[str, Any]) -> str:
@@ -432,6 +460,10 @@ class RenewalService:
         finally:
             await backend.close()
 
+        for entry, outcome in zip(loans, outcomes, strict=True):
+            if not outcome.success:
+                await self._notify_renewal_failed(entry, outcome)
+
         if any(outcome.success for outcome in outcomes):
             # Re-poll rather than assume the new due date: the library decides
             # how long an extension runs, and it is not always a full period.
@@ -604,4 +636,28 @@ class RenewalService:
         # Dedup on the due date it had *before*: a later move is a new fact.
         await notify_if_new(
             self._db, self._notifier, "auto_renewed", str(row["loan_key"]), str(row["last_due_date"]), title, body
+        )
+
+    async def _notify_renewal_failed(self, entry: dict[str, Any], outcome: RenewalOutcome) -> None:
+        """A refused extension must not pass in silence: the loan stays open
+        and its due date approaches, so the operator has to hear about it.
+
+        Dedup on (loan, error): the same refusal of the same loan is one
+        message; a new failure mode -- or the same loan failing again after
+        its due date moved -- is a new fact.
+        """
+        if self._notifier is None:
+            return
+        from .notifications import notify_if_new
+
+        title = "Verlängerung fehlgeschlagen"
+        body = f"“{entry['title']}” ({entry.get('account', '')}) konnte nicht verlängert werden: {outcome.error}"
+        await notify_if_new(
+            self._db,
+            self._notifier,
+            "renewal_failed",
+            str(entry["loan_key"]),
+            outcome.error or "unbekannt",
+            title,
+            body,
         )

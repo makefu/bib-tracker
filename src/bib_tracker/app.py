@@ -51,7 +51,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         accounts = settings.accounts
         await queries.sync_accounts(db, accounts)
 
-        service = PollService(db, settings, accounts)
+        notifier = Notifier(settings)
+        app.state.notifier = notifier
+
+        service = PollService(db, settings, accounts, notifier=notifier)
         app.state.poll_service = service
 
         enrichment = None
@@ -63,11 +66,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Always present: the settings page shows the maintenance card even
         # when enrichment is off, and the tasks that need no provider
         # (rebuild, vacuum) still work.
-        runner = MaintenanceRunner(db, settings, enrichment)
+        runner = MaintenanceRunner(db, settings, enrichment, notifier=notifier)
         app.state.maintenance = runner
 
-        notifier = Notifier(settings)
-        app.state.notifier = notifier
         renewal = RenewalService(db, settings, service, notifier)
         app.state.renewal_service = renewal
 

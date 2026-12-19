@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -44,12 +44,18 @@ class ReconcileReport:
     reopened: int = 0
     renewed: int = 0
     updated: int = 0
+    #: (loan_key, title, account, due_date_before, due_date_after) for every
+    #: renewal observed in this fold. Collected here rather than announced
+    #: inside the write transaction: the notifier is I/O and must not hold
+    #: the writer, and a rebuild must not re-announce what it already said.
+    renewed_loans: list[tuple[str, str, str, str, str]] = field(default_factory=list)
 
 
 async def reconcile_pending(
     db: Database,
     settings: Settings,
     accounts: dict[str, AccountConfig] | None = None,
+    notifier: Any | None = None,
 ) -> ReconcileReport:
     """Fold every unreconciled successful run into the history, oldest first."""
     report = ReconcileReport()
@@ -59,7 +65,25 @@ async def reconcile_pending(
     )
     for row in rows:
         merge(report, await reconcile_run(db, settings, row["id"], accounts))
+    await _announce_renewals(db, notifier, report)
     return report
+
+
+async def _announce_renewals(db: Database, notifier: Any, report: ReconcileReport) -> None:
+    """Announce observed renewals through the dedup ledger.
+
+    Dedup on (loan, due_date_after): the same extension observed twice -- a
+    rebuild replays every run -- is one message. A loan renewed again to a
+    different date is a new fact.
+    """
+    if notifier is None:
+        return
+    from ..notifications import notify_if_new
+
+    for loan_key, title, account, before, after in report.renewed_loans:
+        title_text = "Leihung verlängert"
+        body = f"“{title}” ({account}) wurde bis {after} verlängert (zuvor {before})."
+        await notify_if_new(db, notifier, "renewed", loan_key, after, title_text, body)
 
 
 def merge(target: ReconcileReport, other: ReconcileReport) -> None:
@@ -68,6 +92,7 @@ def merge(target: ReconcileReport, other: ReconcileReport) -> None:
     target.reopened += other.reopened
     target.renewed += other.renewed
     target.updated += other.updated
+    target.renewed_loans.extend(other.renewed_loans)
 
 
 async def reconcile_run(
@@ -147,8 +172,11 @@ async def _previous_run_time(db: Database, account_id: int, run_id: int) -> date
 async def _open_loans_by_key(w: Writer, account_id: int) -> dict[str, list[Any]]:
     rows = await w.fetch_all(
         """
-        SELECT l.*, c.copy_key FROM loans l
+        SELECT l.*, c.copy_key, m.title AS media_title, a.name AS account_name
+        FROM loans l
         JOIN copies c ON c.id = l.copy_id
+        JOIN media m ON m.id = l.media_id
+        JOIN accounts a ON a.id = l.account_id
         WHERE l.account_id = ? AND l.state = 'open'
         """,
         (account_id,),
@@ -351,6 +379,17 @@ async def _update_loan(
             ),
         )
         report.renewed += 1
+        # Title and account name ride along on the joined row so the
+        # announcer needs no second query.
+        report.renewed_loans.append(
+            (
+                str(loan["loan_key"]),
+                str(loan["media_title"]),
+                str(loan["account_name"]),
+                str(loan["last_due_date"]),
+                str(item["due_date"]),
+            )
+        )
 
     await w.execute(
         """
@@ -580,6 +619,7 @@ async def rebuild_history(
     db: Database,
     settings: Settings,
     accounts: dict[str, AccountConfig] | None = None,
+    notifier: Any | None = None,
 ) -> ReconcileReport:
     """Discard the derived history and recompute it from the observations.
 
@@ -594,4 +634,4 @@ async def rebuild_history(
         await w.execute("UPDATE poll_runs SET reconciled = 0 WHERE status = 'success'")
 
     _LOGGER.info("Rebuilding lending history from stored observations")
-    return await reconcile_pending(db, settings, accounts)
+    return await reconcile_pending(db, settings, accounts, notifier=notifier)

@@ -4,6 +4,14 @@
 ## Unreleased
 
 
+- Failures used to be silent by design of omission: a refused extension
+  lived only in the attempt ledger, a failed poll only in the log, and an
+  extension the library made on its own only in the renewals table. All
+  three now announce through the same apprise ledger — *Verlängerung
+  fehlgeschlagen* per (loan, error), *Poll … fehlgeschlagen* once per
+  account per day, and *Leihung verlängert* per (loan, new due date), so a
+  rebuild that replays the observations does not re-announce. Migration 0008
+  widens the notification `kind` check for the three new kinds.
 - Thirty books went overdue without a single message: the daily reminder
   only covered loans that could no longer be extended, and it deduped on the
   due date, so a renewable loan — or one whose date moved while the job was
