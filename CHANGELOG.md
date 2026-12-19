@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## v0.4.0 — 2026-12-19
 
 
 - Failures used to be silent by design of omission: a refused extension
